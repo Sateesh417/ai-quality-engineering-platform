@@ -1,0 +1,112 @@
+[
+ {
+  "id": "P10-MIG-01",
+  "mod": "Data migration",
+  "sc": "Requirement open at upgrade gets Module name and Requirement title from the old data",
+  "data": "Phase 9 workspace: RQ-002 \"A registered patient can book an appointment.\", module prefix APPT",
+  "exp": "Title = old library name, Module = old module, shown in the fields and the context line",
+  "act": "title=\"A registered patient can book an appointment.\", module=\"APPT\", fields: APPT | RQ-002 | A registered patient can book an appointment.; context: Module: APPT Requirement ID: RQ-002 Title: A registered patient can book an appointment.",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-M-migration"
+ },
+ {
+  "id": "P10-MIG-02",
+  "mod": "Data migration",
+  "sc": "Library entries keep their IDs, names, modules, status and dates",
+  "data": "4 requirements, one archived, one renamed in the old build",
+  "exp": "rid, name, module, status, archived, created, updated identical",
+  "act": "4 of 4 entries identical in rid, name, module, status, archived, created, updated, ver, cases",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-M-migration"
+ },
+ {
+  "id": "P10-MIG-03",
+  "mod": "Data migration",
+  "sc": "No existing data changes when records are migrated",
+  "data": "Every record opened once in the new build",
+  "exp": "Requirement text, cases, links, mappings, AI review, findings, history, versions identical apart from the 4 new fields",
+  "act": "4 of 4 records identical outside title/module/meta0/ridWant (22 cases, 4 findings, history and versions)",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-M-migration"
+ },
+ {
+  "id": "P10-MIG-03b",
+  "mod": "Data migration",
+  "sc": "Only technical fields the Phase 9 code already normalised in memory are written",
+  "data": "RQ-003 history entry without a version number; RQ-004 copy with case counter 5",
+  "exp": "History entries get v=0 and the case counter becomes highest case number + 1; nothing else differs",
+  "act": "RQ-001: next 13→13, chg v 1→1; RQ-002: next 5→5, chg v 1→1; RQ-003: next 3→3, chg v ∅/1→0/1; RQ-004: next 5→9, chg v 1→1",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-M-migration"
+ },
+ {
+  "id": "P10-MIG-04",
+  "mod": "Data migration",
+  "sc": "Each record gets its title and module from the old library data",
+  "data": "RQ-001 sample, RQ-002 APPT, RQ-003 renamed with no prefix, RQ-004 archived copy",
+  "exp": "Title = library name; Module = old module or empty; history baseline set",
+  "act": "RQ-001: \"Login sign-in (sample)\" / \"LOGIN\"; RQ-002: \"A registered patient can book an appointment.\" / \"APPT\"; RQ-003: \"Invoice PDF download (custom name)\" / \"(empty)\"; RQ-004: \"A registered patient can book an appointment. (copy)\" / \"APPT\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-M-migration"
+ },
+ {
+  "id": "P10-MIG-05",
+  "mod": "Data migration",
+  "sc": "Execution history is untouched",
+  "data": "RUN-001 with 18 cases and 3 results (Pass, Fail BUG-310, retest Pass)",
+  "exp": "tcg.runs.v1 byte-identical",
+  "act": "identical=true; 3 results",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-M-migration"
+ },
+ {
+  "id": "P10-MIG-06",
+  "mod": "Data migration",
+  "sc": "Migration writes no history entries",
+  "data": "All 4 records",
+  "exp": "chg arrays unchanged in length and content (v normalised as in MIG-03b)",
+  "act": "RQ-001:1, RQ-002:1, RQ-003:2, RQ-004:1",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-M-migration"
+ },
+ {
+  "id": "P10-MIG-07",
+  "mod": "Data migration",
+  "sc": "Old AI findings get a finding kind from their category; IDs and statuses stay",
+  "data": "RQ-002 review from the Phase 9 build: Unsupported, Missing scenario, Traceability, Expected result",
+  "exp": "FND-00001 Unsupported, 00002 Missing coverage, 00003 Incorrect mapping, 00004 Case defect; none optional; review not marked outdated by the upgrade",
+  "act": "FND-00001=Unsupported [Latest review #1]; FND-00002=Missing coverage [Latest review #1]; FND-00003=Incorrect mapping [Latest review #1]; FND-00004=Case defect [Latest review #1]; state: 4 findings · 2 openClaude reviewed 4 cases and 4 requirements at 16:38. This review ran before requirement titles were recorded, so the title was not part of it.",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-M-migration"
+ },
+ {
+  "id": "P10-MIG-08",
+  "mod": "Data migration",
+  "sc": "Old requirement with no module: shown as not set, and Generate asks for it",
+  "data": "RQ-003 (no module prefix in Phase 9)",
+  "exp": "Context says Module: not set; Generate stops with a message, marks the Module name field, sends nothing to Claude, changes nothing",
+  "act": "context: Module: not set Requirement ID: RQ-003 Title: Invoice PDF download (custom name); status: Generating needs the module name. Fill in the required field first.; field error: Enter the module name, such as Appointment Management.; prompts sent: 0; focus on #mod",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-M-migration"
+ },
+ {
+  "id": "P10-MIG-09",
+  "mod": "Data migration",
+  "sc": "Library shows the title and module columns",
+  "data": "Library after upgrade",
+  "exp": "Header has Title and Module; RQ-002 row shows its title and APPT",
+  "act": "headers: Requirement ID, Title, Module, Platform; RQ-002: A registered patient can book an appointment. | APPT",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-M-migration"
+ }
+]

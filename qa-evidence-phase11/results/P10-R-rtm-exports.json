@@ -1,0 +1,90 @@
+[
+ {
+  "id": "P10-RTM-01",
+  "mod": "RTM",
+  "sc": "Module, Requirement ID and title are shown above every requirement view",
+  "data": "REQ-201 Appointment Management / Patient Appointment Booking, 4 cases",
+  "exp": "Test cases, Traceability, Quality and AI review all show the same context line",
+  "act": "Module: Appointment Management Requirement ID: REQ-201 Title: Patient Appointment Booking",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-R-rtm-exports"
+ },
+ {
+  "id": "P10-RTM-02",
+  "mod": "RTM",
+  "sc": "RTM export carries the requirement title and module",
+  "data": "Copy RTM for Excel",
+  "exp": "Columns Requirement title and Module on every requirement line, with the requirement ID in Source requirement",
+  "act": "3 rows; headers …Links not confirmed | Mapping reasons | Requirement title | Module; row 1: REQ-001 title=\"Patient Appointment Booking\" module=\"Appointment Management\" source=\"REQ-201\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-R-rtm-exports"
+ },
+ {
+  "id": "P10-RTM-03",
+  "mod": "RTM",
+  "sc": "Mapping chain starts with module, requirement ID and title",
+  "data": "Copy mapping chain (3 linked cases, 1 orphan)",
+  "exp": "First columns Module, Requirement ID, Requirement title, Version; same values on linked and orphan rows",
+  "act": "header Module|Requirement ID|Requirement title|Version; rows Appointment Management/REQ-201/Patient Appointment Booking TC-APPOINTMENT-007; Appointment Management/REQ-201/Patient Appointment Booking TC-APPOINTMENT-008; Appointment Management/REQ-201/Patient Appointment Booking TC-APPOINTMENT-009; Appointment Management/REQ-201/Patient Appointment Booking TC-APPOINTMENT-010",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-R-rtm-exports"
+ },
+ {
+  "id": "P10-RTM-04",
+  "mod": "Exports",
+  "sc": "Case exports carry the requirement title and module",
+  "data": "Copy for Excel and Copy for Jira with 4 cases",
+  "exp": "Excel: Source requirement REQ-201, Requirement title and Module on every row; Jira table has both columns",
+  "act": "excel rows 4; jira header ends \"ds review | Requirement title | Module |\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-R-rtm-exports"
+ },
+ {
+  "id": "P10-RTM-05",
+  "mod": "Exports",
+  "sc": "Gherkin feature uses the requirement title",
+  "data": "Copy Gherkin",
+  "exp": "\"Feature: Patient Appointment Booking\" then \"Module: Appointment Management · Requirement ID: REQ-201\"",
+  "act": "Feature: Patient Appointment Booking /   Module: Appointment Management · Requirement ID: REQ-201 / ",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-R-rtm-exports"
+ },
+ {
+  "id": "P10-RTM-06",
+  "mod": "Quality",
+  "sc": "Quality report carries the context and has no requirement-details error when fields are filled",
+  "data": "Quality tab and Copy report for REQ-201",
+  "exp": "No \"Requirement details\" section; copied report has Module, Requirement ID and Requirement title lines",
+  "act": "Test case quality report / Module: Appointment Management / Requirement ID: REQ-201 / Requirement title: Patient Appointment Booking / Score: 57 / 100 (Needs work)",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-R-rtm-exports"
+ },
+ {
+  "id": "P10-RTM-07",
+  "mod": "Quality",
+  "sc": "Quality check reports a missing module as an error",
+  "data": "RQ-003 migrated from Phase 9 with no module",
+  "exp": "\"Requirement details\" error section listing \"Module name is missing\"; copied report says \"Module: not given\"",
+  "act": "section text: Requirement details 1 errorModule name, requirement title and description are required. Generation and the AI review compare cases with them.Module na; copy: Test case quality report / Module: not given / Requirement ID: RQ-003",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-R-rtm-exports"
+ },
+ {
+  "id": "P10-RTM-08",
+  "mod": "Security",
+  "sc": "Formula text in title or module cannot run in a spreadsheet",
+  "data": "Title \"=1+1 booking\", module \"@SUM(A1)\"",
+  "exp": "Every export cell starts with an apostrophe: case export, RTM and mapping chain",
+  "act": "title cells '=1+1 booking; module cells '@SUM(A1)",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-R-rtm-exports"
+ }
+]

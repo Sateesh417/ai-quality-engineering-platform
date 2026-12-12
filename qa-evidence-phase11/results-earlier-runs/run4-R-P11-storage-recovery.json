@@ -1,0 +1,222 @@
+[
+ {
+  "id": "P11-00",
+  "mod": "Setup",
+  "sc": "Test workspace",
+  "data": "Clean origin; the app's sample plus the audit backup (20 requirements, 3 runs, 9 results) imported through the UI; one requirement archived",
+  "exp": "21 requirement records, 3 runs, 9 results, one more archived than in the backup",
+  "act": "import \"Imported 20 requirements: RQ-016, RQ-015, RQ-014, RQ-009, RQ-002, RQ-003, RQ-004, RQ-005, …\"; records 21; library 21 (archived 3, in the backup 2); runs 3; results 9; open RQ-001",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-01",
+  "mod": "Valid storage",
+  "sc": "Valid storage loads with no warning and no change",
+  "data": "Load the app with valid storage; open every tab and the library",
+  "exp": "No recovery dialog, banner or notice; no kept copies; every stored key unchanged in content; no script error",
+  "act": "dialog false; Execution banner false; library notice false; 23 keys compared, changed [], added []; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-02",
+  "mod": "BUG-02",
+  "sc": "Unreadable library index is rebuilt from the saved requirements",
+  "data": "tcg.lib.v1 = \"{not json\"; load the app",
+  "exp": "A recovery dialog and message; every saved requirement is in the library with a unique ID; no requirement record changed; no sample added; the damaged index is kept as a copy",
+  "act": "dialog \"Some saved data couldn't be read\": \"The library index couldn't be read, so it was rebuilt from the 21 saved requirements found in this browser. Nothing was deleted or overwritten. Check the IDs, titles and archived requirements in the library. The damaged index is kept as a copy (Damaged data, in the library). Backups don't include damaged data, so copy it if you \"; status \"Couldn't read the library index: rebuilt it from 21 saved requirements. Nothing was deleted.\"; library rows 21 (records 21); stored index items 21, all records in it true, IDs unique true, IDs equal to before 1/21 (the others had no ID evidence newer than their import); records now 21, changed []; kept copies 1, equal to the damaged text true; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-03",
+  "mod": "BUG-02",
+  "sc": "Reload after the rebuild",
+  "data": "State right after P11-02; load the app again",
+  "exp": "No dialog; nothing changes; no second copy",
+  "act": "dialog false; 24 keys, changed [], added []; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-04",
+  "mod": "BUG-02",
+  "sc": "Partly written index: surviving entries keep their ID, title and archived state",
+  "data": "tcg.lib.v1 cut to its first 60% (as after an interrupted write); load",
+  "exp": "Entries that survive keep ID, title and archived state; the others get unique new IDs; every record listed; no record changed",
+  "act": "index cut to 5161 of 8603 characters; complete entries left 12 (archived among them: 2); kept ID, title and archived state 12/12; library 21/21; IDs unique true; records changed []; copy equal to damaged text true; dialog \"The library index couldn't be read, so it was rebuilt from the 21 saved requirements found in this browser (12 kept the ID and title recorded in the index). Nothing was deleted or overwritten. Check t\"; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-05",
+  "mod": "BUG-02",
+  "sc": "Missing library index while requirements are saved",
+  "data": "Remove tcg.lib.v1, keep every record; load",
+  "exp": "Library rebuilt from the records with a message that the index was missing; no copy (nothing damaged); no record changed; no sample added",
+  "act": "status \"The library index was missing: rebuilt it from 21 saved requirements. Nothing was deleted.\"; dialog true; library 21/21; records changed []; copies 0; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-06",
+  "mod": "BUG-02",
+  "sc": "Unreadable index and no saved requirements",
+  "data": "Remove every requirement record; tcg.lib.v1 = \"{bad\"; load",
+  "exp": "A new library is started with a message saying so; the damaged index is kept as a copy",
+  "act": "dialog \"The library index couldn't be read and no saved requirements were found, so a new library was started. The damaged index is kept as a copy (Damaged data, in the library). Backups don't include damaged data, so copy it if\"; status \"Couldn't read the library index and no saved requirements were found, so a new library was started.\"; library 1 (RQ-001 Login sign-in (sample)); copy equal true; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-07",
+  "mod": "BUG-03",
+  "sc": "Unreadable test-run store is held, not replaced",
+  "data": "tcg.runs.v1 = \"{bad\"; load; open Execution; create a run; record a Pass; copy the damaged data; then Keep a copy and start a new list; reload",
+  "exp": "Dialog and Execution banner; the store is unchanged after load and after creating a run (message says not saved); Copy gives the damaged text; Keep a copy stores it under a copy key and then saves the new run; after reload no warning",
+  "act": "dialog true; banner true; store after load \"{bad\"; after creating a run \"{bad\", message \"Created RUN-001 with 12 cases. It is not saved yet, because the saved test runs couldn't be read: choose an option above.\"; after recording a result \"{bad\", message \"Result #1 (Pass for TC-LOGIN-001) is kept on this page only: it could not be saved in this browser because the saved test runs couldn't be read (choose an option above). Export a backup before you close the page.\"; copied text has the damaged data true; after Keep: copy kept true, store has 1 run(s) and 1 result(s), banner false, message \"Kept a copy of the damaged test runs under Damaged data in the library. New test runs are saved again.\"; after reload dialog false, runs 1; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-08",
+  "mod": "BUG-03",
+  "sc": "Test-run store with the wrong shape is held too",
+  "data": "tcg.runs.v1 = {\"runs\":\"x\",\"ex\":[]} (valid JSON, wrong shape); load; open Execution",
+  "exp": "Banner shown; store unchanged",
+  "act": "dialog true; banner true; store after load \"{\\\"runs\\\":\\\"x\\\",\\\"ex\\\":[]}\"; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-09",
+  "mod": "BUG-03",
+  "sc": "Missing test-run store",
+  "data": "Remove tcg.runs.v1; load; open Execution; create a run",
+  "exp": "No warning; \"No test runs yet\"; the new run is saved",
+  "act": "dialog false; banner false; empty message true; saved runs 1; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-10",
+  "mod": "BUG-03",
+  "sc": "Importing a backup while the run store is held",
+  "data": "tcg.runs.v1 = \"{bad\"; load; import the audit backup (with 3 runs)",
+  "exp": "Requirements are imported; the message says the test runs are not saved yet; the damaged store is unchanged",
+  "act": "message \"…29, RQ-030, RQ-031, RQ-032, RQ-033, RQ-034, RQ-035, RQ-036 and 3 test runs with 9 results. The test runs are not saved yet, because the saved test runs couldn't be read: choose an option in Execution.\"; library 41; store \"{bad\"; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-11",
+  "mod": "BUG-05",
+  "sc": "Unreadable record of the open requirement is not opened or overwritten",
+  "data": "Record of the open requirement = \"{bad\"; load; try to open it from the library; reload",
+  "exp": "Dialog and message name it; another requirement is opened; the record stays \"{bad\" after load, after the open attempt and after reload; a copy is kept and listed in the library; no dialog after reload",
+  "act": "dialog \"The saved data of RQ-001 couldn't be read, so it was not opened and was left unchanged. It stays in the library, and a copy is kept under Damaged data in the library. Opened RQ-015 instead. Backups don't include damaged \"; status \"Couldn't read the saved data for RQ-001: it was left unchanged and not opened.\"; opened RQ-015 (damaged RQ-001); record after load \"{bad\", after open attempt \"{bad\" (\"Couldn't open RQ-001: its saved data is missing or damaged.\"), after reload \"{bad\"; library notice true: \"Damaged data kept in this browser: requirement RQ-001 (12 Dec, 16:34). Backups don't include it, so copy it if you might need it.\"; copies 1; dialog after reload false; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-12",
+  "mod": "BUG-05",
+  "sc": "Unreadable record when it is the only requirement",
+  "data": "Library with one requirement whose record is {\"cases\":\"not a list\"} (valid JSON, wrong shape); load",
+  "exp": "A new draft is opened; the record is unchanged; the library still lists the requirement",
+  "act": "dialog \"The saved data of RQ-001 couldn't be read, so it was not opened and was left unchanged. It stays in the library, and a copy is kept under Damaged data in the library. Started a new draft instead. Back\"; header Draft; record \"{\\\"cases\\\":\\\"not a list\\\"}\"; library RQ-001; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-13",
+  "mod": "BUG-05",
+  "sc": "Missing record of the open requirement (behaviour kept)",
+  "data": "Remove the open requirement's record; load",
+  "exp": "As before: it opens empty with \"Couldn't read the saved data … so it opened empty\"; no dialog; no copy",
+  "act": "status \"Couldn't read the saved data for RQ-001, so it opened empty.\"; header RQ-001; dialog false; copies 0; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-19",
+  "mod": "BUG-02",
+  "sc": "Requirement IDs after a rebuild come from the most recent evidence",
+  "data": "From the setup state: rename one imported requirement to AUTH-77 (library), create a run for a second one; then tcg.lib.v1 = \"{x\"; load",
+  "exp": "Renamed one = AUTH-77 (change log); the one with the new run = its ID (test run); the sample keeps RQ-001 (its own key); one whose only evidence is older than its import gets a new unique ID; all IDs unique; records unchanged",
+  "act": "renamed RQ-015→AUTH-77, after rebuild AUTH-77; RQ-014 (new run) → RQ-014; sample RQ-001 → RQ-001; RQ-009 (only older evidence) → RQ-016; IDs unique true; records changed []; errors []",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-14",
+  "mod": "BUG-02",
+  "sc": "Saved requirement missing from a readable index is added back",
+  "data": "From the P11-19 setup state, remove the entry of the requirement that has the new run from tcg.lib.v1 (still valid JSON); load",
+  "exp": "The requirement is added back with a message, with the ID recorded in its test run; its record is unchanged",
+  "act": "removed RQ-014 \"Login sign-in (sample)\"; dialog \"1 saved requirement was missing from the library index and was added back: RQ-014. Nothing was deleted. Backups don't include damaged data, so copy it if you might need it.\"; status \"Added back 1 saved requirement missing from the library index.\"; back as RQ-014 \"Login sign-in (sample)\" with 12 cases; library 21/21; record unchanged true; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-15",
+  "mod": "Backup and restore",
+  "sc": "Backup after a rebuild, restore into an empty workspace",
+  "data": "State after P11-02 (rebuilt index); export a backup; remove all app keys; load; import it; export again; compare",
+  "exp": "The backup holds all 21 requirements, 3 runs and 9 results and no damaged copy; after restore every requirement and every result status is equal",
+  "act": "backup 214960 chars: 21 requirements, 3 runs, 9 results, mentions kept copies false; import \"Imported 21 requirements: RQ-022, RQ-002, RQ-003, RQ-004, RQ-005, RQ-006, RQ-007…\"; after restore 22 requirements (incl. the new sample), not matching []; result statuses equal true; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-16",
+  "mod": "BUG-02",
+  "sc": "Index damaged and no room for the copy",
+  "data": "quota.html (saving a copy fails); tcg.lib.v1 = \"{not json\"; load",
+  "exp": "The dialog says the copy could not be kept; the damaged index is not overwritten; the library is still shown from the records",
+  "act": "dialog \"maged index could not be kept because browser storage is full, so the rebuilt index is not saved yet. Backups don't include damaged data, so copy it if you might need it.\"; index after load \"{not json\"; library rows 21; copies 0; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-17",
+  "mod": "BUG-03",
+  "sc": "Run store damaged and no room for the copy",
+  "data": "quota.html; tcg.runs.v1 = \"{bad\"; load; Execution → Keep a copy and start a new list",
+  "exp": "An error message; the store stays \"{bad\"; the banner stays",
+  "act": "message \"Couldn't keep a copy: browser storage is full. Copy the damaged data, free some space, then try again.\"; banner true; store \"{bad\"; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ },
+ {
+  "id": "P11-18",
+  "mod": "Recovery",
+  "sc": "Delete kept copies",
+  "data": "State after P11-07 (a kept copy of the run store); Library → Delete kept copies → confirm",
+  "exp": "Confirmation names what is deleted; only tcg.bad.* keys are removed; the notice disappears",
+  "act": "notice \"Damaged data kept in this browser: test runs (12 Dec, 16:34). Backups don't include it, so copy it if you might need it.\"; confirm \"This permanently deletes the damaged copy kept in this browser (test runs). It can't be undone. Copy the damaged data first if you might need it.\"; notice after false; removed [\"tcg.bad.tcg.runs.v1.1797073470214\"]; other keys changed []; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P11-storage-recovery"
+ }
+]

@@ -1,0 +1,5 @@
+First execution of p11.js (2026-12-12), kept as evidence.
+Fails: P11-00 = test expectation error (the imported backup already holds 2 archived requirements, the test assumed 0); P11-07 = real gap: the Create-run message said 'could not be saved in this browser' without the reason (runs held). Fixed in index.html (message names the reason) and the test now also records a result while held.
+Run 2 (19/19 pass) was before the change that takes requirement IDs back from the test runs; kept for evidence.
+Run 3 (17/19): P11-02/P11-14 failed because test-run IDs from before an import were used as the expectation; the app then got ridGuess (most recent evidence, ignoring evidence older than the import) and the tests were rewritten (P11-19 added).
+Run 4 (19/20): P11-19 checked new IDs against the old index (wrong expectation: every unrecoverable ID is reassigned). App changed so new IDs start after every RQ- number in the damaged index text, its next counter and the test runs; test now checks against IDs shown in test runs and (P11-04) the damaged text.

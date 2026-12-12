@@ -1,0 +1,143 @@
+Phase 10 build (SHA-256 1928c12f9452839cf818a57d27100bb6e03eee128dabb3282d27beb3c69bec92, 296,415 bytes)
+to Phase 11 build (SHA-256 47a33092bc620f2a9139bbfa059a7f0693bcdd8b83fb41204118358ac70b19b9, 307,375 bytes).
+The file is mostly long single lines, so this diff splits the text after ; { } and shows each changed piece in full.
+
+@@ change 1: insert near new line 69
+- 
++ 
+.badn{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+@@ change 2: replace near new line 362
+- 
++ id="lib-bad" class="cwarn badn" role="group" aria-labelledby="lib-bad-t" hidden><span id="lib-bad-t"></span><button id="lib-bad-copy" class="btn ghost sm" type="button">Copy damaged data</button><button id="lib-bad-del" class="btn ghost sm" type="button">Delete kept copies</button></div>
+<div 
+
+@@ change 3: replace near new line 483
+- 
++ div id="ex-bad" class="cwarn badn" role="group" aria-labelledby="ex-bad-t" hidden><span id="ex-bad-t">The saved test runs couldn't be read, so they were left unchanged. Nothing new is saved to them until you choose: copy the damaged data to repair it elsewhere, or keep a copy of it and start a new list of runs.</span><button id="ex-bad-copy" class="btn ghost sm" type="button">Copy damaged data</button><button id="ex-bad-keep" class="btn sm" type="button">Keep a copy and start a new list</button></div>
+<
+
+@@ change 4: replace near new line 574
+- 
++ runsHold=false,libHold=false,BAD=[],
+
+@@ change 5: replace near new line 591
+- Read(){try{const d=JSON.parse(lsGet(LKEY)||'null');
++ From(d){
+
+@@ change 6: insert near new line 592
+- 
++ return null}
+function libRead(){try{return libFrom(JSON.parse(lsGet(LKEY)||'null'))}catch(e){return null}}
+/* Damaged storage: nothing unreadable is overwritten without a kept copy or the user's choice. */
+const storeKeys=()=>{if(!STORE)return[...MEM.keys()];try{return Object.keys(localStorage)}catch(e){return[]}};
+const recIds=()=>storeKeys().filter(k=>k.startsWith('tcg.rec.')).map(k=>k.slice(8));
+const badKeys=()=>storeKeys().filter(k=>k.startsWith('tcg.bad.')).sort();
+function keepBad(k,raw){const pre='tcg.bad.'+k+'.',ex=badKeys().find(b=>b.startsWith(pre)&&lsGet(b)===raw);if(ex)return ex;const nk=pre+Date.now();return lsSet(nk,raw)?nk:''}
+function badInfo(k){const b=k.slice(8),i=b.lastIndexOf('.'),o=b.slice(0,i),ts=+b.slice(i+1),d0=new Date(ts);return{o,ts,w:o===LKEY?'library index':o===XKEY?'test runs':o.startsWith('tcg.rec.')?`requirement ${libItem(o.slice(8))?.rid||'no longer in the library'}`:o,when:isNaN(d0)?'':d0.toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}}
+function badText(){const ks=badKeys(),parts=ks.map(k=>{const b=badInfo(k);return `=== Damaged ${b.w}, copy kept ${b.when} (${k}) ===\n${lsGet(k)??''}`});if(runsHold){const r=lsGet(XKEY);if(r!==null&&!ks.some(k=>lsGet(k)===r))parts.push(`=== Damaged test runs, left unchanged (${XKEY}) ===\n${r}`)}return parts.join('\n\n')}
+function libItemOf(id,d0,t){const tt=d0?String(d0.title||'').trim():'';return{id,rid:'',name:d0?(tt||autoName(d0)).slice(0,120):'Unreadable saved requirement',auto:!tt,created:t,updated:t,archived:false,status:d0&&!noBody(d0)?'saved':'draft',module:d0?String(d0.module||'').trim().slice(0,80):'',desc:d0?cut(d0.req,160):'',ver:d0?+d0.ver||0:0,empty:d0?noBody(d0):true,platform:d0?pfList(d0).join(', '):'',cases:d0?d0.cases.length:0}}
+function fseqMax(ids){let m=0;const one=r=>{if(r&&Array.isArray(r.findings))r.findings.forEach(f=>{const k=/^FND-(\d+)$/.exec(f&&typeof f.fid==='string'?f.fid:'');if(k)m=Math.max(m,+k[1])})};ids.forEach(id=>{const d0=recRead(id);if(d0){one(d0.review);(Array.isArray(d0.aiHist)?d0.aiHist:[]).forEach(h=>one(h&&h.r))}});return m}
+function runRids(){const m={};let top=1;try{const d=JSON.parse(lsGet(XKEY)||'null');if(d&&Array.isArray(d.runs)&&Array.isArray(d.ex)){const put=(rec,rid,at)=>{if(typeof rid==='string')top=Math.max(top,ridNum(rid)+1);if(rec&&typeof rid==='string'&&rid&&(!m[rec]||at>=m[rec].at))m[rec]={rid,at}};d.runs.forEach(r=>(Array.isArray(r&&r.items)?r.items:[]).forEach(i=>i&&put(i.rec,i.rid,Date.parse(i.added)||0)));d.ex.forEach(e=>e&&put(e.rec,e.rid,+e.at||0))}
+
+@@ change 7: replace near new line 603
+-  null
++ {by:m,top}} function ridGuess(id,d,rr){let best=null,imp=0;const put=(r,at)=>{if(typeof r==='string'&&r&&(!best||at>=best.at))best={rid:r,at}};if(!/^rk-/i.test(id))put(id,0);(d&&Array.isArray(d.chg)?d.chg:[]).forEach(c=>{if(!c)return;if(c.kind==='id')put(c.new,+c.at||0);if(c.kind==='import')imp=Math.max(imp,+c.at||0)});if(rr.by[id])put(rr.by[id].rid,rr.by[id].at);return best&&best.at>=imp?best.rid:''} function libAttach(ids){const t=nowIso(),rr=runRids(),okRid=r=>typeof r==='string'&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,23}$/.test(r)&&!LIB.items.some(x=>x.rid.toUpperCase()===r.toUpperCase()),add=ids.slice().sort().map(id=>{const d=recRead(id),it=libItemOf(id,d,t),g=ridGuess(id,d,rr),want=okRid(g)?g:'';LIB.items.push(it);if(want)it.rid=want;return it});const seen=new Set();LIB.items.forEach(x=>{const u=x.rid.toUpperCase();if(!u||seen.has(u))x.rid='';else seen.add(u)});LIB.next=Math.max(LIB.next||1,rr.top,...LIB.items.map(x=>ridNum(x.rid)+1));LIB.items.forEach(x=>{if(!x.rid)x.rid=nextRid()});LIB.gid=0;LIB.fseq=Math.max(+LIB.fseq||0,fseqMax(ids));return add.map(x=>x.rid)}
+function libSalvage(raw){const out=new Map(),m0={};if(typeof raw!=='string')return{sv:out,m0};const re=/\{"id":"/g;let m,n=0;while((m=re.exec(raw))&&n<5000){n++;let e=raw.indexOf('}',m.index);for(let t=0;e>0&&t<60;t++,e=raw.indexOf('}',e+1)){try{const o=JSON.parse(raw.slice(m.index,e+1));if(o&&typeof o==='object'&&typeof o.id==='string'&&!out.has(o.id))out.set(o.id,o);break}catch(x){}}}const a=/"active":"([^"\\]{0,80})"/.exec(raw);if(a)m0.active=a[1];const q=/"seq":(\{[^{}]{0,20000}\})/.exec(raw);if(q){try{m0.seq=JSON.parse(q[1])}catch(x){}}const f=/"fseq":(\d{1,7})/.exec(raw);if(f)m0.fseq=+f[1];const nx=/"next":(\d{1,7})/.exec(raw);m0.next=nx?+nx[1]:1;const rq=/"rid":"RQ-(\d{1,7})"/gi;let r;while((r=rq.exec(raw)))m0.next=Math.max(m0.next,+r[1]+1);return{sv:out,m0}}
+function libRebuild(raw,ids){const{sv,m0}=libSalvage(raw),have=new Set(ids),keep=[...sv.values()].filter(o=>have.has(o.id));LIB=libFrom({v:2,active:m0.active||'',next:m0.next||1,items:keep,seq:m0.seq||{},fseq:m0.fseq||0,gid:0});libAttach(ids.filter(id=>!sv.has(id)));LIB.fseq=Math.max(+LIB.fseq||0,fseqMax(ids));const a=libItem(LIB.active);if(!a||a.archived)LIB.active=(LIB.items.find(x=>!x.archived)||LIB.items[0]||{}).id||'';return keep.length}
+function renderBad(){const ks=badKeys();$('#lib-bad').hidden=!ks.length;if(ks.length)$('#lib-bad-t').textContent=`Damaged data kept in this browser: ${ks.map(k=>{const b=badInfo(k);return b.w+(b.when?` (${b.when})`:'')}).join(', ')}. Backups don't include it, so copy it if you might need it.`}
+function badWarn(){if(!BAD.length)return;const p=choose("Some saved data couldn't be read",BAD.map(b=>b.msg).join(' ')+" Backups don't include damaged data, so copy it if you might need it.",[['copy','Copy damaged data','primary']]);$('#cfm-no').textContent='Close';p.then(v=>{if(v==='copy')copy(badText(),'Copied the damaged data. Paste it into a text file to keep it.')})
+
+@@ change 8: replace near new line 614
+- 
++ !libHold&&
+
+@@ change 9: insert near new line 1291
+- 
++ renderBad();
+
+@@ change 10: insert near new line 1398
+- 
++ const raw=lsGet(XKEY);
+
+@@ change 11: replace near new line 1398
+- lsGet(XKEY)
++ raw
+
+@@ change 12: replace near new line 1398
+- RUNS=d0&&Array.isArray(d0.runs)&&Array.isArray(d0.ex)
++ const ok=!!(d0&&Array.isArray(d0.runs)&&Array.isArray(d0.ex));if(!ok&&raw!==null&&!runsHold){runsHold=true;BAD.push({k:'runs',msg:"The saved test runs couldn't be read, so they were left unchanged. Nothing new is saved to them until you choose what to do in Execution: copy the damaged data, or keep a copy of it and start a new list.",st:"Couldn't read the saved test runs: they were left unchanged."})}RUNS=ok
+
+@@ change 13: insert near new line 1399
+- 
++ return false}if(runsHold){runsErr='bad';
+
+@@ change 14: replace near new line 1414
+- ,
++ ;$('#ex-bad').hidden=!runsHold;const 
+
+@@ change 15: replace near new line 1415
+- 
++ bad'?"Not saved: the saved test runs couldn't be read, so nothing is saved to them until you choose an option above.":runsErr==='
+
+@@ change 16: replace near new line 1444
+- 
++ runsHold?" It is not saved yet, because the saved test runs couldn't be read: choose an option above.":
+
+@@ change 17: replace near new line 1446
+- 
++ runsHold?" It is not saved yet, because the saved test runs couldn't be read: choose an option above.":
+
+@@ change 18: replace near new line 1460
+- 
++ ${runsHold?"the saved test runs couldn't be read (choose an option above)":`
+
+@@ change 19: insert near new line 1460
+- 
++ `}
+
+@@ change 20: replace near new line 1501
+- 
++ ,rbad=0
+
+@@ change 21: replace near new line 1505
+- saveRuns()
++ if(!saveRuns()&&runsHold)rbad=1
+
+@@ change 22: insert near new line 1506
+- 
++ ${rbad?" The test runs are not saved yet, because the saved test runs couldn't be read: choose an option in Execution.":''}
+
+@@ change 23: insert near new line 1530
+- 
++ 
+$('#lib-bad-copy').addEventListener('click',()=>copy(badText(),'Copied the damaged data. Paste it into a text file to keep it.'));
+$('#ex-bad-copy').addEventListener('click',()=>copy(badText(),'Copied the damaged data. Paste it into a text file to keep it.'));
+$('#lib-bad-del').addEventListener('click',()=>{const ks=badKeys();if(!ks.length)return;confirmBox('Delete the kept copies?',`This permanently deletes ${ks.length===1?'the damaged copy':`the ${ks.length} damaged copies`} kept in this browser (${ks.map(k=>badInfo(k).w).join(', ')}). It can't be undone. Copy the damaged data first if you might need it.`,'Delete copies',()=>{ks.forEach(lsDel);renderBad();say('#lib-status','Deleted the kept copies of damaged data.','ok')})});
+$('#ex-bad-keep').addEventListener('click',()=>{if(!runsHold)return;const raw=lsGet(XKEY);if(raw!==null&&!keepBad(XKEY,raw)){say('#ex-status',"Couldn't keep a copy: browser storage is full. Copy the damaged data, free some space, then try again.",'err');return}runsHold=false;runsErr='';const ok=saveRuns();renderEx();if(ok)say('#ex-status','Kept a copy of the damaged test runs under Damaged data in the library. New test runs are saved again.','ok')});
+
+@@ change 24: insert near new line 1596
+- 
++ BAD=[];runsHold=false;libHold=false;const lraw=lsGet(LKEY),rids0=recIds();
+
+@@ change 25: replace near new line 1596
+- 
++ 
+if(!LIB&&(lraw!==null||rids0.length)){const kept=lraw===null?'':keepBad(LKEY,lraw),keptMsg=lraw===null?'':kept?' The damaged index is kept as a copy (Damaged data, in the library).':' A copy of the damaged index could not be kept because browser storage is full, so the rebuilt index is not saved yet.';if(lraw!==null&&!kept)libHold=true;
+if(rids0.length){const sv=libRebuild(lraw,rids0);BAD.push({k:'lib',msg:`${lraw===null?'The library index was missing':"The library index couldn't be read"}, so it was rebuilt from the ${pl(rids0.length,'saved requirement')} found in this browser${sv?` (${sv} kept the ID and title recorded in the index)`:''}. Nothing was deleted or overwritten. Check the IDs, titles and archived requirements in the library.${keptMsg}`,st:`${lraw===null?'The library index was missing':"Couldn't read the library index"}: rebuilt it from ${pl(rids0.length,'saved requirement')}. Nothing was deleted.`})}
+else BAD.push({k:'lib',msg:`The library index couldn't be read and no saved requirements were found, so a new library was started.${keptMsg}`,st:"Couldn't read the library index and no saved requirements were found, so a new library was started."})}
+else if(LIB){const orph=rids0.filter(id=>!LIB.items.some(x=>x.id===id));if(orph.length){const ad=libAttach(orph);BAD.push({k:'orph',msg:`${pl(ad.length,'saved requirement')} ${ad.length===1?'was':'were'} missing from the library index and ${ad.length===1?'was':'were'} added back: ${ad.join(', ')}. Nothing was deleted.`,st:`Added back ${pl(ad.length,'saved requirement')} missing from the library index.`})}}
+
+
+@@ change 26: replace near new line 1604
+- ,
++ ;let 
+
+@@ change 27: insert near new line 1604
+- 
++ 
+if(id&&!(hotNew&&hotNew.active===id)&&!recRead(id)&&lsGet(RKEY(id))!==null){const bi=libItem(id),kept=keepBad(RKEY(id),lsGet(RKEY(id))),nx=LIB.items.find(x=>x.id!==id&&!x.archived&&recRead(x.id));BAD.push({k:'rec',msg:`The saved data of ${bi.rid} couldn't be read, so it was not opened and was left unchanged. It stays in the library${kept?', and a copy is kept under Damaged data in the library':''}.${nx?` Opened ${nx.rid} instead.`:' Started a new draft instead.'}`,st:`Couldn't read the saved data for ${bi.rid}: it was left unchanged and not opened.`});id=nx?nx.id:''}
+
+@@ change 28: replace near new line 1610
+- if(note)status(note,'ok');else if(migNote)status(migNote,'ok'
++ const bn=BAD.map(b=>b.st).join(' ');if(bn)note=bn+(note?' '+note:'');if(note)status(note,BAD.length?'err':'ok');else if(migNote)status(migNote,'ok');if(BAD.length)badWarn(

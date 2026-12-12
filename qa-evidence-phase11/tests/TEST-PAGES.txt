@@ -1,0 +1,13 @@
+Test pages used in Phase 11 (all made from the Phase 11 index.html; a one-line script is inserted after <head>, at character 39):
+
+cap.html     <script>window.__errs=[];addEventListener("error",...);addEventListener("unhandledrejection",...)</script>
+             Records script errors and unhandled rejections in window.__errs. Used by p11.js and aud6.js.
+nostore.html <script>Object.defineProperty(window,"localStorage",{get(){throw new DOMException(...,"SecurityError")}})</script>
+             Browser storage blocked. Used by st_S2n.js.
+quota.html   <script>Storage.prototype.setItem patched: writing a key that starts with "tcg.bad." throws QuotaExceededError; plus the cap.html error capture</script>
+             Simulates a full browser storage at the moment a copy of damaged data must be kept. Used by P11-16 and P11-17.
+harness.html A page with no app code. p11.js and aud6.js run here and load cap.html / quota.html in iframes on the same origin.
+pre_p9.html / pre_p10.html  Phase 8 and Phase 9 builds, used only to seed the regression chains (seed_A.js, seed10.js), as in earlier phases.
+
+Server: serve_p11.py (127.0.0.1 ports 8794 and 8795; saves each stage's JSON to results-p11). Started for this run and stopped at the end.
+Origins: 127.0.0.1:8794 Phase 9 chain; localhost:8794 Phase 10 suites, then AUD-6; 127.0.0.1:8795 P11 suite, then AUD-1..5 and AUD-7 (cleared first); localhost:8795 screenshots.

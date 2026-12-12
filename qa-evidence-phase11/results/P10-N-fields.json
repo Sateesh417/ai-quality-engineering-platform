@@ -1,0 +1,233 @@
+[
+ {
+  "id": "P10-FLD-01",
+  "mod": "Requirement fields",
+  "sc": "New requirement starts with empty fields and shows the next requirement ID",
+  "data": "New requirement after 4 saved ones",
+  "exp": "Module, title, description empty; Requirement ID empty with placeholder RQ-005 and a help line",
+  "act": "placeholder=RQ-005; help=\"Leave it empty to get RQ-005 when you save, or type your own.\"; ws=\"New requirement\" / \"Module not set\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-02",
+  "mod": "Requirement fields",
+  "sc": "Generate with all required fields empty",
+  "data": "Empty module, title and description",
+  "exp": "Stops before Claude; names all three fields; marks them invalid; focus on Module name; nothing added to the library",
+  "act": "status=\"Generating needs the module name, requirement title and requirement description. Fill in the required fields first.\"; aria-invalid=true,true,true; focus #mod; prompts=0; library 4",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-03",
+  "mod": "Requirement fields",
+  "sc": "Save requirement with only the description",
+  "data": "Description typed; module and title empty",
+  "exp": "Save refused with the two missing fields named; description error cleared; the draft text is kept in this browser",
+  "act": "status=\"Saving needs the module name and requirement title. Fill in the required fields first.\"; library 4; scratch req=\"A registered patient should be able to select a specialization.\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-04",
+  "mod": "Requirement fields",
+  "sc": "Save as draft with only module and title",
+  "data": "Module \"Appointment Management\", title, no description",
+  "exp": "A draft is created (not lost), named by the title, with the module; not a saved requirement",
+  "act": "RQ-005 draft \"Draft with module and title only\" module=\"Appointment Management\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-05",
+  "mod": "Requirement fields",
+  "sc": "Save the example requirement with a typed Requirement ID",
+  "data": "Module Appointment Management; ID REQ-001; title Patient Appointment Booking; description from the request; platform Web",
+  "exp": "Saved as REQ-001 with that title and module; header and context line show all three; only a \"created\" history entry",
+  "act": "REQ-001 \"Patient Appointment Booking\" Appointment Management saved Web; hint before save: \"REQ-001 will be the requirement ID when you save this requirement.\"; context: Module: Appointment Management Requirement ID: REQ-001 Title: Patient Appointment Booking; history: created",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-06",
+  "mod": "Requirement fields",
+  "sc": "Requirement ID validation on a saved requirement",
+  "data": "RQ-002 (used), \"bad id!\", empty, 30 characters, then REQ-001 again",
+  "exp": "Each wrong value shows an error and changes nothing; typing the current ID clears the error",
+  "act": "#1: \"RQ-002 is already used by another requirement. Pick another ID.\" rid=REQ-001; #2: \"Use 1 to 24 letters, digits, dots, dashes or underscores for the requirement ID, starting with a letter or digit.\" rid=REQ-001; #3: \"Enter a requirement ID. A saved requirement always has one.\" rid=REQ-001; #4: \"Use 1 to 24 letters, digits, dots, dashes or underscores for the requirement ID, starting with a letter or digit.\" rid=REQ-001; #5: \"\" rid=REQ-001",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-07",
+  "mod": "Requirement fields",
+  "sc": "Change the Requirement ID of a saved requirement",
+  "data": "REQ-001 → APPT-REQ-001",
+  "exp": "Library, header and context use the new ID; history records the change",
+  "act": "status=\"Requirement ID changed from REQ-001 to APPT-REQ-001. Links, test runs and exports use the new ID.\"; history: {\"at\":1797073730997,\"kind\":\"id\",\"old\":\"REQ-001\",\"new\":\"APPT-REQ-001\",\"v\":1}",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-08",
+  "mod": "Requirement fields",
+  "sc": "Test case IDs come from the module name when the prefix is empty",
+  "data": "Module Appointment Management, prefix empty, 3 cases (mocked Claude)",
+  "exp": "TC-APPOINTMENT-001..003; the prefix help says so",
+  "act": "TC-APPOINTMENT-001, TC-APPOINTMENT-002, TC-APPOINTMENT-003; help=\"New test case IDs look like TC-APPOINTMENT-001, from the module name. Existing IDs never change.\"",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-09",
+  "mod": "Requirement data integration",
+  "sc": "Generation prompt carries module, requirement ID, title and description",
+  "data": "Prompt captured from the mocked Claude call",
+  "exp": "Prompt has Module, Requirement ID, Requirement title, the numbered description line and the stated-or-implied rule",
+  "act": "All 5 parts found: Module: Appointment Management | Requirement ID: APPT-REQ-001 | Requirement title: Patient Appointment Booking | REQ-001: A registered patient should be able to select a specialization | states or reasonably implies",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-10",
+  "mod": "Requirement fields",
+  "sc": "Changing the title flags the cases for review",
+  "data": "Title → \"Patient Appointment Booking and Confirmation\", 3 cases",
+  "exp": "All 3 cases Needs review with the reason; history \"name\" entry lists them; library name updated; Mark all reviewed button shown",
+  "act": "flagged 3/3; history name \"Patient Appointment Booking\" → \"Patient Appointment Booking and Confirmation\" aff=TC-APPOINTMENT-001,TC-APPOINTMENT-002,TC-APPOINTMENT-003; status=\"Requirement title changed. 3 test cases are flagged for review, and AI findings from before the change are marked outdated.\"; button=\"Mark 3 reviewed\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-11",
+  "mod": "Requirement fields",
+  "sc": "Mark all reviewed, with confirm and undo",
+  "data": "3 flagged cases",
+  "exp": "After confirm 0 flagged; Undo brings back 3; doing it again leaves 0",
+  "act": "after mark 0, after undo 3, final 0",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-12",
+  "mod": "Requirement fields",
+  "sc": "Changing the module",
+  "data": "Appointment Management → Appointments",
+  "exp": "History \"module\" entry; library module updated; new IDs would use TC-APPOINTMENTS-; existing case IDs unchanged; no case flagged",
+  "act": "history {\"at\":1797073734280,\"v\":1,\"kind\":\"module\",\"old\":\"Appointment Management\",\"new\":\"Appointments\",\"by\":\"edit\"}; help=\"New test case IDs look like TC-APPOINTMENTS-001, from the module name. Existing IDs never change.\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-22",
+  "mod": "Requirement fields",
+  "sc": "ID, title and module changes are logged with the version they apply to",
+  "data": "History of APPT-REQ-001 after the ID, title and module changes",
+  "exp": "Each id, name and module entry carries a version number of 1 or more",
+  "act": "module v1, name v1, id v1",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-13",
+  "mod": "Requirement fields",
+  "sc": "Enter in the title field does not start generation",
+  "data": "Press Enter in Requirement title",
+  "exp": "No Claude call and no replace dialog",
+  "act": "prompts=0; dialog hidden=true",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-14",
+  "mod": "Requirement fields",
+  "sc": "Switching requirements neither loses nor overwrites typed values",
+  "data": "Type a title in APPT-REQ-001 without leaving the field, open RQ-002, come back",
+  "exp": "APPT-REQ-001 keeps the typed title and logs it; RQ-002 shows its own values",
+  "act": "stored \"Typed title not yet committed\", last history name; RQ-002 fields APPT | RQ-002 | A registered patient can book an appointment.; back: \"Typed title not yet committed\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-15",
+  "mod": "Requirement fields",
+  "sc": "Library rename of a requirement that is not open",
+  "data": "RQ-002 → \"Book an appointment (renamed)\"",
+  "exp": "Stored record title, form title and library name agree; history entry; its 4 cases flagged for review",
+  "act": "record \"Book an appointment (renamed)\", form \"Book an appointment (renamed)\", flagged 4; status \"Saved the new title. Links, test runs and exports use it from now on. Its test cases are flagged for review because the title changed.\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-16",
+  "mod": "Requirement fields",
+  "sc": "Duplicate a requirement",
+  "data": "APPT-REQ-001 with 3 cases",
+  "exp": "Copy has its own ID, title \"… (copy)\", same module, new case IDs; original unchanged",
+  "act": "RQ-006 \"Typed title not yet committed (copy)\" Appointments; cases TC-APPOINTMENT-004,TC-APPOINTMENT-005,TC-APPOINTMENT-006",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-17",
+  "mod": "Security",
+  "sc": "HTML in module and title is shown as text",
+  "data": "Module <img onerror>, title <script>…",
+  "exp": "Header, context line, library and reports show the raw text; no element is created; no script runs",
+  "act": "ws-name=\"<script>window.__p10y=1</script>T&\"'\"; context has text=true; injected elements=0; __p10x=undefined, __p10y=undefined",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-18",
+  "mod": "Requirement fields",
+  "sc": "Length limits",
+  "data": "Title of 200 and module of 100 characters set by script",
+  "exp": "Stored title 120, module 80; field limits 120, 80 and 24",
+  "act": "stored 120/80; maxlength 120/80/24",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-19",
+  "mod": "Requirement fields",
+  "sc": "Fields are locked while Claude writes cases",
+  "data": "Generate 3 cases with a slow mocked Claude",
+  "exp": "Module, title and ID read-only during generation, editable after",
+  "act": "during true,true,true; after false,false,false",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-N-fields"
+ },
+ {
+  "id": "P10-FLD-20",
+  "mod": "Accessibility",
+  "sc": "Required fields are marked for assistive technology",
+  "data": "Module name, title, description",
+  "exp": "aria-required=true and a label on each; Requirement ID and prefix have labels",
+  "act": "aria-required true,true,true; labels 1,1,1,1,1",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-N-fields"
+ }
+]
