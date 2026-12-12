@@ -1,0 +1,11 @@
+Test pages served by serve_audit.py next to the app copy (index.html, identical to the project file).
+
+== cap.html: index.html with this text inserted at character 39 (nothing else changed)
+<script>window.__errs=[];addEventListener("error",e=>__errs.push("error: "+e.message));addEventListener("unhandledrejection",e=>__errs.push("rejection: "+String(e.reason&&e.reason.message||e.reason)));</script>
+
+== nostore.html: index.html with this text inserted at character 39 (nothing else changed)
+<script>Object.defineProperty(window,"localStorage",{configurable:true,get(){throw new DOMException("The operation is insecure.","SecurityError")}});</script>
+
+== pre_p9.html: Phase 8 build, sha256 64f9d7db127c6421299797008daf0df96933ec614755170b82f880c98bc0c58c (used to seed the Phase 9 regression chain, as in Phase 9)
+
+== pre_p10.html: Phase 9 build, sha256 df9b8ed08c17877e655c2b527d60598fcd34755dff52f4722d260a4408bb4f4e (used only by the invalid first seeding attempt, see results-invalid-seed/README.txt)

@@ -1,0 +1,8 @@
+First-run and earlier-attempt files (test mistakes, kept as evidence):
+- AUD-2 first run: RTM-01 regex read digits from neighbouring cells; VER-03 selected cases by a line ID that had been renumbered; DUP-01 check was too loose (passed for the wrong reason). Fixed; rerun.
+- AUD-3 first run: AI-12 used a position-based criterion that did not test the security property. Replaced by a delimiter / data-only-rule criterion; rerun.
+- AUD-4: attempt 1 crashed (retest offered only for Fail/Blocked; script tried a Pass). Attempt 2: report rows from attempt 1's run mixed in; dialog regex wrong. Attempt 3: archived rows hidden in the library list, so restore failed. Attempt 4: Execution figures read before the view was visible. Attempt 5 is final.
+- AUD-5 first run: TSV parser ignored quotes; AI findings copy (a text list) was parsed as a spreadsheet. Fixed; rerun.
+- AUD-6 first run on localhost:8793: harness bug "new W().Event" broke 5 tests; AUD-INT-11 cleared that origin's test data before failing. Rerun on localhost:8792 (Phase 10 chain data) with a restore-on-error guard.
+- AUD-6 second run on localhost:8792: INT-03 picked a Fail result that was not the latest for its case and looked the row up by the old case ID snapshot (the case had been renamed). Fixed: pick the latest result of a case that still exists and find the row by its rec|ck key.
+- AUD-6 third run: INT-03 found no case whose latest result is Fail in this data set (every Fail had a later Pass). Generalised: flip the latest result of a case (Fail/Blocked → Pass, or Pass → Fail). Checked separately that all 9 results and 72 run items still resolve to their cases after the round trip.

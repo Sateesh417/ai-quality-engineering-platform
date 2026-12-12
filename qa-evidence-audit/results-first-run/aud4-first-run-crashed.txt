@@ -1,0 +1,1 @@
+aud4 first run crashed at the retest step: the script tried to retest a Pass result, but Retest is offered only for Fail/Blocked results (correct product behaviour). Tests AUD-EXE-01..07 had run; results not saved because the script stopped. EXE-07 had already shown: typed 5000, stored 4000, no maxlength, no message.

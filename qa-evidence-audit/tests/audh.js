@@ -1,0 +1,21 @@
+// QA audit helpers (12 Dec 2026). Test harness only: nothing here changes the app's code. Claude is MOCKED wherever a test needs AI.
+window.U={
+errs:[],
+watch(){if(window.__uw)return;window.__uw=1;addEventListener('error',e=>U.errs.push('error: '+e.message));addEventListener('unhandledrejection',e=>U.errs.push('rejection: '+String(e.reason&&e.reason.message||e.reason)))},
+F(sel,v,commit=true){const e=T.$(sel);e.value=v;T.fire(e,'input');if(commit)T.fire(e,'change')},
+async fresh(){T.$('#ws-new').click();await T.wait(80);if(!T.$('#cfm').hidden){const b=T.$$('#cfm-acts button').find(x=>/Discard/.test(x.textContent));if(b)b.click();else T.$('#cfm-no').click();await T.wait(80)}},
+async req(mod,title,desc,pfs=['Web']){await this.fresh();this.F('#mod',mod);this.F('#rtitle',title);this.F('#req',desc);T.pfs(pfs);await T.wait(60)},
+async gen(list){P.custom(list.length);T.mock({gen:()=>list});const s=await T.generate();if(s==='confirm'){await T.pick('Replace');await T.until(()=>!T.$('#gen').disabled&&T.$('#stop').hidden,20000);await T.wait(60)}return T.status()},
+mk(i,o={}){return Object.assign({title:'Case '+i,type:'Positive',priority:'High',preconditions:'User is signed in',steps:['Open the page','Do the action '+i,'Check the result'],test_data:'data '+i,expected:'Result '+i+' is shown',req:['REQ-001']},o)},
+vis(el){return!!el&&!el.hidden&&!!(el.offsetWidth||el.offsetHeight||el.getClientRects().length)},
+views(){return T.$$('.tabs [data-v]').map(b=>b.dataset.v)},
+shown(){return this.views().filter(v=>this.vis(T.$('#v-'+v)))},
+bad(txt){return(String(txt).match(/\bNaN\b|\bundefined\b|\[object Object\]|\bnull\b/g)||[])},
+async cap(btn){return T.cap(()=>btn.click())},
+tsv(t){return this.dsv(t,'\t')},
+csv(t){return this.dsv(t,',')},
+dsv(t,D){const rows=[];let row=[],f='',q=false,start=true;const s=String(t||'');for(let i=0;i<s.length;i++){const ch=s[i];if(q){if(ch==='"'){if(s[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}else if(ch==='"'&&start){q=true;start=false}else if(ch===D){row.push(f);f='';start=true}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&s[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f='';start=true}else{f+=ch;start=false}}if(f||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.length>1||r[0]!=='')},
+async imp(txt){T.openLib();await T.wait(60);T.$('#lib-import').click();await T.wait(60);const t=T.$('#imp-text');t.value=txt;T.fire(t,'input');T.$('#imp-go').click();await T.wait(150);const prev=T.$('#imp-prev').textContent,btn=T.$('#imp-go').textContent,st0=T.$('#imp-status').textContent;let done='';if(/^Import/.test(btn)&&!T.$('#imp-go').disabled){T.$('#imp-go').click();await T.wait(250);done=T.$('#lib-status').textContent}if(!T.$('#impm').hidden)T.$('#imp-no').click();await T.wait(60);T.closeLib();return{prev,btn,st0,done}},
+async backup(){T.openLib();await T.wait(60);const t=await T.cap(()=>T.$('#lib-export').click());await T.wait(80);if(!T.$('#modal').hidden){const v=T.$('#mtext').value;T.$('#mclose').click();T.closeLib();return v}T.closeLib();return t},
+num(t){const m=String(t).match(/-?\d+/);return m?+m[0]:null},
+};U.watch();'audit helpers ready'

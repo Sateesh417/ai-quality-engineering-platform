@@ -1,0 +1,77 @@
+[
+ {
+  "file": "A1-description-has-400-lines.png",
+  "chars": 25783,
+  "lastLine": "- Rule 400: the system accepts input value number 400 correctly."
+ },
+ {
+  "file": "A2-traceability-stops-at-line-311.png",
+  "rtmRows": 311,
+  "lastRow": "REQ-311 Rule 311: the system accepts input value number 311 correctly. 0 0 0 0 0 Not covered"
+ },
+ {
+  "file": "B1-import-600-adds-500-no-warning.png",
+  "status": "Imported 500 requirements: CAP-0, CAP-1, CAP-2, CAP-3, CAP-4 … P-493, CAP-494, CAP-495, CAP-496, CAP-497, CAP-498, CAP-499.",
+  "library": 501
+ },
+ {
+  "file": "C1-library-before-corruption.png",
+  "status": "Imported 20 requirements: RQ-016, RQ-015, RQ-014, RQ-009, RQ-002, RQ-003, RQ-004",
+  "libraryRows": 19,
+  "stored": 21
+ },
+ {
+  "file": "C2-library-after-corrupted-index-1-row.png",
+  "libraryRows": 1,
+  "status": "Saved in this browser · 16:01",
+  "recordsInStorage": 21
+ },
+ {
+  "file": "D1-execution-after-corrupted-runs-no-warning.png",
+  "runOptions": 1,
+  "warning": false
+ },
+ {
+  "file": "E1-reports-before-requirement-delete.png",
+  "text": [
+   "RUN-001\tTest run 1 · 12 Dec 2026\tWeb\t\t\t18\t2\t0\t0\t16\t0\t100%\t11%",
+   "RUN-002\tTest run 2 · 12 Dec 2026\tWeb\t\t\t36\t1\t0\t1\t34\t0\t50%\t6%",
+   "RUN-003\tTest run 1 · 12 Dec 2026\tWeb\t\t\t18\t2\t0\t0\t16\t0\t100%\t11%",
+   "RUN-002\tWeb\tREQ-201\tPatient Appointment Booking v2\tTC-APPOINTMENT-009\tReason of 200 characters\tBlocked\t2026-12-12\tQA Tester\t\tThe reason box is missing",
+   "RUN-003\tRQ-011\tA registered patient can book an appointment.\tTC-APPT-002\tPass\t2026-12-12\tQA Tester\tYes",
+   "RUN-003\tRQ-011\tA registered patient can book an appointment.\tTC-APPT-002\tFail\t2026-12-12\tQA Tester\tNo: retested since",
+   "RUN-002\tREQ-201\tPatient Appointment Booking v2\tTC-APPOINTMENT-008\tPass\t2026-12-12\tQA Tester\tYes",
+   "RUN-002\tREQ-201\tPatient Appointment Booking v2\tTC-APPOINTMENT-008\tFail\t2026-12-12\tQA Tester\tNo: retested since",
+   "RUN-001\tRQ-002\tBook an appointment (renamed)\tTC-APPT-002\tPass\t2026-12-12\tQA Tester\tYes",
+   "RUN-001\tRQ-002\tBook an appointment (renamed)\tTC-APPT-002\tFail\t2026-12-12\tQA Tester\tNo: retested since"
+  ]
+ },
+ {
+  "file": "E2-reports-after-requirement-delete.png",
+  "deleted": {
+   "rid": "RQ-009",
+   "dialog": "This permanently deletes RQ-009 \"Login sign-in (sample)\" from this browser: 12 test cases, 1 saved version and its AI review data (0 findings). Execution keeps 24 run items in 2 test runs and 0 recorded results as history, shown with the IDs and titles recorded then. It leaves Traceability and the library-wide report. It can't be undone. Move its cases to another requirement first to keep them, or archive it to hide it and keep everything. Export a backup first if you might need it."
+  },
+  "text": [
+   "RUN-001\tTest run 1 · 12 Dec 2026\tWeb\t\t\t6\t2\t0\t0\t4\t0\t100%\t33%",
+   "RUN-002\tTest run 2 · 12 Dec 2026\tWeb\t\t\t24\t1\t0\t1\t22\t0\t50%\t8%",
+   "RUN-003\tTest run 1 · 12 Dec 2026\tWeb\t\t\t18\t2\t0\t0\t16\t0\t100%\t11%",
+   "RUN-002\tWeb\tREQ-201\tPatient Appointment Booking v2\tTC-APPOINTMENT-009\tReason of 200 characters\tBlocked\t2026-12-12\tQA Tester\t\tThe reason box is missing",
+   "RUN-003\tRQ-011\tA registered patient can book an appointment.\tTC-APPT-002\tPass\t2026-12-12\tQA Tester\tYes",
+   "RUN-003\tRQ-011\tA registered patient can book an appointment.\tTC-APPT-002\tFail\t2026-12-12\tQA Tester\tNo: retested since",
+   "RUN-002\tREQ-201\tPatient Appointment Booking v2\tTC-APPOINTMENT-008\tPass\t2026-12-12\tQA Tester\tYes",
+   "RUN-002\tREQ-201\tPatient Appointment Booking v2\tTC-APPOINTMENT-008\tFail\t2026-12-12\tQA Tester\tNo: retested since",
+   "RUN-001\tRQ-002\tBook an appointment (renamed)\tTC-APPT-002\tPass\t2026-12-12\tQA Tester\tYes",
+   "RUN-001\tRQ-002\tBook an appointment (renamed)\tTC-APPT-002\tFail\t2026-12-12\tQA Tester\tNo: retested since"
+  ]
+ },
+ {
+  "file": "E3-execution-still-has-the-run.png",
+  "runOptions": [
+   "RUN-003 · Test run 1 · 12 Dec 2026 (Web)",
+   "RUN-002 · Test run 2 · 12 Dec 2026 (Web)",
+   "RUN-001 · Test run 1 · 12 Dec 2026 (Web)"
+  ],
+  "rows": 18
+ }
+]

@@ -1,0 +1,112 @@
+[
+ {
+  "id": "AUD-SEC-01",
+  "mod": "Security",
+  "sc": "Stored XSS through every input",
+  "data": "HTML/script payloads in module, title, description, all case fields, search boxes, AI findings (mocked), fix preview, run fields, result fields and the URL hash; then every tab, the library, History, run history and both report scopes are shown",
+  "exp": "No payload runs; no element with onerror/onload; no injected image",
+  "act": "views shown cases,rtm,quality,ai,exec,rep; {\"attrs\":0,\"img\":0}; payload text visible as text: true",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "AUD-5-security"
+ },
+ {
+  "id": "AUD-SEC-02",
+  "mod": "Security",
+  "sc": "Payloads are kept as text",
+  "data": "Same data, read back from storage",
+  "exp": "The stored values keep the payload as plain text (shown, not run)",
+  "act": "stored title \"T \"><img src=x onerror=\"window.__x=(window.__x||0)+1\"><svg o…\"; stored type \"Positive\", priority \"Medium\" (normalised)",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "AUD-5-security"
+ },
+ {
+  "id": "AUD-SEC-03",
+  "mod": "Security",
+  "sc": "Spreadsheet formula injection in exports",
+  "data": "Case titles, expected results, test data, AI finding text, run name, actual result, defect and tester starting with = + - @ or a tab; copy Cases for Excel, RTM, mapping chain, AI findings, run and report",
+  "exp": "No exported spreadsheet cell starts with = + - @ tab or CR unless it is a plain number (cells parsed with quotes respected; Copy findings is a plain-text list, not a spreadsheet, and is checked separately in the act text)",
+  "act": "{\"Cases: Copy for Excel\":{\"chars\":1311,\"cells\":98,\"dangerous\":[]},\"RTM copy\":{\"chars\":2454,\"cells\":69,\"dangerous\":[]},\"Mapping chain\":{\"chars\":2191,\"cells\":144,\"dangerous\":[]},\"Run copy\":{\"chars\":1014,\"cells\":154,\"dangerous\":[]},\"Report copy\":{\"chars\":1568,\"cells\":172,\"dangerous\":[]}}; AI findings copy (text list) first line: \"  Issue: =1+1\"",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "AUD-5-security"
+ },
+ {
+  "id": "AUD-SEC-04",
+  "mod": "Security",
+  "sc": "Import rejects text that is not a backup",
+  "data": "Paste: \"not json\", \"[]\", {\"items\":\"x\"}, 200,000 nested brackets",
+  "exp": "A clear message each time; nothing added; no script error",
+  "act": "[\"Nothing to import: this text is not valid JSON.\",\"Nothing to import: this is not a backup from this tool. A backup has an \\\"items\\\" list.\",\"Nothing to import: this is not a backup from this tool. A backup has an \\\"items\\\" list.\",\"Nothing to import: this text is not valid JSON.\"]",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-5-security"
+ },
+ {
+  "id": "AUD-SEC-05",
+  "mod": "Security",
+  "sc": "Import size limits",
+  "data": "Paste 26 MB of text; pick a 21 MB file",
+  "exp": "Both refused with a message; page stays responsive",
+  "act": "text: \"Nothing imported: this backup is over 25 MB, larger than this browser can store.\" in 3213 ms; file: \"That file is too large to be a backup from this tool.\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-5-security"
+ },
+ {
+  "id": "AUD-SEC-06",
+  "mod": "Security",
+  "sc": "Prototype pollution through import",
+  "data": "Backup with __proto__ and constructor.prototype keys at several levels, imported",
+  "exp": "Object prototype unchanged",
+  "act": "import: \"Imported 1 requirement: RQ-023.\"; ({}).polluted undefined, polluted2 undefined, polluted3 undefined",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-5-security"
+ },
+ {
+  "id": "AUD-SEC-07",
+  "mod": "Security",
+  "sc": "Import with wrong data types",
+  "data": "Backup items whose name is an object, description a number, cases a string, a case title a number and steps a string",
+  "exp": "No script error; values become text or are dropped; the import reports what it added",
+  "act": "\"Imported 1 requirement: RQ-024. Skipped 1 without valid data.\"; WT-1 present false; WT-2 case title \"5\", steps [], priority \"Medium\"; errors ",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-5-security"
+ },
+ {
+  "id": "AUD-SEC-08",
+  "mod": "Security",
+  "sc": "Import cap of 500 requirements",
+  "data": "Paste a backup with 600 small requirements, look at the preview (not imported)",
+  "exp": "The preview says only 500 are imported, or refuses",
+  "act": "status \"Check what will be added below, then press Import.\"; preview \"What will be added CAP-0 cap 0 · 0 cases · Saved CAP-1 cap 1 · 0 cases · Saved CAP-2 cap 2 · 0 cases · Saved CAP-3 cap 3 · 0 cases · Saved CAP-4 cap 4 · 0 cases · Saved CAP-5 cap 5 · 0 cases · Saved C\"",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "AUD-5-security"
+ },
+ {
+  "id": "AUD-SEC-09",
+  "mod": "Security",
+  "sc": "XSS through an imported backup",
+  "data": "Backup whose every text field (names, IDs, module, title, description, case fields, findings, runs, results) holds HTML payloads; preview, import, then every view",
+  "exp": "No payload runs",
+  "act": "preview {\"attrs\":0,\"img\":0}; after import and all views {\"attrs\":0,\"img\":0}; import \"Imported 1 requirement: RQ-025 and 1 test run with 1 result.\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-5-security"
+ },
+ {
+  "id": "AUD-SEC-10",
+  "mod": "Security",
+  "sc": "No script errors during stage 5",
+  "data": "All of the above",
+  "exp": "No uncaught errors",
+  "act": "[]",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-5-security"
+ }
+]

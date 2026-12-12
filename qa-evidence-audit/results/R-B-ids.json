@@ -1,0 +1,90 @@
+[
+ {
+  "id": "P9-ID-01",
+  "mod": "Test Case IDs",
+  "sc": "Reload after migration renames nothing again",
+  "data": "Workspace from P9-MIG",
+  "exp": "IDs and history identical after a reload (migration runs once)",
+  "act": "gid=1; 18 IDs unchanged",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "B-ids"
+ },
+ {
+  "id": "P9-ID-02",
+  "mod": "Test Case IDs",
+  "sc": "Generate cases in a new requirement whose module prefix is already used",
+  "data": "RQ-004, module LOGIN, 4 cases (mocked Claude)",
+  "exp": "New IDs continue after the highest TC-LOGIN number and clash with no other requirement",
+  "act": "RQ-004: TC-LOGIN-019, TC-LOGIN-020, TC-LOGIN-021, TC-LOGIN-022; workspace unique=true",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "B-ids"
+ },
+ {
+  "id": "P9-ID-03",
+  "mod": "Test Case IDs",
+  "sc": "New module prefix starts its own sequence",
+  "data": "Module PAY, 2 cases (mocked Claude)",
+  "exp": "TC-PAY-001, TC-PAY-002",
+  "act": "TC-PAY-001, TC-PAY-002",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "B-ids"
+ },
+ {
+  "id": "P9-ID-04",
+  "mod": "Test Case IDs",
+  "sc": "Duplicate a test case",
+  "data": "TC-PAY-001 → Duplicate",
+  "exp": "Copy gets the next free ID TC-PAY-003 and a new internal key",
+  "act": "TC-PAY-001, TC-PAY-003, TC-PAY-002",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "B-ids"
+ },
+ {
+  "id": "P9-ID-05",
+  "mod": "Test Case IDs",
+  "sc": "Add a test case by hand",
+  "data": "Add case",
+  "exp": "Gets TC-PAY-004, unique in the workspace",
+  "act": "TC-PAY-001, TC-PAY-003, TC-PAY-002, TC-PAY-004",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "B-ids"
+ },
+ {
+  "id": "P9-ID-06",
+  "mod": "Test Case IDs",
+  "sc": "Invalid and duplicate IDs are rejected on rename",
+  "data": "TC-LOGIN-001 renamed to: empty, spaces, \"TC LOGIN 9\", \"<b>x</b>\", \"-ABC\", 41 chars, TC-LOGIN-004 (other requirement), tc-login-002 (same requirement, other letter case), TC-PAY-001",
+  "exp": "Each rejected with a message and aria-invalid; the ID stays TC-LOGIN-001",
+  "act": "empty / rejected / true / Enter a test case ID. It stays TC-LOGIN-001. | spaces only / rejected / true / Enter a test case ID. It stays TC-LOGIN-001. | contains spaces / rejected / true / Use letters, numbers, dots, dashes or underscores (up to 40), starting | HTML / rejected / true / Use letters, numbers, dots, dashes or underscores (up to 40), starting | starts with a dash / rejected / true / Use letters, numbers, dots, dashes or underscores (up to 40), starting | 41 characters / rejected / true / Use letters, numbers, dots, dashes or underscores (up to 40), starting | used in RQ-001 or RQ-004 / rejected / true / TC-LOGIN-004 is already used in RQ-001. Test case IDs are unique acros | same as another case here, different case / rejected / true / tc-login-002 is already used in this requirement. Test case IDs are un | used in RQ-005 / rejected / true / TC-PAY-001 is already used in RQ-0",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "B-ids"
+ },
+ {
+  "id": "P9-ID-07",
+  "mod": "Test Case IDs",
+  "sc": "Rename a test case ID: links, findings and history follow",
+  "data": "TC-LOGIN-001 (RQ-002, 1 AI finding) → LOGIN-RESET-01",
+  "exp": "Case keeps its key and requirement links; the finding now names LOGIN-RESET-01; history records the change; the AI review is not marked outdated",
+  "act": "err=\"\", key kept=true, reqs=REQ-001, findings moved 1/1, history=true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "B-ids"
+ },
+ {
+  "id": "P9-ID-08",
+  "mod": "Test Case IDs",
+  "sc": "Undo a rename",
+  "data": "Toast Undo right after P9-ID-07",
+  "exp": "ID is TC-LOGIN-001 again, finding follows back",
+  "act": "now TC-LOGIN-001",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "B-ids"
+ }
+]

@@ -1,0 +1,10 @@
+{
+ "libraryBefore": 501,
+ "backupItems": 501,
+ "backupChars": 663934,
+ "libraryAfter": 1001,
+ "added": 500,
+ "result": "Imported 500 requirements: RQ-002, RQ-003, RQ-004, RQ-005, RQ-006, RQ-007, RQ-00 …  RQ-482, RQ-483, RQ-484, RQ-485, RQ-486, RQ-487, RQ-488, RQ-489, RQ-490, RQ-491, RQ-492, RQ-493, RQ-494, RQ-495, RQ-496, RQ-497, RQ-498, RQ-499, RQ-500, RQ-501.",
+ "previewTail": "was CAP-498: that ID is already used here, so it gets a new one)Nothing already in this browser is changed or replaced. Imported cases and AI findings get their own internal keys and finding IDs here.",
+ "errs": []
+}

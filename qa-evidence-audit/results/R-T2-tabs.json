@@ -1,0 +1,13 @@
+[
+ {
+  "id": "P9-TAB-03",
+  "mod": "Storage",
+  "sc": "Reload after the other tab changed data",
+  "data": "Reload tab 1, then edit",
+  "exp": "Tab 1 shows tab 2's title; the lock is gone; the new edit is saved",
+  "act": "title after reload \"Changed in tab 2\"; stored priority Medium; header \"Saved in this browser · 15:39\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "T2-tabs"
+ }
+]

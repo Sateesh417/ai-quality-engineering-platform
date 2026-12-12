@@ -1,0 +1,123 @@
+[
+ {
+  "id": "AUD-INT-01",
+  "mod": "Data integrity",
+  "sc": "Everything is the same after a reload",
+  "data": "Copy of all stored keys; load the app, show every tab and the library; compare the stored data",
+  "exp": "Every requirement record, the library and the test runs are unchanged in content",
+  "act": "28 keys compared (26 requirements, 7 runs, 11 results); changed []; added []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-02",
+  "mod": "Data integrity",
+  "sc": "Reloaded page shows the stored data",
+  "data": "Load the app; compare the header and Execution with storage",
+  "exp": "Header shows the active requirement and its case count; the run list has every stored run",
+  "act": "{\"ws\":\"RQ-019\",\"exp\":\"RQ-019\",\"cases\":\" 2 cases\",\"stored\":2,\"runs\":7,\"storedRuns\":7}",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-03",
+  "mod": "Security",
+  "sc": "Edited stored result is not detected",
+  "data": "Change a stored Fail result to Pass directly in browser storage, then load the app",
+  "exp": "The app detects or flags the edited result (expected for an audit trail); a frontend-only app cannot, so this records what happens",
+  "act": "Error: W is not a constructor",
+  "st": "Fail",
+  "kind": "Risk check",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-04",
+  "mod": "Security",
+  "sc": "HTML written straight into storage is not run",
+  "data": "Put HTML payloads into a stored case title, expected result, requirement title, run name and result fields; load the app, show every tab, the library, run history and both report scopes",
+  "exp": "No payload runs; no element with onerror/onload",
+  "act": "Error: W is not a constructor",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-05",
+  "mod": "Data integrity",
+  "sc": "Corrupted library index",
+  "data": "Replace tcg.lib.v1 with \"{not json\", load the app",
+  "exp": "The user is told the library could not be read; the requirement records are not orphaned or overwritten",
+  "act": "message \"Saved in this browser · 15:55\"; header RQ-001 Login sign-in (sample); library rows 1 (were 26); index rewritten true; records 26 → 26, not in the new index: 25; RQ-001 record overwritten true; script errors []",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-06",
+  "mod": "Data integrity",
+  "sc": "Corrupted record of the open requirement",
+  "data": "Replace the open requirement's record with \"{bad\", load the app, change nothing",
+  "exp": "A message; the damaged record is not overwritten until the user acts",
+  "act": "message \"Couldn't read the saved data for RQ-019, so it opened empty. | Draft saved in this browser · 15:52\"; stored value after load: \"{\\\"platforms\\\":[\\\"Web\\\"],\\\"ver\\\":0,\\\"base\\\":\\\"\\\",\\\"vers\\\":[],\\\"chg\\\":[],\\\"snap\\\":{},\\\"qhist\\\":[],\\\"lastRun\\\":null,\\\"sugg\\\":[],\\\"rej\\\":[],\\\"rvNo\\\":\"; errors []",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-07",
+  "mod": "Data integrity",
+  "sc": "Corrupted test-run store",
+  "data": "Replace tcg.runs.v1 with \"{bad\", load the app, open Execution, then create a new run",
+  "exp": "A message that the runs could not be read; the damaged data is not overwritten without a warning",
+  "act": "Error: W is not a constructor",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-08",
+  "mod": "Data integrity",
+  "sc": "Library entry whose record is missing",
+  "data": "Remove the record of a requirement that is not open, load the app, open that requirement from the library",
+  "exp": "A clear message; no script error",
+  "act": "opened RQ-001; message \"Saved in this browser · 15:52 | Couldn't open RQ-001: its saved data is missing or damaged. | \"; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-09",
+  "mod": "Data integrity",
+  "sc": "Test results with unknown status and missing fields",
+  "data": "Give one stored result the status \"Hacked\" and remove its number and date; load the app, show Execution and Reports",
+  "exp": "No NaN/undefined; no script error",
+  "act": "Error: W is not a constructor",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-10",
+  "mod": "Security",
+  "sc": "No requests to other hosts",
+  "data": "Load the app and show every tab; list the hosts it loaded resources from",
+  "exp": "Only this page's host and the Google Fonts stylesheet host",
+  "act": "[\"fonts.googleapis.com\",\"fonts.gstatic.com\"]",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-11",
+  "mod": "Backup and restore",
+  "sc": "Backup, empty the workspace, restore, compare",
+  "data": "Export a backup (copy), remove all app keys, load the app (fresh sample), import the backup, export again, compare requirement by requirement",
+  "exp": "Every requirement comes back with the same title, module, description, versions and cases (title, expected result, steps, links, type, priority, platform); runs and results come back with the same statuses",
+  "act": "Error: W is not a constructor",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ }
+]

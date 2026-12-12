@@ -1,0 +1,40 @@
+(async()=>{P.res=[];P.stage='H-reports-backup';
+const pex=JSON.parse(sessionStorage.getItem('p9ex')||'null');
+await P.t('P9-EX-12','Execution','Results survive a page reload','Results from stage G, page reloaded','Same stored results (byte-identical)',()=>({ok:!!pex&&JSON.stringify(T.runs().ex.slice(0,pex.ex.length))===JSON.stringify(pex.ex),act:`${pex?.ex.length} results before reload; identical after=${JSON.stringify(T.runs().ex.slice(0,pex?.ex.length))===JSON.stringify(pex?.ex)}`}));
+T.tab('rep');T.$('#rp-scope').value='all';T.fire(T.$('#rp-scope'),'change');await T.wait(120);const secs=T.$$('#rp-body h3').map(h=>h.firstChild.textContent.trim());
+const covS=T.$$('#rp-body section.cs').find(s=>/^Requirement coverage/.test(s.querySelector('h3').textContent)),covH=[...covS.querySelectorAll('th')].map(t=>t.textContent);
+await P.t('P9-REP-01','Reports','All-requirements report sections','Scope: All requirements','8 sections; coverage table has Not confirmed, Confirmed coverage and Linked incl. not confirmed',()=>({ok:secs.length===8&&['Not confirmed','Confirmed coverage','Linked, incl. not confirmed'].every(h=>covH.includes(h)),act:secs.join(' | ')+' // '+covH.join(', ')}));
+const L=P.L(),act=L.items.filter(x=>!x.archived).length,rowsC=covS.querySelectorAll('tbody tr').length;
+await P.t('P9-REP-02','Reports','Coverage rows match the library','All requirements scope','One row per requirement that is not archived',()=>({ok:rowsC===act,act:`${rowsC} rows, ${act} active requirements (${L.items.length} total)`}));
+const rp=await T.cap(()=>T.$('#rp-copy').click());
+await P.t('P9-REP-03','Reports','Copy report for Excel','Copy for Excel','Every section title appears in the copied text',()=>({ok:secs.every(s=>rp.includes(s)),act:`${rp.length} characters; ${rp.split('\r\n').length} lines`}));
+T.$('#rp-scope').value='cur';T.fire(T.$('#rp-scope'),'change');await T.wait(80);const cs=T.$('#rp-body').textContent;
+await P.t('P9-REP-04','Reports','This-requirement report','Scope: This requirement','Report names the current requirement only',()=>({ok:cs.includes(T.ws().id),act:T.$('#rp-body .note').textContent.slice(0,140)}));
+// ---------- backup ----------
+const before=P.snap(),X0=T.runs(),L0=P.L();
+const bk=await T.cap(()=>T.$('#rp-json').click());let B=null;try{B=JSON.parse(bk)}catch(e){}
+await P.t('P9-BK-01','Backup','Export a JSON backup (copy path)','Export JSON backup with no download permission available (local test page)','Valid JSON with every library requirement, every run and every result',()=>({ok:!!B&&B.items.length===L0.items.length&&B.runs.runs.length===X0.runs.length&&B.runs.ex.length===X0.ex.length,act:B?`${B.items.length} requirements, ${B.runs.runs.length} runs, ${B.runs.ex.length} results; ${bk.length} characters; status "${T.$('#rp-status').textContent}"`:'not JSON'}));
+const imp=async txt=>{T.openLib();await T.wait(40);T.$('#lib-import').click();await T.wait(40);const ta=T.$('#imp-text');ta.value=txt;T.fire(ta,'input');T.$('#imp-go').click();await T.wait(150);return{st:T.$('#imp-status').textContent,prev:T.$('#imp-prev').textContent,btn:T.$('#imp-go').textContent}};
+let r=await imp('{this is not json');
+await P.t('P9-BK-02','Backup','Import rejects text that is not JSON','"{this is not json"','Error; nothing changed',()=>({ok:/not valid JSON/.test(r.st)&&JSON.stringify(P.snap())===JSON.stringify(before),act:r.st}));
+T.$('#imp-no').click();r=await imp('{"hello":"world","list":[1,2]}');
+await P.t('P9-BK-03','Backup','Import rejects JSON that is not a backup','{"hello":"world"}','Error; nothing changed',()=>({ok:/not a backup/.test(r.st)&&JSON.stringify(P.snap())===JSON.stringify(before),act:r.st}));
+T.$('#imp-no').click();r=await imp(bk);
+await P.t('P9-BK-04','Backup','Import preview before anything is added','The backup from P9-BK-01 (every ID already in use)','Preview lists the requirements, says clashing test case IDs get new IDs; nothing stored yet',()=>({ok:/^Import \d+ requirements? and \d+ runs?/.test(r.btn)&&/get new ones/.test(r.prev)&&/ → /.test(r.prev)&&JSON.stringify(P.snap())===JSON.stringify(before),act:`button "${r.btn}"; preview: ${r.prev.replace(/\s+/g,' ').slice(0,300)}`}));
+T.$('#imp-go').click();await T.wait(250);const ist=T.$('#lib-status').textContent||T.$('#imp-status').textContent;T.closeLib();
+const after=P.snap(),L1=P.L(),X1=T.runs();
+const origSame=Object.keys(before).filter(k=>k.startsWith('tcg.rec.')).every(k=>after[k]===before[k]);
+await P.t('P9-BK-05','Backup','Import adds and never overwrites','Import the full backup into the same workspace','All '+L0.items.length+' requirements added with new requirement IDs; every existing record byte-identical; existing runs and results unchanged',()=>({ok:L1.items.length===2*L0.items.length&&origSame&&JSON.stringify(X1.runs.slice(0,X0.runs.length))===JSON.stringify(X0.runs)&&JSON.stringify(X1.ex.slice(0,X0.ex.length))===JSON.stringify(X0.ex),act:`"${ist.slice(0,160)}"; items ${L0.items.length}→${L1.items.length}; originals identical=${origSame}`}));
+const ids=P.allIds();
+await P.t('P9-BK-06','Backup','Imported case IDs are unique in the workspace','All case IDs after import','No duplicate test case ID (case-insensitive)',()=>({ok:P.uniq(ids),act:`${ids.length} case IDs, ${new Set(ids.map(x=>x.toUpperCase())).size} distinct`}));
+const allF=P.recs().flatMap(x=>[...(x.d?.review?.findings||[]),...(x.d?.aiHist||[]).flatMap(h=>h?.r?.findings||[])]).map(f=>f.fid);
+await P.t('P9-BK-07','Backup','Imported finding IDs are unique','All finding IDs after import','No duplicate FND ID',()=>({ok:allF.length>0&&new Set(allF).size===allF.length,act:`${allF.length} findings, ${new Set(allF).size} distinct`}));
+const newRuns=X1.runs.slice(X0.runs.length),keys=new Set(L1.items.slice(L0.items.length).map(x=>x.id));
+const resolve=i=>{const d=after['tcg.rec.'+i.rec];if(!d)return null;return JSON.parse(d).cases.find(c=>c.key===i.ck)||null};
+const unres=newRuns.flatMap(r=>r.items.filter(i=>keys.has(i.rec)&&!resolve(i)).map(i=>r.id+':'+i.cid)),toNew=newRuns.every(r=>r.items.every(i=>keys.has(i.rec)||String(i.rec).startsWith('x:')));
+await P.t('P9-BK-08','Backup','Imported runs point to the imported cases','Every item of every imported run','Each item points to an imported record and finds its case by its new internal key',()=>({ok:newRuns.length===X0.runs.length&&toNew&&unres.length===0,act:`${newRuns.length} runs, ${newRuns.reduce((s,r)=>s+r.items.length,0)} items; all point to imported records=${toNew}; unresolved: ${unres.slice(0,8).join(', ')||'none'}`}));
+const newEx=X1.ex.slice(X0.ex.length),nset=new Set(newEx.map(e=>e.n)),rt=newEx.filter(e=>e.retest),rtOk=rt.every(e=>e.prev!=null&&nset.has(e.prev));
+await P.t('P9-BK-09','Backup','Imported retest results keep their link to the earlier result','Retest results in the imported runs','prev points to the imported copy of the earlier result',()=>({ok:rt.length>0&&rtOk,act:`${newEx.length} imported results, ${rt.length} retests, links ok=${rtOk}`}));
+T.tab('exec');T.$('#ex-run').value=newRuns.at(-1).key;T.fire(T.$('#ex-run'),'change');await T.wait(120);const ebt=T.$('#ex-body').textContent;
+await P.t('P9-BK-10','Backup','Imported run renders with its results','Open the last imported run','No "No longer in its requirement" rows; result counts shown',()=>({ok:!/No longer in its requirement/.test(ebt)&&/Passed/.test(ebt),act:ebt.replace(/\s+/g,' ').slice(0,200)}));
+return await P.save()})()
