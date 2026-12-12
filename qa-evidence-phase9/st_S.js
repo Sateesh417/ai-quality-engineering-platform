@@ -1,0 +1,14 @@
+(async()=>{P.res=[];P.stage='S-storage';
+await P.open(P.L().items.find(x=>/multi-platform/.test(x.name)&&!x.archived).rid);const rid=T.ws().id,key=T.item(rid).id,c=T.cur().cases[0],old=JSON.parse(localStorage.getItem('tcg.rec.'+key)).cases.find(x=>x.key===c.key).expected,GROW=' Extra detail. '.repeat(2000);
+let n=0;for(const sz of [1<<20,1<<16,1<<12,256,16]){try{for(;;){localStorage.setItem('zz.fill.'+(n++),'x'.repeat(sz))}}catch(e){}}
+const full=(()=>{try{localStorage.setItem('zz.t','x'.repeat(64));localStorage.removeItem('zz.t');return false}catch(e){return true}})();
+let err=null;try{T.tab('cases');T.field(c.id,'expected',old+GROW);await T.wait(150)}catch(e){err=e.message}
+const pageV=document.querySelector(`#body tr.det[data-id="${c.id}"] [data-f="expected"]`)?.value;const st1=T.status()+' | '+T.ws().saved,inStore=JSON.parse(localStorage.getItem('tcg.rec.'+key)).cases.find(x=>x.key===c.key).expected;
+await P.t('P9-STO-01','Storage','Browser storage full while editing','Storage filled to the quota ('+n+' filler keys), then a case edit that adds 30,000 characters','No crash; a clear "storage is full" message; the edit stays on the page; the stored copy is not corrupted (still the old text)',()=>({ok:full&&!err&&/full/i.test(st1)&&pageV===old+GROW&&inStore===old,act:`full=${full}; error=${err}; message "${st1}"; stored text unchanged=${inStore===old}; page keeps the edit=${pageV===old+GROW}`}));
+const runs0=localStorage.getItem('tcg.runs.v1');T.tab('exec');await T.wait(60);let rs='';try{const row=T.$$('#ex-body tr[data-xk]')[0];const cid=row.querySelector('td.id').firstChild.textContent;rs=await P.record(cid,'Pass')}catch(e){rs='Error '+e.message}
+await P.t('P9-STO-02','Storage','Recording a result while storage is full','Record Pass with storage full','Message says the result is kept on this page only and to export a backup; stored runs unchanged',()=>({ok:/kept on this page only/.test(rs)&&/full/.test(rs)&&localStorage.getItem('tcg.runs.v1')===runs0,act:rs}));
+Object.keys(localStorage).filter(k=>k.startsWith('zz.')).forEach(k=>localStorage.removeItem(k));T.tab('cases');T.field(c.id,'title',T.cur().cases[0].title.replace(/ \(after space freed\)$/,'')+' (after space freed)');await T.wait(200);
+const after=JSON.parse(localStorage.getItem('tcg.rec.'+key)).cases.find(x=>x.key===c.key);
+await P.t('P9-STO-03','Storage','Saving resumes after space is freed','Remove the filler keys, edit again','Both edits saved; message cleared',()=>({ok:after.expected===old+GROW&&/after space freed/.test(after.title)&&!/full/i.test(T.ws().saved),act:`stored: grown text saved=${after.expected===old+GROW}, title "${after.title}"; header "${T.ws().saved}"`}));
+T.tab('exec');await T.wait(80);T.$('#ex-run').value=T.$('#ex-run').value;T.fire(T.$('#ex-run'),'change');await T.wait(60);const rs2=T.$('#ex-status').textContent;
+return await P.save()})()

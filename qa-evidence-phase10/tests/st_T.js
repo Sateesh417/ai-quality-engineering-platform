@@ -1,0 +1,4 @@
+(async()=>{P.res=[];P.stage='T-tabs';const t=window.__t0;const msg=T.status()+' | '+T.ws().saved;T.tab('cases');await T.wait(40);const np=t.pri==='Low'?'High':'Low';T.field(t.id,'priority',np);await T.wait(200);const st=JSON.parse(localStorage.getItem('tcg.rec.'+t.rk)).cases.find(c=>c.key===t.key);
+await P.t('P9-TAB-01','Storage','Two tabs: the other tab changed the workspace','Tab 1 and tab 2 open on the same requirement; tab 2 renames case '+t.id,'Tab 1 shows "changed in another tab… reload"',()=>({ok:/another tab/.test(msg),act:msg}));
+await P.t('P9-TAB-02','Storage','Two tabs: the stale tab cannot overwrite','After P9-TAB-01, tab 1 changes the priority of the same case','Stored record keeps tab 2\'s title and is not overwritten by tab 1',()=>({ok:st.title==='Changed in tab 2'&&st.priority!==np,act:`stored title "${st.title}", priority ${st.priority} (tab 1 tried ${np}); tab 1 header "${T.ws().saved}"`}));
+return await P.save()})()

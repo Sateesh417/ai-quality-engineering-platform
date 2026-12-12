@@ -1,0 +1,35 @@
+[
+ {
+  "id": "P9-STO-01",
+  "mod": "Storage",
+  "sc": "Browser storage full while editing",
+  "data": "Storage filled to the quota (71 filler keys), then a case edit that adds 30,000 characters",
+  "exp": "No crash; a clear \"storage is full\" message; the edit stays on the page; the stored copy is not corrupted (still the old text)",
+  "act": "full=true; error=null; message \"Opened RQ-011. | Not saved: browser storage is full. Export a backup, then delete requirements you no longer need.\"; stored text unchanged=true; page keeps the edit=true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "S-storage"
+ },
+ {
+  "id": "P9-STO-02",
+  "mod": "Storage",
+  "sc": "Recording a result while storage is full",
+  "data": "Record Pass with storage full",
+  "exp": "Message says the result is kept on this page only and to export a backup; stored runs unchanged",
+  "act": "Result #19 (Pass for TC-P-X-001) is kept on this page only: it could not be saved in this browser because storage is full. Export a backup before you close the page.",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "S-storage"
+ },
+ {
+  "id": "P9-STO-03",
+  "mod": "Storage",
+  "sc": "Saving resumes after space is freed",
+  "data": "Remove the filler keys, edit again",
+  "exp": "Both edits saved; message cleared",
+  "act": "stored: grown text saved=true, title \"Web case 901: sign in with valid email variant 901 (after space freed)\"; header \"Saved in this browser · 13:50\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "S-storage"
+ }
+]

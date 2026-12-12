@@ -1,0 +1,14 @@
+// Phase 9 storage-blocked tests, rerun on the Phase 10 build. Adapted: module name and title are filled before Generate (required since Phase 10). Claude is MOCKED.
+(async()=>{P.res=[];P.stage='S2-nostore';const errs=[];window.addEventListener('error',e=>errs.push(e.message));
+const st0=T.$('#status').textContent+' | '+(T.$('#ws-saved')?.textContent||'');
+await P.t('P9-STO-04','Storage','Browser blocks storage','Page where reading localStorage throws SecurityError','Page loads with the sample; a message says nothing is saved and to export a backup',()=>({ok:!!T.$('#body tr')&&/storage|saved/i.test(st0),act:st0}));
+T.$('#ws-new').click();await T.wait(80);T.setReq('No-storage check: the user can add an item to the wishlist.\n- Wishlist shows the item.');const p=T.$('#prefix');p.value='NOS';T.fire(p,'input');
+for(const[q,v]of[['#mod','Wishlist'],['#rtitle','Add to wishlist (no storage)']]){const e=T.$(q);e.value=v;T.fire(e,'input');T.fire(e,'change')}
+const r=T.$('input[name="cmode"][value="custom"]');if(r&&!r.checked){r.checked=true;T.fire(r,'change')}T.count(3);T.mock({});const g=await T.generate();
+const rows=T.$$('#body tr.r').length,hdr=T.$('#ws-id').textContent+' '+T.$('#ws-saved').textContent;
+await P.t('P9-STO-05','Storage','Work continues in memory when storage is blocked','New requirement (module and title filled), generate 3 (mocked Claude)','3 cases on the page; header says they are not saved; no script errors',()=>({ok:rows===3&&/Not saved|blocked|this page/i.test(hdr+T.status())&&errs.length===0,act:`rows=${rows}; header "${hdr}"; status "${T.status()}"; errors ${JSON.stringify(errs)}`}),'Mocked AI');
+T.tab('exec');await T.wait(60);T.$('#ex-new').click();await T.wait(80);T.$('#pk-all').click();T.$('#run-go').click();await T.wait(120);const row=T.$$('#ex-body tr[data-xk]')[0];const cid=row.querySelector('td.id').firstChild.textContent;const rs=await P.record(cid,'Pass');
+await P.t('P9-STO-06','Storage','Recording a result when storage is blocked','New run, Pass for the first case','Saved on the page with a message that it is not stored and to export a backup',()=>({ok:/kept on this page only/.test(rs)&&/blocked/.test(rs)&&errs.length===0,act:rs}));
+const bk=await T.cap(()=>{T.tab('rep');T.$('#rp-json').click()});let B=null;try{B=JSON.parse(bk)}catch(e){}
+await P.t('P9-STO-07','Storage','Backup still works when storage is blocked','Export JSON backup','Backup holds the in-memory requirement with its title and module, its 3 cases, the run and the result',()=>({ok:!!B&&B.items.some(i=>i.data.cases.length===3&&i.data.title==='Add to wishlist (no storage)'&&i.data.module==='Wishlist')&&B.runs.ex.length===1,act:B?`${B.items.length} requirement(s), ${B.runs.runs.length} run(s), ${B.runs.ex.length} result(s); titles ${B.items.map(i=>i.data.title).join(' | ')}`:'no JSON: '+bk.slice(0,80)}));
+return await P.save()})()

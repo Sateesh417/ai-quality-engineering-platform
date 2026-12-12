@@ -1,0 +1,68 @@
+[
+ {
+  "id": "P10-BK-03",
+  "mod": "Backup and import",
+  "sc": "Restore a Phase 10 backup into an empty workspace",
+  "data": "Empty workspace (sample only) + backup of 10 requirements and 3 runs",
+  "exp": "All requirements added; the sample RQ-001 clash gets a new ID; every other requirement keeps its ID, title and module",
+  "act": "Imported 10 requirements: RQ-002, RQ-003, RQ-004, RQ-005, RQ-006, APPT-REQ-001, RQ-007, RQ-008, RQ-009, REQ-201 and 3 test runs with 9 results.; preview: What will be addedRQ-002 Login sign-in (sample) · 12 cases · Saved (was RQ-001: that ID is already used here, so it gets a new one) 12 test case IDs are already used here and get new ones: TC-LOGIN-00; missing RQ-002,RQ-003,RQ-004,RQ-005,RQ-006,RQ-007,RQ-008",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "P10-B2-import"
+ },
+ {
+  "id": "P10-BK-04",
+  "mod": "Backup and import",
+  "sc": "Restored requirements keep their data",
+  "data": "Every restored requirement compared field by field with the backup",
+  "exp": "Title, module, meta0, cases, Needs review flags, findings (status, reason, kind, optional, review number), basis, AI history and change history equal; one \"import\" history entry added",
+  "act": "Differences: APPT-REQ-001 history",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "P10-B2-import"
+ },
+ {
+  "id": "P10-BK-05",
+  "mod": "Backup and import",
+  "sc": "Restored runs keep results and requirement snapshots",
+  "data": "Runs and results in the backup",
+  "exp": "Same number of runs and results; every result keeps status, defect, title and module snapshot",
+  "act": "runs 3/3; results 9/9; equal=true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-B2-import"
+ },
+ {
+  "id": "P10-BK-06",
+  "mod": "Backup and import",
+  "sc": "Import a backup made by the Phase 9 build",
+  "data": "Phase 9 export: 4 requirements without title fields, 1 run, 3 results",
+  "exp": "4 added with new IDs; titles from the old names, modules from the old module field; meta0 set; archived copy stays archived; run and 3 results added",
+  "act": "Imported 4 requirements: RQ-010, RQ-011, RQ-012, RQ-013 and 1 test run with 3 results.; Login sign-in (sample)/LOGIN; A registered patient can book an appointment./APPT; Invoice PDF download (custom name)/; A registered patient can book an appointment. (copy)/APPT; new IDs RQ-010,RQ-011,RQ-012,RQ-013",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-B2-import"
+ },
+ {
+  "id": "P10-BK-07",
+  "mod": "Backup and import",
+  "sc": "Findings from a Phase 9 backup get kinds and are not shown as outdated",
+  "data": "Imported RQ-011 with FND findings from Phase 9 (open, open, ignored, resolved)",
+  "exp": "Kinds Unsupported, Missing coverage, Incorrect mapping, Case defect; statuses kept; marked latest review; note that the review ran before titles were recorded",
+  "act": "Unsupported:open:Latest review #1 | Missing coverage:open:Latest review #1 | Incorrect mapping:ignored:Latest review #1 | Case defect:resolved:Latest review #1",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-B2-import"
+ },
+ {
+  "id": "P10-BK-08",
+  "mod": "Security",
+  "sc": "Backup with wrong types, huge values and HTML in the new fields",
+  "data": "Title as number, array and 500 characters; module as object, null and 300+ characters with <svg onload>; bad meta0, basis and finding fields",
+  "exp": "Import works; title and module become text within 120 and 80 characters (falling back to the item name); HTML shown as text; no script runs; AI tab renders",
+  "act": "Imported 3 requirements: HX-1, HX-2, HX-3.; HX-1:string:42:string:2; HX-2:string:120:string:80; HX-3:string:2:string:0; __p10b=undefined",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-B2-import"
+ }
+]

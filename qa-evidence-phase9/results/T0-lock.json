@@ -1,0 +1,13 @@
+[
+ {
+  "id": "P9-LC-18",
+  "mod": "Requirement lifecycle",
+  "sc": "Requirement box is locked while Claude writes",
+  "data": "Generate (mocked, slow), then Stop",
+  "exp": "While writing: requirement text and module read-only, platform boxes disabled; after Stop: editable again",
+  "act": "while writing {\"req\":true,\"prefix\":true,\"pfs\":true}; after Stop {\"req\":false,\"prefix\":false,\"pfs\":false}",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "T0-lock"
+ }
+]

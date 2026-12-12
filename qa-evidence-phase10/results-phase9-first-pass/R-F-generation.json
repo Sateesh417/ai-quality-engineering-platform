@@ -1,0 +1,101 @@
+[
+ {
+  "id": "P9-GEN-01",
+  "mod": "Generation",
+  "sc": "Exactly 1 case",
+  "data": "Count 1, Web, mocked Claude returns what is asked",
+  "exp": "1 case, ID TC-G1291-001 (new module), one request",
+  "act": "1 case(s) TC-G1291-001; 1 request; \"Wrote 1 case.\"",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "F-generation"
+ },
+ {
+  "id": "P9-GEN-02",
+  "mod": "Generation",
+  "sc": "Exactly 10 cases, replacing the old ones",
+  "data": "Count 10 → Replace",
+  "exp": "10 cases, one request, IDs unique in the workspace",
+  "act": "10 cases, 1 request, unique=true; \"Wrote 10 cases.\"",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "F-generation"
+ },
+ {
+  "id": "P9-GEN-03",
+  "mod": "Generation",
+  "sc": "Exactly 50 cases in batches",
+  "data": "Count 50 → Replace",
+  "exp": "50 cases in 2 requests of 25 (second says \"part 2 of 2\"), IDs unique",
+  "act": "50 cases, 2 requests, unique=true",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "F-generation"
+ },
+ {
+  "id": "P9-GEN-04",
+  "mod": "Generation",
+  "sc": "Exactly 100 cases (maximum)",
+  "data": "Count 100 → Replace",
+  "exp": "100 cases in 4 requests; IDs unique in the whole workspace",
+  "act": "100 cases, 4 requests, first TC-G1291-062, last TC-G1291-161, workspace unique=true",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "F-generation"
+ },
+ {
+  "id": "P9-GEN-05",
+  "mod": "Generation",
+  "sc": "Invalid counts are refused",
+  "data": "0, 101, -5, 2.5, abc, empty, 1e3",
+  "exp": "Each one is marked invalid with a message",
+  "act": "\"0\": invalid=true \"The smallest count is 1.\"; \"101\": invalid=true \"The largest count is 100 per run. Use Add more cases after that.\"; \"-5\": invalid=true \"The smallest count is 1.\"; \"2.5\": invalid=true \"Enter a whole number from 1 to 100.\"; \"abc\": invalid=true \"Enter how many cases you want, from 1 to 100.\"; \"\": invalid=true \"Enter how many cases you want, from 1 to 100.\"; \"1e3\": invalid=true \"The largest count is 100 per run. Use Add more cases after that.\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "F-generation"
+ },
+ {
+  "id": "P9-GEN-06",
+  "mod": "Generation",
+  "sc": "Generate is blocked with an invalid count",
+  "data": "Count 0 → Generate",
+  "exp": "No request to Claude; message asks for 1 to 100; cases unchanged",
+  "act": "requests 0→0; \"Enter a number of cases from 1 to 100 first.\"",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "F-generation"
+ },
+ {
+  "id": "P9-GEN-07",
+  "mod": "Generation",
+  "sc": "Add more cases keeps existing ones",
+  "data": "100 cases, count 10, Add more cases",
+  "exp": "110 cases; the 100 originals unchanged; the prompt lists existing titles so they are not repeated; new IDs continue",
+  "act": "110 cases; originals kept=true; last TC-G1291-171; status \"Added 10 cases.\"",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "F-generation"
+ },
+ {
+  "id": "P9-GEN-08",
+  "mod": "Generation",
+  "sc": "Multi-platform generation",
+  "data": "Web + Android + iOS, count 3",
+  "exp": "3 cases per platform (9), each tagged with its platform, one request per platform naming it, IDs unique",
+  "act": "[[\"Web\",3],[\"Android\",3],[\"iOS\",3]]; 3 requests",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "F-generation"
+ },
+ {
+  "id": "P9-GEN-09",
+  "mod": "Generation",
+  "sc": "Claude returns fewer, duplicate or malformed cases",
+  "data": "Count 5 per platform; mocked answer per platform: 2 copies of the same case, a non-JSON line, an array, 1 more case",
+  "exp": "Duplicate and malformed lines skipped; 2 cases kept per platform; message says fewer cases came back than asked",
+  "act": "Web cases 2; status \"Wrote 6 cases of the 15 asked (Web 2 of 5, Android 2 of 5, iOS 2 of 5). Skipped 3 that repeated an existing case.\"",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "F-generation"
+ }
+]

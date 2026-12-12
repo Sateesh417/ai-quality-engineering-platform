@@ -1,0 +1,90 @@
+[
+ {
+  "id": "P9-MIG-01",
+  "mod": "Data migration",
+  "sc": "Old workspace with the same Test Case IDs in 3 requirements opens in the new version",
+  "data": "pre-Phase-9 build: RQ-001 sample (TC-LOGIN-001..012), RQ-002 (TC-LOGIN-001..003), RQ-003 duplicate of RQ-002 (TC-LOGIN-001..003)",
+  "exp": "All 18 case IDs unique across the workspace; a message lists the renamed IDs",
+  "act": "18 IDs, unique=true; message: Made 6 test case IDs unique across the workspace: RQ-003 TC-LOGIN-001 → TC-LOGIN-013, RQ-003 TC-LOGIN-002 → TC-LOGIN-014, RQ-003 TC-LOGIN-003 → TC-LOGIN-015, RQ-001 TC-LOGIN-001 → TC-LOGIN-016, RQ-001 TC-LOGIN-002 → TC-LOGIN-017, RQ-001 TC-LOGIN-003 → TC-LOGIN",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "A-migration"
+ },
+ {
+  "id": "P9-MIG-02",
+  "mod": "Data migration",
+  "sc": "Which records keep their original IDs",
+  "data": "Same as MIG-01",
+  "exp": "User requirement created first (RQ-002) keeps TC-LOGIN-001..003; later copy RQ-003 and the demo sample get new numbers",
+  "act": "RQ-002 TC-LOGIN-001,TC-LOGIN-002,TC-LOGIN-003; RQ-003 TC-LOGIN-013,TC-LOGIN-014,TC-LOGIN-015; RQ-001 renamed: TC-LOGIN-016,TC-LOGIN-017,TC-LOGIN-018…",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "A-migration"
+ },
+ {
+  "id": "P9-MIG-03",
+  "mod": "Data migration",
+  "sc": "No other case data changes during migration",
+  "data": "All cases of RQ-001..003",
+  "exp": "Every case field except the ID is identical before and after; requirement text identical; no case lost",
+  "act": "18 of 18 cases identical apart from the ID; 3 of 3 requirement texts identical",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "A-migration"
+ },
+ {
+  "id": "P9-MIG-04",
+  "mod": "Data migration",
+  "sc": "Renames are recorded in requirement history",
+  "data": "RQ-001 and RQ-003 after migration",
+  "exp": "A \"caseid\" history entry per renamed case with old and new ID",
+  "act": "RQ-001: 3 entries, RQ-003: 3 entries, e.g. {\"at\":1797063603533,\"v\":1,\"kind\":\"caseid\",\"from\":\"TC-LOGIN-003\",\"to\":\"TC-LOGIN-015\",\"why\":\"dup\",\"f\":0}",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "A-migration"
+ },
+ {
+  "id": "P9-MIG-05",
+  "mod": "Data migration",
+  "sc": "AI findings keep pointing to the right case and get permanent IDs",
+  "data": "RQ-002 review with 2 findings (made by the old build, no finding IDs)",
+  "exp": "Findings keep case IDs TC-LOGIN-001/002 (RQ-002 kept them); each has a unique FND-nnnnn ID",
+  "act": "[[\"FND-00001\",\"TC-LOGIN-001\"],[\"FND-00002\",\"TC-LOGIN-002\"]]",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "A-migration"
+ },
+ {
+  "id": "P9-MIG-06",
+  "mod": "Data migration",
+  "sc": "Execution history is unchanged and still resolves to the executed case",
+  "data": "RUN-001 results #1 Pass and #2 Fail recorded for the sample TC-LOGIN-001 (old build)",
+  "exp": "Stored results byte-identical; the run row for that case shows its new ID with both results",
+  "act": "ex identical=true; result #1 rec=RQ-001, recorded cid TC-LOGIN-001, case now TC-LOGIN-016",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "A-migration"
+ },
+ {
+  "id": "P9-MIG-07",
+  "mod": "Data migration",
+  "sc": "Execution tab shows current IDs, no duplicates",
+  "data": "RUN-001 after migration",
+  "exp": "18 rows, 18 different case IDs; the executed case shows Fail (latest) under its new ID",
+  "act": "18 rows, unique=true, TC-LOGIN-016 row: TC-LOGIN-016RQ-001Sign in with a valid email and passwordLogin sign-in (sample) · Module: ",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "A-migration"
+ },
+ {
+  "id": "P9-MIG-08",
+  "mod": "Data migration",
+  "sc": "Workspace counters are set from existing data",
+  "data": "seq after migration",
+  "exp": "LIB.seq[\"TC-LOGIN-\"] ≥ highest number in use; migration flag set; finding counter ≥ 2",
+  "act": "gid=1, seq={\"TC-LOGIN-\":18}, max in use 18, fseq=2",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "A-migration"
+ }
+]

@@ -1,0 +1,200 @@
+[
+ {
+  "id": "P9-AIR-11",
+  "mod": "AI review",
+  "sc": "Finding IDs stay the same after a reload",
+  "data": "All finding IDs before and after reload",
+  "exp": "Identical list",
+  "act": "7 IDs before, 7 after, identical=true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "E-lifecycle"
+ },
+ {
+  "id": "P9-LC-01",
+  "mod": "Requirement lifecycle",
+  "sc": "New Requirement twice does not create records",
+  "data": "Click New requirement twice",
+  "exp": "Library count unchanged; a temporary draft only; no storage key until text is typed",
+  "act": "items 12 → 12; header Draft Not in the library yet; This is already a new, empty draft. Type or paste the requirement.",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "E-lifecycle"
+ },
+ {
+  "id": "P9-LC-02",
+  "mod": "Requirement lifecycle",
+  "sc": "Saving an empty draft is refused",
+  "data": "Save with an empty requirement box",
+  "exp": "Message; no record",
+  "act": "Nothing to save yet: type or paste a requirement first. Empty requirements are not saved to the library.",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "E-lifecycle"
+ },
+ {
+  "id": "P9-LC-03",
+  "mod": "Requirement lifecycle",
+  "sc": "Switching requirements never overwrites another one",
+  "data": "Edit RQ-013, open RQ-014, edit it, open RQ-013 again",
+  "exp": "Each requirement keeps only its own edits",
+  "act": "RQ-013: 3 lines, has its edit=true; RQ-014: has its edit=true, has A's edit=false",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "E-lifecycle"
+ },
+ {
+  "id": "P9-LC-04",
+  "mod": "Requirement lifecycle",
+  "sc": "Cannot switch while Claude is writing",
+  "data": "Open RQ-014 from the library while generation runs (mocked, slow)",
+  "exp": "Stays on RQ-013 with a message",
+  "act": "header RQ-013; message \"Wait until Claude finishes, or press Stop first.\"",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "E-lifecycle"
+ },
+ {
+  "id": "P9-LC-05",
+  "mod": "Requirement lifecycle",
+  "sc": "Archive asks first and explains the impact",
+  "data": "Archive RQ-013 (3 cases, 2 results in RUN-003)",
+  "exp": "Dialog names the case count, recorded results and AI review history, says nothing is deleted, and offers Move cases first…",
+  "act": "Archive RQ-013? — Archiving hides RQ-013 \"Switch test A: the user can export orders to CSV.\" from the library list, new test runs and the library-wide report. Nothing is deleted: its 3 test cases stay with it, 2 recorded results in 1 test run stay in Execution. Restore brings it all back. To keep testing its cases under another requirement, move them first. [Cancel | Move cases first… | Archive]",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "E-lifecycle"
+ },
+ {
+  "id": "P9-LC-06",
+  "mod": "Requirement lifecycle",
+  "sc": "Cancel keeps the requirement",
+  "data": "Cancel in P9-LC-05",
+  "exp": "Not archived",
+  "act": "archived=false",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "E-lifecycle"
+ },
+ {
+  "id": "P9-LC-07",
+  "mod": "Requirement lifecycle",
+  "sc": "Move one case to another requirement, then archive",
+  "data": "Archive RQ-013 → Move cases first… → choose only TC-SWA-001 → move to RQ-014",
+  "exp": "Modal lists target requirements and the 3 cases; Move is disabled with none selected; the case moves with the same ID and key, without old links, marked Needs review; RQ-013 is archived with 2 cases",
+  "act": "modal n=3, targets=13, disabled when none=true; moved=TC-SWA-001 reqs=[] rv=true; RQ-013 cases=2, archived=true; Moved 1 test case from RQ-013 to RQ-014. They keep their IDs and execution history and are marked Needs review in RQ-014. RQ-013 is archived.",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "E-lifecycle"
+ },
+ {
+  "id": "P9-LC-08",
+  "mod": "Requirement lifecycle",
+  "sc": "Execution history follows a moved case",
+  "data": "After P9-LC-07, open RUN-003",
+  "exp": "Row for TC-SWA-001 shows RQ-014, latest Fail with BUG-501, and \"Moved from RQ-013\"; stored results unchanged",
+  "act": "TC-SWA-001RQ-014Web case 4: sign in with valid email variant 4Moved from RQ-013. Its results stay with this run.–MediumNegativeFail12 Dec 2026 · QA Tester · BUG-501Record resultRetestHistory (1)",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "E-lifecycle"
+ },
+ {
+  "id": "P9-LC-09",
+  "mod": "Requirement lifecycle",
+  "sc": "History records both sides of the move",
+  "data": "History of RQ-013 and RQ-014",
+  "exp": "\"moveout\" in RQ-013, \"movein\" in RQ-014 with the case ID",
+  "act": "[{\"at\":1797055639876,\"v\":2,\"kind\":\"moveout\",\"to\":\"RQ-014\",\"ids\":[\"TC-SWA-001\"],\"why\":\"requirement archived\"},{\"at\":1797055639876,\"v\":2,\"kind\":\"movein\",\"from\":\"RQ-013\",\"ids\":[\"TC-SWA-001\"],\"why\":\"requirement archived\"}]",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "E-lifecycle"
+ },
+ {
+  "id": "P9-LC-10",
+  "mod": "Requirement lifecycle",
+  "sc": "Restore an archived requirement",
+  "data": "Restore RQ-013",
+  "exp": "Back in the library with its 2 cases",
+  "act": "archived=false, cases=2",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "E-lifecycle"
+ },
+ {
+  "id": "P9-LC-11",
+  "mod": "Requirement lifecycle",
+  "sc": "Delete explains the impact on cases, runs, reports and AI history",
+  "data": "Delete RQ-013",
+  "exp": "Dialog names test cases, versions, AI review data, run items and results kept, and that it leaves Traceability and reports; offers Move cases first…, Archive instead, Delete permanently",
+  "act": "This permanently deletes RQ-013 \"Switch test A: the user can export orders to CSV.\" from this browser: 2 test cases, 2 saved versions and its AI review data (0 findings). Execution keeps 2 run items in 1 test run and 1 recorded result as history, shown with the IDs and titles recorded then. It leaves Traceability and the library-wide report. It can't be undone. Move its cases to another requirement first to keep them, or archive it to hide it and keep everything. Export a backup first if you might need it. [Cancel | Move cases first… | Archive instead | Delete permanently]",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "E-lifecycle"
+ },
+ {
+  "id": "P9-LC-12",
+  "mod": "Requirement lifecycle",
+  "sc": "Move all cases, then delete",
+  "data": "Delete RQ-013 → Move cases first… → all 2 cases to RQ-014 → confirm Delete",
+  "exp": "A final confirmation names the move; RQ-013 is deleted; all 3 of its former cases live in RQ-014 with their IDs; stored results unchanged",
+  "act": "final dialog: Delete RQ-013 now? Moved 2 test cases from RQ-013 to RQ-014. They keep their IDs and execution history and are marked Needs review in RQ-01; RQ-013 exists=false; RQ-014 cases: TC-SWA-001, TC-SWA-002, TC-SWA-003",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "E-lifecycle"
+ },
+ {
+  "id": "P9-LC-13",
+  "mod": "Requirement lifecycle",
+  "sc": "Execution still resolves cases after their requirement is deleted",
+  "data": "Open RUN-003 after P9-LC-12",
+  "exp": "All 3 cases resolve to RQ-014 (not \"No longer in its requirement\")",
+  "act": "TC-SWA-001RQ-014Web case 4: sign in with valid email variant 4Moved fr | TC-SWA-002RQ-014Web case 5: sign in with valid email variant 5Moved fr | TC-SWA-003RQ-014Web case 6: sign in with valid email variant 6Moved fr",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "E-lifecycle"
+ },
+ {
+  "id": "P9-LC-14",
+  "mod": "Requirement lifecycle",
+  "sc": "Deleting a case with run results asks first",
+  "data": "Delete TC-SWA-001 (in RUN-003 with 1 result)",
+  "exp": "Dialog explains runs keep the results; Cancel keeps the case",
+  "act": "TC-SWA-001 is in 1 test run with 1 recorded result. The test runs keep those results as history, shown with the ID and title recorded when it was run. You can undo right after.",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "E-lifecycle"
+ },
+ {
+  "id": "P9-LC-15",
+  "mod": "Requirement lifecycle",
+  "sc": "Clear all cases asks first",
+  "data": "Clear all in RQ-014",
+  "exp": "Dialog with the count and impact; Cancel keeps all cases",
+  "act": "Delete all 3 test cases? This removes every test case of RQ-014. The requirement text, its versions and the AI review history stay. Test runs keep 2 recorded results for these cases as history. You can undo right after.",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "E-lifecycle"
+ },
+ {
+  "id": "P9-LC-16",
+  "mod": "Requirement lifecycle",
+  "sc": "Move a single case from its detail panel",
+  "data": "Move TC-SWA-002 to RQ-001",
+  "exp": "Only that case is preselected and moved; it keeps its ID",
+  "act": "preselected 1; status: Moved 1 test case from RQ-014 to RQ-001. They keep their IDs and execution history and are marked Needs review in RQ-001.",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "E-lifecycle"
+ },
+ {
+  "id": "P9-LC-17",
+  "mod": "Accessibility",
+  "sc": "Move dialog closes with Escape",
+  "data": "Escape in the move dialog",
+  "exp": "Dialog closes, nothing moved",
+  "act": "hidden=true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "E-lifecycle"
+ }
+]

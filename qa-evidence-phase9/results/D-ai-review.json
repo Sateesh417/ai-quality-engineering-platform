@@ -1,0 +1,112 @@
+[
+ {
+  "id": "P9-AIR-01",
+  "mod": "AI review",
+  "sc": "Every finding has a permanent finding ID and all details",
+  "data": "Mocked Claude answer with 3 findings (case, case, requirement-level)",
+  "exp": "3 findings, each FND-nnnnn unique; card shows ID, severity, category, test case, requirement, issue, reason, suggested correction",
+  "act": "AI review done: 3 findings.; FND-00003 Major TC-CPN-022 REQ-003 Expected result | FND-00004 Minor TC-CPN-023 REQ-004 Steps | FND-00005 Critical (requirement) REQ-005 Coverage",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "D-ai-review"
+ },
+ {
+  "id": "P9-AIR-02",
+  "mod": "AI review",
+  "sc": "Finding IDs are unique across the workspace",
+  "data": "All findings in every requirement and in review history",
+  "exp": "No finding ID appears twice",
+  "act": "5 findings, 5 distinct: FND-00001, FND-00002, FND-00003, FND-00004, FND-00005",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "D-ai-review"
+ },
+ {
+  "id": "P9-AIR-03",
+  "mod": "AI review",
+  "sc": "Apply a suggested fix only after a before/after preview",
+  "data": "Finding FND-00003 with a replacement for Expected result",
+  "exp": "Preview shows current and new text with the finding ID; Cancel changes nothing; Apply changes the case and marks the finding resolved",
+  "act": "preview: \"FND-00003. Expected result will be replaced as shown below. You can undo it right after.\" old=\"Message: This coupon has expired\" new=\"Message \"This coupon has expired\" is shown and the\"; after cancel unchanged=true; after apply status=resolved",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "D-ai-review"
+ },
+ {
+  "id": "P9-AIR-04",
+  "mod": "AI review",
+  "sc": "Undo an applied fix",
+  "data": "Toast Undo after P9-AIR-03",
+  "exp": "Case text restored and the finding is open again",
+  "act": "expected restored=true; status=open",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "D-ai-review"
+ },
+ {
+  "id": "P9-AIR-05",
+  "mod": "AI review",
+  "sc": "Ignore, reopen, resolve, reopen",
+  "data": "Finding FND-00004",
+  "exp": "Status goes ignored → open → resolved → open; case text untouched",
+  "act": "ignored → open → resolved → open",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "D-ai-review"
+ },
+ {
+  "id": "P9-AIR-06",
+  "mod": "AI review",
+  "sc": "Editing a reviewed case makes its findings stale",
+  "data": "Edit the title of TC-CPN-023",
+  "exp": "Its finding says \"Case changed after review\"; meta counts it; a \"Re-review 1 changed case\" button appears",
+  "act": "label=\"Case changed after review\"; meta=\"Review #1: full review 12 Dec 2026, 11:36. Cases reviewed in their current form: 6 of 7. Added or changed since: 1.\"; button=\"Re-review 1 changed case\"",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "D-ai-review"
+ },
+ {
+  "id": "P9-AIR-07",
+  "mod": "AI review",
+  "sc": "Re-review only the changed case",
+  "data": "Re-review with mocked Claude returning 1 finding for TC-CPN-023",
+  "exp": "Prompt sends only that case; new finding gets a new FND ID; the old one is marked superseded and keeps its status; history lists Re-review #2",
+  "act": "new FND-00006 for TC-CPN-023; old FND-00004 sup=2 status=open; history has Re-review #2=true",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "D-ai-review"
+ },
+ {
+  "id": "P9-AIR-08",
+  "mod": "AI review",
+  "sc": "A full re-review keeps the previous review in history",
+  "data": "Full review again (mocked)",
+  "exp": "Review #3 is current; the earlier review with its 4 findings and their IDs is in history; new finding ID differs from all earlier ones",
+  "act": "current review #3: FND-00007; history review findings: FND-00003,FND-00004,FND-00005,FND-00006",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "D-ai-review"
+ },
+ {
+  "id": "P9-AIR-09",
+  "mod": "AI review",
+  "sc": "Copied review text names the finding IDs",
+  "data": "Copy findings",
+  "exp": "Each line starts with its FND ID",
+  "act": "AI review by Claude, 12/12/2026, 11:36:05 / - FND-00007 [Minor] [Open] Test case: CPN-APPLY-6458; Requirement: REQ-002; Priority /   Issue: Priority looks low for a payment path.",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "D-ai-review"
+ },
+ {
+  "id": "P9-AIR-10",
+  "mod": "AI review",
+  "sc": "No Claude available",
+  "data": "Run review in a page without Claude",
+  "exp": "Clear message; current findings unchanged",
+  "act": "No AI review was run: it needs this page open in Claude.",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "D-ai-review"
+ }
+]

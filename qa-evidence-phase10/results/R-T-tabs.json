@@ -1,0 +1,24 @@
+[
+ {
+  "id": "P9-TAB-01",
+  "mod": "Storage",
+  "sc": "Two tabs: the other tab changed the workspace",
+  "data": "Tab 1 and tab 2 open on the same requirement; tab 2 renames case CPN-APPLY-3192",
+  "exp": "Tab 1 shows \"changed in another tab… reload\"",
+  "act": "This workspace was changed in another tab or window. To avoid overwriting those changes, nothing more is saved here. Reload the page to continue with the latest data. | Not saved: this workspace was changed in another tab or window. To avoid overwriting those changes, nothing more is saved here. Reload the page to continue with the latest data.",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "T-tabs"
+ },
+ {
+  "id": "P9-TAB-02",
+  "mod": "Storage",
+  "sc": "Two tabs: the stale tab cannot overwrite",
+  "data": "After P9-TAB-01, tab 1 changes the priority of the same case",
+  "exp": "Stored record keeps tab 2's title and is not overwritten by tab 1",
+  "act": "stored title \"Changed in tab 2\", priority High (tab 1 tried Low); tab 1 header \"Not saved: this workspace was changed in another tab or window. To avoid overwriting those changes, nothing more is saved here. Reload the page to continue with the latest data.\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "T-tabs"
+ }
+]

@@ -1,0 +1,25 @@
+(async()=>{P.res=[];P.stage='F-generation';const MOD='G'+String(Date.now()).slice(-4),PX='TC-'+MOD+'-';
+await P.newReq('Phase 9 count check: the user can search products by name.\n- Search returns matching products.\n- Empty search shows a hint.',MOD,['Web']);
+const wsU=()=>P.uniq(P.allIds()),ids=()=>T.cur().cases.map(c=>c.id),pc=()=>T.prompts.length;
+const run=async(n,choice)=>{const st=await P.gen(n,{choice});return{st,n:T.cur().cases.length,p:pc()}};
+let r=await run(1);
+await P.t('P9-GEN-01','Generation','Exactly 1 case','Count 1, Web, mocked Claude returns what is asked','1 case, ID '+PX+'001 (new module), one request',()=>({ok:r.n===1&&ids()[0]===PX+'001'&&r.p===1,act:`${r.n} case(s) ${ids()}; ${r.p} request; "${r.st}"`}),'Mocked AI');
+r=await run(10,'Replace them');
+await P.t('P9-GEN-02','Generation','Exactly 10 cases, replacing the old ones','Count 10 → Replace','10 cases, one request, IDs unique in the workspace',()=>({ok:r.n===10&&r.p===1&&wsU(),act:`${r.n} cases, ${r.p} request, unique=${wsU()}; "${r.st}"`}),'Mocked AI');
+r=await run(50,'Replace them');
+await P.t('P9-GEN-03','Generation','Exactly 50 cases in batches','Count 50 → Replace','50 cases in 2 requests of 25 (second says "part 2 of 2"), IDs unique',()=>({ok:r.n===50&&r.p===2&&/part 2 of 2/.test(T.prompts[1])&&wsU(),act:`${r.n} cases, ${r.p} requests, unique=${wsU()}`}),'Mocked AI');
+r=await run(100,'Replace them');const i100=ids();
+await P.t('P9-GEN-04','Generation','Exactly 100 cases (maximum)','Count 100 → Replace','100 cases in 4 requests; IDs unique in the whole workspace',()=>({ok:r.n===100&&r.p===4&&wsU()&&new Set(i100).size===100,act:`${r.n} cases, ${r.p} requests, first ${i100[0]}, last ${i100.at(-1)}, workspace unique=${wsU()}`}),'Mocked AI');
+const bad=['0','101','-5','2.5','abc','','1e3'].map(v=>{const x=T.count(v);return[v,x.inv,x.err]});T.count(100);
+await P.t('P9-GEN-05','Generation','Invalid counts are refused','0, 101, -5, 2.5, abc, empty, 1e3','Each one is marked invalid with a message',()=>({ok:bad.every(b=>b[1]==='true'&&b[2]),act:bad.map(b=>`"${b[0]}": invalid=${b[1]} "${b[2]}"`).join('; ')}));
+T.count('0');T.mock({});const p0=pc();T.$('#gen').click();await T.wait(150);const sGen=T.status();
+await P.t('P9-GEN-06','Generation','Generate is blocked with an invalid count','Count 0 → Generate','No request to Claude; message asks for 1 to 100; cases unchanged',()=>({ok:pc()===p0&&/1 to 100/.test(sGen)&&T.cur().cases.length===100,act:`requests ${p0}→${pc()}; "${sGen}"`}),'Mocked AI');
+T.count(10);T.mock({});T.$('#more').click();await T.until(()=>!T.$('#stop').hidden,3000);await T.until(()=>!T.$('#gen').disabled&&T.$('#stop').hidden,20000);await T.wait(80);
+await P.t('P9-GEN-07','Generation','Add more cases keeps existing ones','100 cases, count 10, Add more cases','110 cases; the 100 originals unchanged; the prompt lists existing titles so they are not repeated; new IDs continue',()=>({ok:T.cur().cases.length===110&&i100.every((x,k)=>ids()[k]===x)&&/Sign in with valid email variant|case \d+:/i.test(T.prompts[0])&&wsU(),act:`${T.cur().cases.length} cases; originals kept=${i100.every((x,k)=>ids()[k]===x)}; last ${ids().at(-1)}; status "${T.status()}"`}),'Mocked AI');
+await P.newReq('Phase 9 multi-platform: the user can log out from any page.\n- Logging out returns to the sign-in page.',MOD+'M',['Web','Android','iOS']);
+r=await run(3);const byP=['Web','Android','iOS'].map(p=>[p,T.cur().cases.filter(c=>c.platform===p).length]);
+await P.t('P9-GEN-08','Generation','Multi-platform generation','Web + Android + iOS, count 3','3 cases per platform (9), each tagged with its platform, one request per platform naming it, IDs unique',()=>({ok:byP.every(x=>x[1]===3)&&T.prompts.length===3&&['Web','Android','iOS'].every((p,k)=>T.prompts[k].includes(`for the ${p} platform`))&&wsU(),act:`${JSON.stringify(byP)}; ${T.prompts.length} requests`}),'Mocked AI');
+await P.gen(5,{choice:'Replace them',gen:(p,k)=>[T.mkCase(900+k,'Web'),T.mkCase(900+k,'Web'),'not json',['array'],T.mkCase(950+k,'Web')].map(x=>typeof x==='string'?x:x)});
+const st=T.status(),wc=T.cur().cases.filter(c=>c.platform==='Web').length;
+await P.t('P9-GEN-09','Generation','Claude returns fewer, duplicate or malformed cases','Count 5 per platform; mocked answer per platform: 2 copies of the same case, a non-JSON line, an array, 1 more case','Duplicate and malformed lines skipped; 2 cases kept per platform; message says fewer cases came back than asked',()=>({ok:wc===2&&/\b2\b.*\b5\b|fewer|only/i.test(st),act:`Web cases ${wc}; status "${st}"`}),'Mocked AI');
+return await P.save()})()

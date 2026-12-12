@@ -1,0 +1,24 @@
+[
+ {
+  "id": "P10-BK-01",
+  "mod": "Backup and import",
+  "sc": "Backup holds the new fields for every requirement",
+  "data": "Export backup of the Phase 10 workspace",
+  "exp": "Every item has data.title, data.module and data.meta0; item name and module match them; REQ-201 and the AI record carry their values",
+  "act": "10 items; mismatches none; RQ-001=\"Login sign-in (sample)\"/LOGIN; RQ-002=\"Book an appointment (renamed)\"/APPT; RQ-003=\"Invoice PDF download (custom n\"/∅; RQ-004=\"A registered patient can book \"/APPT; RQ-005=\"Draft with module and title on\"/Appointment Manageme; APPT-REQ-001=\"Typed title not yet committed\"/Appointments; RQ-006=\"Typed title not yet committed \"/Appointments; RQ-007=\"Lock check\"/LOCK; RQ-008=\"Patient Appointment Booking an\"/Appointments; REQ-201=\"Patient Appointment Booking v2\"/Appointment Manageme",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-B1-backup-export"
+ },
+ {
+  "id": "P10-BK-02",
+  "mod": "Backup and import",
+  "sc": "Backup holds the AI review details and execution snapshots",
+  "data": "AI record and runs in the backup",
+  "exp": "Findings keep kind, optional flag and review number; review keeps basis, title hash and context; results keep requirement title and module",
+  "act": "findings 4 (rn 2/3, optional 0); basis {\"TC-APPOINTMENTS-005\":\"stated\"}; runs 3, results 9, with title snapshot 6",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "P10-B1-backup-export"
+ }
+]
