@@ -1,0 +1,123 @@
+[
+ {
+  "id": "P9-EX-01",
+  "mod": "Execution",
+  "sc": "New run for one platform takes only that platform",
+  "data": "Run for Android from RQ-011 (2 Web, 2 Android, 2 iOS cases), Select all",
+  "exp": "Run holds the 2 Android cases only",
+  "act": "RUN-004: 2 items; from RQ-011: TC-G5999M-012,TC-G5999M-013; \"Created RUN-004 with 2 cases.\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "G-execution"
+ },
+ {
+  "id": "P9-EX-02",
+  "mod": "Execution",
+  "sc": "Fail needs an actual result",
+  "data": "Record Fail with no actual result",
+  "exp": "Error message; nothing saved",
+  "act": "\"Describe the actual result: what happened when the case failed.\"; results 5→5",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "G-execution"
+ },
+ {
+  "id": "P9-EX-03",
+  "mod": "Execution",
+  "sc": "Blocked needs an actual result",
+  "data": "Record Blocked with no actual result",
+  "exp": "Error; nothing saved",
+  "act": "\"Describe the actual result: what happened when the case was blocked.\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "G-execution"
+ },
+ {
+  "id": "P9-EX-04",
+  "mod": "Execution",
+  "sc": "Tester name is required",
+  "data": "Pass with tester \"  \"",
+  "exp": "Error; nothing saved",
+  "act": "\"Enter the tester's name.\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "G-execution"
+ },
+ {
+  "id": "P9-EX-05",
+  "mod": "Execution",
+  "sc": "Execution date cannot be in the future",
+  "data": "Date 2026-12-15",
+  "exp": "Error; nothing saved",
+  "act": "\"The execution date is in the future. Enter the date the case was run.\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "G-execution"
+ },
+ {
+  "id": "P9-EX-06",
+  "mod": "Execution",
+  "sc": "Record a failed result with defect and evidence",
+  "data": "Fail, actual result, BUG-900, evidence file name",
+  "exp": "Saved with all fields; row shows Fail and BUG-900",
+  "act": "\"Saved result #6: Fail for TC-G5999M-012.\"; stored {\"n\":6,\"cid\":\"TC-G5999M-012\",\"status\":\"Fail\",\"defect\":\"BUG-900\",\"evidence\":\"logout-android14.png\"}",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "G-execution"
+ },
+ {
+  "id": "P9-EX-07",
+  "mod": "Execution",
+  "sc": "Retest adds a new result and keeps the old one",
+  "data": "Retest TC-G5999M-012 → Pass",
+  "exp": "New result marked retest, pointing to the failed one; the failed result is byte-identical; latest status Pass",
+  "act": "\"Saved result #7: Pass for TC-G5999M-012.\"; new #7 retest=true prev=6; old unchanged=true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "G-execution"
+ },
+ {
+  "id": "P9-EX-08",
+  "mod": "Execution",
+  "sc": "Execution history lists every result",
+  "data": "History of TC-G5999M-012",
+  "exp": "Expands inline (aria-expanded=true) with both results, newest first, retest marker and BUG-900",
+  "act": "expanded=true; Result #7PassRetestExecuted 12 Dec 2026 · recorded 12 Dec 2026, 22:58TesterQA TesterDefectBUG-900Case at the timeTC-G5999M-012 · Web case 902: sign in with valid email variant 902Requirement at the timeRQ-011 · Phase 9 multi-platform: the user can log out from",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "G-execution"
+ },
+ {
+  "id": "P9-EX-09",
+  "mod": "Execution",
+  "sc": "Run statistics",
+  "data": "After: TC-G5999M-012 Fail → Pass (retest), TC-G5999M-013 Not applicable",
+  "exp": "Passed 1, Failed 0, Not applicable 1; Pass rate 100% (N/A left out); progress counts cases with any result",
+  "act": "{\"Cases\":\"2\",\"Passed\":\"1\",\"Failed\":\"0\",\"Blocked\":\"0\",\"Not run\":\"0\",\"Not applicable\":\"1\",\"Pass rate\":\"100%\",\"Progress\":\"100%\"}",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "G-execution"
+ },
+ {
+  "id": "P9-EX-10",
+  "mod": "Execution",
+  "sc": "Editing a case later does not rewrite recorded results",
+  "data": "Edit the title of TC-G5999M-012 after its results",
+  "exp": "Stored results keep the old title; the run row shows the current title",
+  "act": "stored title \"Web case 902: sign in with valid email variant 902\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "G-execution"
+ },
+ {
+  "id": "P9-EX-11",
+  "mod": "Execution",
+  "sc": "Copy run results for Excel",
+  "data": "Copy for Excel on RUN-004",
+  "exp": "Header plus one row per case with ID, status, defect",
+  "act": "header: Run ID | Run name | Platform | Environment | Build version | Module | Requirement ID | Requirement title | Test case ID | Title | Requirement lines | Priority | Type | Latest status | Results recorded | Executed on | Tester | Defect | Actual result | Notes | Evidence | Retest; 2 rows",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "G-execution"
+ }
+]

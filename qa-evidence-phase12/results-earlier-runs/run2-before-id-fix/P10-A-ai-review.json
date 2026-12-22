@@ -1,0 +1,145 @@
+[
+ {
+  "id": "P10-AI-01",
+  "mod": "AI review",
+  "sc": "Review prompt carries the requirement context and the comparison rules",
+  "data": "Requirement RQ-008: module Appointments, title Patient Appointment Booking, 4 description lines, 5 cases",
+  "exp": "Prompt has Module, Requirement ID, Requirement title, the numbered lines, the stated/implied/unsupported basis rule, the 6 kinds, the need rule and the JSON keys",
+  "act": "All 11 parts present; prompt 6930 characters",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-A-ai-review"
+ },
+ {
+  "id": "P10-AI-02",
+  "mod": "AI review",
+  "sc": "Each finding shows its kind",
+  "data": "7 findings with kinds unsupported, missing_coverage, incorrect_mapping, potential_risk, case_defect, unsupported, requirement_issue",
+  "exp": "Kind chips Unsupported, Missing coverage, Incorrect mapping, Potential risk, Case defect, Unsupported, Requirement issue; one FND ID each",
+  "act": "FND-00005=Unsupported; FND-00006=Missing coverage; FND-00007=Incorrect mapping; FND-00008=Potential risk; FND-00009=Case defect; FND-00010=Unsupported; FND-00011=Requirement issue; status \"AI review done: 7 findings.\"",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-A-ai-review"
+ },
+ {
+  "id": "P10-AI-03",
+  "mod": "AI review",
+  "sc": "Optional recommendations are kept apart from required findings",
+  "data": "Potential risk with no need given; requirement issue with need \"optional\"; 5 others required",
+  "exp": "2 findings marked Optional recommendation; tab badge and headline count 5 required open, 2 optional",
+  "act": "optional: FND-00008, FND-00011; badge 5; state \"7 findings · 7 open (5 required, 2 optional)Claude reviewed 5 cases and 4 requirements at 23:11. Claude compared 5 cases with the requirement title and description: 2 stated, 2 implied, 1 not supported. 2 open findings are optional recommendations, not a gap i\"",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-A-ai-review"
+ },
+ {
+  "id": "P10-AI-04",
+  "mod": "AI review",
+  "sc": "Filter findings by kind and by need",
+  "data": "Kind Unsupported; Need optional; Need required; Potential risk + required",
+  "exp": "2 Unsupported; 2 optional (Potential risk, Requirement issue); 5 required; Potential risk + required gives none",
+  "act": "kind=Unsupported → 2; need=opt → Potential risk, Requirement issue; need=req → 5; risk+req → \"No findings match this filter.\"; kind options All kinds (7) | Unsupported (2) | Missing coverage (1) | Incorrect mapping (1) | Potential risk (1) | Case defect (1) | Requirement issue (1)",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-A-ai-review"
+ },
+ {
+  "id": "P10-AI-05",
+  "mod": "AI review",
+  "sc": "Claude's requirement basis for each case is stored and shown",
+  "data": "basis: 2 stated, 2 implied, 1 unsupported; an Unsupported finding on a case Claude called implied",
+  "exp": "Basis saved with the review; shown on findings; the contradicting finding carries a warning; summary line counts the basis",
+  "act": "basis {\"TC-APPOINTMENTS-001\":\"stated\",\"TC-APPOINTMENTS-002\":\"implied\",\"TC-APPOINTMENTS-003\":\"unsupported\",\"TC-APPOINTMENTS-004\":\"implied\",\"TC-APPOINTMENTS-005\":\"stated\"}; FND on TC-APPOINTMENTS-004 conflict note=true",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-A-ai-review"
+ },
+ {
+  "id": "P10-AI-06",
+  "mod": "AI review",
+  "sc": "Findings say they belong to the latest review",
+  "data": "Fresh review #1",
+  "exp": "Every finding has a \"Latest review #N\" badge and stores its review number",
+  "act": "badges: Latest review #1; review ctx {\"module\":\"Appointments\",\"title\":\"Patient Appointment Booking\",\"rid\":\"RQ-008\"}",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-A-ai-review"
+ },
+ {
+  "id": "P10-AI-07",
+  "mod": "AI review",
+  "sc": "A description change marks only the affected findings and cases",
+  "data": "REQ-004 \"200\" → \"250\" characters after review",
+  "exp": "Finding on REQ-004 and the finding on the case linked to REQ-004 are outdated; others say \"not affected\"; the linked case is flagged Needs review; review shown as outdated",
+  "act": "FND-00005: Review #1, not affected by later changes; FND-00006: Review #1, not affected by later changes; FND-00007: Review #1, not affected by later changes; FND-00008: Outdated · Requirement text changed after review; FND-00009: Outdated · Its requirement line changed after review; FND-00010: Review #1, not affected by later changes; FND-00011: Review #1, not affected by later changes; case TC-APPOINTMENTS-001 flagged=true; state starts \"OutdatedReviewed at 23:11, before the requirement or cases c\"",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-A-ai-review"
+ },
+ {
+  "id": "P10-AI-08",
+  "mod": "AI review",
+  "sc": "A title change marks every finding outdated and keeps their IDs, statuses and reasons",
+  "data": "Title → \"Patient Appointment Booking and Cancellation\"",
+  "exp": "All 7 findings \"Outdated · Requirement title changed after review\"; statuses open/resolved/ignored kept; FND IDs and reasons unchanged; re-review of changed cases not offered; state asks for a full review",
+  "act": "badges: Outdated · Requirement title changed after review; statuses open,open,open,open,resolved,open,ignored; state \"OutdatedReviewed at 23:11, before the requirement or cases changed. The requirement title changed, so run a full review for current findings: every finding from before the change is marked outdated. C\"",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-A-ai-review"
+ },
+ {
+  "id": "P10-AI-09",
+  "mod": "AI review",
+  "sc": "A full review after the change replaces the outdated one; the old findings stay in history",
+  "data": "Review #2 with Phase 9 style findings (no kind, need or basis)",
+  "exp": "Review #2 current; kinds derived from category; none optional; review #1 with its 7 findings and statuses in history, marked \"Earlier review #1, replaced\"; FND IDs new and unique",
+  "act": "status \"AI review done: 3 findings.\"; new FND-00012,FND-00013,FND-00014; kinds Unsupported,Missing coverage,Case defect; history findings 7",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-A-ai-review"
+ },
+ {
+  "id": "P10-AI-10",
+  "mod": "Security",
+  "sc": "Hostile kind, need, category and case ID values from Claude",
+  "data": "kind \"__proto__\", need \"constructor\", category \"constructor\", case_id \"__proto__\", HTML in the issue",
+  "exp": "Kind falls back to Case defect; not optional; not marked stale; HTML shown as text; no script runs",
+  "act": "kind=Case defect; opt=undefined; badge=Latest review #2; img elements 0",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-A-ai-review"
+ },
+ {
+  "id": "P10-AI-11",
+  "mod": "AI review",
+  "sc": "Re-review of a changed case",
+  "data": "Edit the title of TC-APPOINTMENTS-005, re-review it",
+  "exp": "New finding has the re-review number and a Latest badge; its basis merged into the review",
+  "act": "FND-00015 rn=3, review no 3; basis {\"TC-APPOINTMENTS-005\":\"stated\"}; badge Latest review #3",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-A-ai-review"
+ },
+ {
+  "id": "P10-AI-12",
+  "mod": "AI review",
+  "sc": "Copy findings includes the context, kind, need and review state",
+  "data": "Copy findings after the re-review",
+  "exp": "Text has Module, Requirement ID, Requirement title and a [kind] and [Latest review #N] tag per finding",
+  "act": "AI review by Claude, 12/12/2026, 23:11:14 / Module: Appointments / Requirement ID: RQ-008 / Requirement title: Patient Appointment Booking and Cancellation / - FND-00012 [Major] [Unsupported] [Open] [Latest review #2] Test case: TC-APPOINTMENTS-003; Requirement: REQ-001; Unsupported /   Issue: Still checks SMS reminders.",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-A-ai-review"
+ },
+ {
+  "id": "P10-AI-13",
+  "mod": "Reports",
+  "sc": "AI section of the report shows the title and splits required and optional open findings",
+  "data": "This requirement, review #3",
+  "exp": "Columns Requirement title, Open required, Open optional with the right values",
+  "act": "headers Requirement ID | Requirement title | Review | Reviewed at | Findings | Open, required | Open, optional | Critical open; row RQ-008 | Patient Appointment Booking and Cancellation | #3 | 12 Dec 2026, 23:11 | 4 | 4 | 0 | 0",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "P10-A-ai-review"
+ }
+]

@@ -1,0 +1,123 @@
+[
+ {
+  "id": "AUD-INT-01",
+  "mod": "Data integrity",
+  "sc": "Everything is the same after a reload",
+  "data": "Copy of all stored keys; load the app, show every tab and the library; compare the stored data",
+  "exp": "Every requirement record, the library and the test runs are unchanged in content",
+  "act": "20 keys compared (18 requirements, 3 runs, 9 results); changed []; added []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-02",
+  "mod": "Data integrity",
+  "sc": "Reloaded page shows the stored data",
+  "data": "Load the app; compare the header and Execution with storage",
+  "exp": "Header shows the active requirement and its case count; the run list has every stored run",
+  "act": "{\"ws\":\"HX-2\",\"exp\":\"HX-2\",\"cases\":\"\",\"stored\":0,\"runs\":3,\"storedRuns\":3}",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-03",
+  "mod": "Security",
+  "sc": "Edited stored result is not detected",
+  "data": "Change the status of the latest stored result of a case directly in browser storage, then load the app",
+  "exp": "The app detects or flags the edited result (expected for an audit trail); a frontend-only app cannot, so this records what happens",
+  "act": "latest result #6 (TC-APPOINTMENT-009) changed Blocked → Pass in storage; Execution row now shows \"Pass\"; any warning false",
+  "st": "Fail",
+  "kind": "Risk check",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-04",
+  "mod": "Security",
+  "sc": "HTML written straight into storage is not run",
+  "data": "Put HTML payloads into a stored case title, expected result, requirement title, run name and result fields; load the app, show every tab, the library, run history and both report scopes",
+  "exp": "No payload runs; no element with onerror/onload",
+  "act": "{\"attrs\":0,\"img\":0,\"errs\":[]}",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-05",
+  "mod": "Data integrity",
+  "sc": "Corrupted library index",
+  "data": "Replace tcg.lib.v1 with \"{not json\", load the app",
+  "exp": "The user is told the library could not be read; the requirement records are not orphaned or overwritten",
+  "act": "message \"Couldn't read the library index: rebuilt it from 18 saved requirements. Nothing was deleted. | Saved in this browser · 00:17\"; header RQ-001 Login sign-in (sample); library rows 18 (were 18); index rewritten true; records 18 → 18, not in the new index: 0; RQ-001 record overwritten false; script errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-06",
+  "mod": "Data integrity",
+  "sc": "Corrupted record of the open requirement",
+  "data": "Replace the open requirement's record with \"{bad\", load the app, change nothing",
+  "exp": "A message; the damaged record is not overwritten until the user acts",
+  "act": "message \"Couldn't read the saved data for HX-2: it was left unchanged and not opened. | Saved in this browser · 00:16\"; stored value after load: \"{bad\"; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-07",
+  "mod": "Data integrity",
+  "sc": "Corrupted test-run store",
+  "data": "Replace tcg.runs.v1 with \"{bad\", load the app, open Execution, then create a new run",
+  "exp": "A message that the runs could not be read; the damaged data is not overwritten without a warning",
+  "act": "warning shown true; Execution: \"Test execution Create a test run for one platform, pick cases from any saved requirement, and record each result. Every result is kept: recording again or retesting adds a new entry and never changes \"; stored after load \"{bad\"; stored after creating a run \"{bad\"…; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-08",
+  "mod": "Data integrity",
+  "sc": "Library entry whose record is missing",
+  "data": "Remove the record of a requirement that is not open, load the app, open that requirement from the library",
+  "exp": "A clear message; no script error",
+  "act": "opened RQ-001; message \"Saved in this browser · 00:16 | Couldn't open RQ-001: its saved data is missing or damaged. | \"; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-09",
+  "mod": "Data integrity",
+  "sc": "Test results with unknown status and missing fields",
+  "data": "Give one stored result the status \"Hacked\" and remove its number and date; load the app, show Execution and Reports",
+  "exp": "No NaN/undefined; no script error",
+  "act": "execution bad values []; report bad values []; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-10",
+  "mod": "Security",
+  "sc": "No requests to other hosts",
+  "data": "Load the app and show every tab; list the hosts it loaded resources from",
+  "exp": "Only this page's host and the Google Fonts stylesheet host",
+  "act": "[\"fonts.googleapis.com\",\"fonts.gstatic.com\"]",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ },
+ {
+  "id": "AUD-INT-11",
+  "mod": "Backup and restore",
+  "sc": "Backup, empty the workspace, restore, compare",
+  "data": "Export a backup (copy), remove all app keys, load the app (fresh sample), import the backup, export again, compare requirement by requirement",
+  "exp": "Every requirement comes back with the same title, module, description, versions and cases (title, expected result, steps, links, type, priority, platform); runs and results come back with the same statuses",
+  "act": "backup 150937 chars, 18 requirements, 3 runs, 9 results; preview \"Check what will be added below, then press Import.\"; import \"Imported 18 requirements: RQ-014, RQ-009, RQ-002, RQ-003, RQ-004, RQ-005, APPT-REQ-001, RQ-006, RQ-007, RQ-008, REQ-201, RQ-010, RQ-011, RQ-012, RQ-013, HX-1, H\"; after restore 19 requirements (incl. the new sample), 3 runs, 9 results; requirements not matching: []; result statuses equal true; runs equal true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-6-integrity-storage"
+ }
+]

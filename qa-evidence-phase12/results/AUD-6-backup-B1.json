@@ -1,0 +1,6024 @@
+{
+ "app": "test-case-generator",
+ "kind": "qa-workspace",
+ "version": 2,
+ "exported": "2026-12-12T17:51:08.948Z",
+ "note": "Exported from this browser's local storage. It is not synced anywhere.",
+ "items": [
+  {
+   "key": "RQ-001",
+   "id": "RQ-001",
+   "name": "Login sign-in (sample)",
+   "status": "saved",
+   "archived": false,
+   "module": "Authentication",
+   "created": "2026-12-12T17:50:40.570Z",
+   "updated": "2026-12-12T17:50:40.574Z",
+   "data": {
+    "platforms": [
+     "Web"
+    ],
+    "ver": 1,
+    "base": "As a registered user, I want to sign in with my email and password so that I can reach my dashboard.\n- Password must be 8 to 20 characters.\n- After 5 wrong passwords in a row, the account locks for 15 minutes.\n- \"Remember me\" keeps the user signed in for 30 days.\n- \"Forgot password\" emails a reset link that expires in 1 hour.",
+    "vers": [
+     {
+      "v": 1,
+      "at": 1797097840570,
+      "by": "save",
+      "text": "As a registered user, I want to sign in with my email and password so that I can reach my dashboard.\n- Password must be 8 to 20 characters.\n- After 5 wrong passwords in a row, the account locks for 15 minutes.\n- \"Remember me\" keeps the user signed in for 30 days.\n- \"Forgot password\" emails a reset link that expires in 1 hour."
+     }
+    ],
+    "chg": [
+     {
+      "at": 1797097840570,
+      "v": 1,
+      "kind": "created",
+      "by": "save",
+      "lines": [],
+      "aff": []
+     }
+    ],
+    "snap": {
+     "kmxkpnkcabk2aj0": [
+      "REQ-001"
+     ],
+     "kmxkpnkca3i71bi": [
+      "REQ-001"
+     ],
+     "kmxkpnkca0uqmfx": [
+      "REQ-001"
+     ],
+     "kmxkpnkcapjfafh": [
+      "REQ-002"
+     ],
+     "kmxkpnkca3x4kid": [
+      "REQ-002"
+     ],
+     "kmxkpnkcaqqcpif": [
+      "REQ-002"
+     ],
+     "kmxkpnkcaiyz3a8": [
+      "REQ-003"
+     ],
+     "kmxkpnkcalqqnop": [
+      "REQ-003"
+     ],
+     "kmxkpnkca06c5xr": [
+      "REQ-004"
+     ],
+     "kmxkpnkcaqhnbnd": [
+      "REQ-005"
+     ],
+     "kmxkpnkcav75bz6": [
+      "REQ-001"
+     ],
+     "kmxkpnkca07qry6": [
+      "REQ-001"
+     ]
+    },
+    "qhist": [],
+    "lastRun": null,
+    "sugg": [],
+    "rej": [],
+    "rvNo": 0,
+    "req": "As a registered user, I want to sign in with my email and password so that I can reach my dashboard.\n- Password must be 8 to 20 characters.\n- After 5 wrong passwords in a row, the account locks for 15 minutes.\n- \"Remember me\" keeps the user signed in for 30 days.\n- \"Forgot password\" emails a reset link that expires in 1 hour.",
+    "module": "Authentication",
+    "title": "Login sign-in (sample)",
+    "ridWant": "",
+    "prefix": "LOGIN",
+    "platform": "Web",
+    "types": [
+     "Positive",
+     "Negative",
+     "Boundary",
+     "UI",
+     "Security",
+     "Functional",
+     "Validation",
+     "Integration",
+     "End-to-End",
+     "Accessibility"
+    ],
+    "typeMode": "auto",
+    "countMode": "ai",
+    "count": 12,
+    "gherkin": false,
+    "sample": true,
+    "next": 13,
+    "review": null,
+    "reviewErr": null,
+    "aiHist": [],
+    "cases": [
+     {
+      "id": "TC-LOGIN-001",
+      "key": "kmxkpnkcabk2aj0",
+      "title": "Sign in with a valid email and password",
+      "type": "Positive",
+      "priority": "High",
+      "pre": "User account exists and is active.",
+      "steps": [
+       "Open the login page",
+       "Enter the registered email",
+       "Enter the correct password",
+       "Click Sign in"
+      ],
+      "data": "tester01@example.com / Valid@123",
+      "expected": "User lands on the dashboard and their name shows in the header.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-002",
+      "key": "kmxkpnkca3i71bi",
+      "title": "Wrong password shows a generic error",
+      "type": "Negative",
+      "priority": "High",
+      "pre": "User account exists.",
+      "steps": [
+       "Open the login page",
+       "Enter the registered email",
+       "Enter a wrong password",
+       "Click Sign in"
+      ],
+      "data": "tester01@example.com / Wrong@123",
+      "expected": "\"Invalid email or password\" shows, the user stays on the login page and the password field is cleared.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-003",
+      "key": "kmxkpnkca0uqmfx",
+      "title": "Unregistered email gets the same error",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "No account exists for the email.",
+      "steps": [
+       "Open the login page",
+       "Enter an unregistered email",
+       "Enter any valid-length password",
+       "Click Sign in"
+      ],
+      "data": "nobody@example.com / Valid@123",
+      "expected": "The same generic error shows, with no hint that the email is not registered.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-004",
+      "key": "kmxkpnkcapjfafh",
+      "title": "Password of 7 characters is rejected",
+      "type": "Boundary",
+      "priority": "High",
+      "pre": "",
+      "steps": [
+       "Open the login page",
+       "Enter the registered email",
+       "Enter a 7-character password",
+       "Click Sign in"
+      ],
+      "data": "Abc@123 (7 characters)",
+      "expected": "\"Password must be 8 to 20 characters\" shows and no sign-in request is sent.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-002"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-002": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-005",
+      "key": "kmxkpnkca3x4kid",
+      "title": "Password of exactly 8 characters is accepted",
+      "type": "Boundary",
+      "priority": "High",
+      "pre": "Account password is 8 characters long.",
+      "steps": [
+       "Open the login page",
+       "Enter the registered email",
+       "Enter the 8-character password",
+       "Click Sign in"
+      ],
+      "data": "Abcd@123 (8 characters)",
+      "expected": "Sign-in succeeds and the dashboard opens.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-002"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-002": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-006",
+      "key": "kmxkpnkcaqqcpif",
+      "title": "Password of 21 characters is rejected",
+      "type": "Boundary",
+      "priority": "Medium",
+      "pre": "",
+      "steps": [
+       "Open the login page",
+       "Enter the registered email",
+       "Enter a 21-character password",
+       "Click Sign in"
+      ],
+      "data": "Abcdefghij@1234567890 (21 characters)",
+      "expected": "\"Password must be 8 to 20 characters\" shows and no sign-in request is sent.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-002"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-002": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-007",
+      "key": "kmxkpnkcaiyz3a8",
+      "title": "Account locks after 5 wrong passwords in a row",
+      "type": "Negative",
+      "priority": "High",
+      "pre": "Account is active with 0 failed attempts.",
+      "steps": [
+       "Enter a wrong password 5 times in a row",
+       "Enter the correct password on the 6th try"
+      ],
+      "data": "tester01@example.com / Wrong@123 x5, then Valid@123",
+      "expected": "After the 5th failure \"Account locked. Try again in 15 minutes\" shows, and the correct password on the 6th try is refused.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-003"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-003": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-008",
+      "key": "kmxkpnkcalqqnop",
+      "title": "Locked account opens again after 15 minutes",
+      "type": "Boundary",
+      "priority": "Medium",
+      "pre": "Account was locked by 5 failed attempts.",
+      "steps": [
+       "After 14 minutes, sign in with the correct password",
+       "After 15 minutes have passed, sign in again"
+      ],
+      "data": "tester01@example.com / Valid@123",
+      "expected": "At 14 minutes the account is still locked; after 15 minutes sign-in succeeds and the failure count resets.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-003"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-003": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-009",
+      "key": "kmxkpnkca06c5xr",
+      "title": "Remember me keeps the user signed in for 30 days",
+      "type": "Positive",
+      "priority": "Medium",
+      "pre": "",
+      "steps": [
+       "Sign in with Remember me ticked",
+       "Close and reopen the browser",
+       "Move the session clock to day 29, then day 31"
+      ],
+      "data": "tester01@example.com / Valid@123",
+      "expected": "The user is still signed in on day 29 and is asked to sign in again on day 31.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-004"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-004": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-010",
+      "key": "kmxkpnkcaqhnbnd",
+      "title": "Expired reset link is refused",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "A reset link was requested from Forgot password.",
+      "steps": [
+       "Request a reset link",
+       "Wait 61 minutes",
+       "Open the link from the email"
+      ],
+      "data": "Reset email for tester01@example.com",
+      "expected": "The page says the link has expired and offers to send a new one; the password stays unchanged.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-005"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-005": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-011",
+      "key": "kmxkpnkcav75bz6",
+      "title": "Password is masked and never sent in the URL",
+      "type": "Security",
+      "priority": "High",
+      "pre": "Browser developer tools are open on the Network tab.",
+      "steps": [
+       "Type a password in the password field",
+       "Click Sign in",
+       "Check the address bar and the sign-in request"
+      ],
+      "data": "Valid@123",
+      "expected": "The field shows dots, the password is not in the URL or query string, and the request is an HTTPS POST.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-012",
+      "key": "kmxkpnkca07qry6",
+      "title": "Login form works with the keyboard alone",
+      "type": "UI",
+      "priority": "Low",
+      "pre": "",
+      "steps": [
+       "Press Tab from the top of the page",
+       "Fill each field and move on with Tab",
+       "Press Enter on Sign in"
+      ],
+      "data": "tester01@example.com / Valid@123",
+      "expected": "Focus moves email, password, Remember me, Sign in in order with a visible outline, and Enter submits the form.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "manual"
+      }
+     }
+    ],
+    "meta0": {
+     "title": "Login sign-in (sample)",
+     "module": "Authentication"
+    }
+   }
+  },
+  {
+   "key": "rk-mxkpnnoebzkay1",
+   "id": "RQ-009",
+   "name": "Login sign-in (sample)",
+   "status": "saved",
+   "archived": false,
+   "module": "LOGIN",
+   "created": "2026-12-12T17:49:44.311Z",
+   "updated": "2026-12-12T17:50:44.894Z",
+   "data": {
+    "platforms": [
+     "Web"
+    ],
+    "ver": 1,
+    "base": "As a registered user, I want to sign in with my email and password so that I can reach my dashboard.\n- Password must be 8 to 20 characters.\n- After 5 wrong passwords in a row, the account locks for 15 minutes.\n- \"Remember me\" keeps the user signed in for 30 days.\n- \"Forgot password\" emails a reset link that expires in 1 hour.",
+    "vers": [
+     {
+      "v": 1,
+      "at": 1797097784313,
+      "by": "save",
+      "text": "As a registered user, I want to sign in with my email and password so that I can reach my dashboard.\n- Password must be 8 to 20 characters.\n- After 5 wrong passwords in a row, the account locks for 15 minutes.\n- \"Remember me\" keeps the user signed in for 30 days.\n- \"Forgot password\" emails a reset link that expires in 1 hour."
+     }
+    ],
+    "chg": [
+     {
+      "at": 1797097844894,
+      "v": 1,
+      "kind": "import",
+      "was": "RQ-001"
+     },
+     {
+      "at": 1797097844712,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-012",
+      "to": "TC-LOGIN-024",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097844712,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-011",
+      "to": "TC-LOGIN-023",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097844711,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-010",
+      "to": "TC-LOGIN-022",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097844711,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-009",
+      "to": "TC-LOGIN-021",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097844711,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-008",
+      "to": "TC-LOGIN-020",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097844711,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-007",
+      "to": "TC-LOGIN-019",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097844711,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-006",
+      "to": "TC-LOGIN-018",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097844711,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-005",
+      "to": "TC-LOGIN-017",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097844711,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-004",
+      "to": "TC-LOGIN-016",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097844711,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-003",
+      "to": "TC-LOGIN-015",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097844711,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-002",
+      "to": "TC-LOGIN-014",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097844711,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-001",
+      "to": "TC-LOGIN-013",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097784313,
+      "v": 1,
+      "kind": "created",
+      "by": "save",
+      "lines": [],
+      "aff": []
+     }
+    ],
+    "snap": {
+     "kmxkpnnjcyojae9": [
+      "REQ-001"
+     ],
+     "kmxkpnnjcx5rsgk": [
+      "REQ-001"
+     ],
+     "kmxkpnnjcc4y0fr": [
+      "REQ-001"
+     ],
+     "kmxkpnnjcvfnj0c": [
+      "REQ-002"
+     ],
+     "kmxkpnnjcbge32z": [
+      "REQ-002"
+     ],
+     "kmxkpnnjcmuaiby": [
+      "REQ-002"
+     ],
+     "kmxkpnnjc7haxfr": [
+      "REQ-003"
+     ],
+     "kmxkpnnjcvyp667": [
+      "REQ-003"
+     ],
+     "kmxkpnnjcrb5jfy": [
+      "REQ-004"
+     ],
+     "kmxkpnnjc2222jm": [
+      "REQ-005"
+     ],
+     "kmxkpnnjch4c5ee": [
+      "REQ-001"
+     ],
+     "kmxkpnnjczzienh": [
+      "REQ-001"
+     ]
+    },
+    "qhist": [],
+    "lastRun": null,
+    "sugg": [],
+    "rej": [],
+    "rvNo": 0,
+    "req": "As a registered user, I want to sign in with my email and password so that I can reach my dashboard.\n- Password must be 8 to 20 characters.\n- After 5 wrong passwords in a row, the account locks for 15 minutes.\n- \"Remember me\" keeps the user signed in for 30 days.\n- \"Forgot password\" emails a reset link that expires in 1 hour.",
+    "module": "LOGIN",
+    "title": "Login sign-in (sample)",
+    "ridWant": "",
+    "prefix": "LOGIN",
+    "platform": "Web",
+    "types": [
+     "Positive",
+     "Negative",
+     "Boundary",
+     "UI",
+     "Security",
+     "Functional",
+     "Validation",
+     "Integration",
+     "End-to-End",
+     "Accessibility"
+    ],
+    "typeMode": "auto",
+    "countMode": "ai",
+    "count": 12,
+    "gherkin": false,
+    "sample": false,
+    "next": 13,
+    "review": null,
+    "reviewErr": null,
+    "aiHist": [],
+    "cases": [
+     {
+      "id": "TC-LOGIN-013",
+      "key": "kmxkpnnjcyojae9",
+      "title": "Sign in with a valid email and password",
+      "type": "Positive",
+      "priority": "High",
+      "pre": "User account exists and is active.",
+      "steps": [
+       "Open the login page",
+       "Enter the registered email",
+       "Enter the correct password",
+       "Click Sign in"
+      ],
+      "data": "tester01@example.com / Valid@123",
+      "expected": "User lands on the dashboard and their name shows in the header.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-014",
+      "key": "kmxkpnnjcx5rsgk",
+      "title": "Wrong password shows a generic error",
+      "type": "Negative",
+      "priority": "High",
+      "pre": "User account exists.",
+      "steps": [
+       "Open the login page",
+       "Enter the registered email",
+       "Enter a wrong password",
+       "Click Sign in"
+      ],
+      "data": "tester01@example.com / Wrong@123",
+      "expected": "\"Invalid email or password\" shows, the user stays on the login page and the password field is cleared.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-015",
+      "key": "kmxkpnnjcc4y0fr",
+      "title": "Unregistered email gets the same error",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "No account exists for the email.",
+      "steps": [
+       "Open the login page",
+       "Enter an unregistered email",
+       "Enter any valid-length password",
+       "Click Sign in"
+      ],
+      "data": "nobody@example.com / Valid@123",
+      "expected": "The same generic error shows, with no hint that the email is not registered.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-016",
+      "key": "kmxkpnnjcvfnj0c",
+      "title": "Password of 7 characters is rejected",
+      "type": "Boundary",
+      "priority": "High",
+      "pre": "",
+      "steps": [
+       "Open the login page",
+       "Enter the registered email",
+       "Enter a 7-character password",
+       "Click Sign in"
+      ],
+      "data": "Abc@123 (7 characters)",
+      "expected": "\"Password must be 8 to 20 characters\" shows and no sign-in request is sent.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-002"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-002": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-017",
+      "key": "kmxkpnnjcbge32z",
+      "title": "Password of exactly 8 characters is accepted",
+      "type": "Boundary",
+      "priority": "High",
+      "pre": "Account password is 8 characters long.",
+      "steps": [
+       "Open the login page",
+       "Enter the registered email",
+       "Enter the 8-character password",
+       "Click Sign in"
+      ],
+      "data": "Abcd@123 (8 characters)",
+      "expected": "Sign-in succeeds and the dashboard opens.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-002"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-002": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-018",
+      "key": "kmxkpnnjcmuaiby",
+      "title": "Password of 21 characters is rejected",
+      "type": "Boundary",
+      "priority": "Medium",
+      "pre": "",
+      "steps": [
+       "Open the login page",
+       "Enter the registered email",
+       "Enter a 21-character password",
+       "Click Sign in"
+      ],
+      "data": "Abcdefghij@1234567890 (21 characters)",
+      "expected": "\"Password must be 8 to 20 characters\" shows and no sign-in request is sent.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-002"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-002": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-019",
+      "key": "kmxkpnnjc7haxfr",
+      "title": "Account locks after 5 wrong passwords in a row",
+      "type": "Negative",
+      "priority": "High",
+      "pre": "Account is active with 0 failed attempts.",
+      "steps": [
+       "Enter a wrong password 5 times in a row",
+       "Enter the correct password on the 6th try"
+      ],
+      "data": "tester01@example.com / Wrong@123 x5, then Valid@123",
+      "expected": "After the 5th failure \"Account locked. Try again in 15 minutes\" shows, and the correct password on the 6th try is refused.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-003"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-003": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-020",
+      "key": "kmxkpnnjcvyp667",
+      "title": "Locked account opens again after 15 minutes",
+      "type": "Boundary",
+      "priority": "Medium",
+      "pre": "Account was locked by 5 failed attempts.",
+      "steps": [
+       "After 14 minutes, sign in with the correct password",
+       "After 15 minutes have passed, sign in again"
+      ],
+      "data": "tester01@example.com / Valid@123",
+      "expected": "At 14 minutes the account is still locked; after 15 minutes sign-in succeeds and the failure count resets.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-003"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-003": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-021",
+      "key": "kmxkpnnjcrb5jfy",
+      "title": "Remember me keeps the user signed in for 30 days",
+      "type": "Positive",
+      "priority": "Medium",
+      "pre": "",
+      "steps": [
+       "Sign in with Remember me ticked",
+       "Close and reopen the browser",
+       "Move the session clock to day 29, then day 31"
+      ],
+      "data": "tester01@example.com / Valid@123",
+      "expected": "The user is still signed in on day 29 and is asked to sign in again on day 31.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-004"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-004": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-022",
+      "key": "kmxkpnnjc2222jm",
+      "title": "Expired reset link is refused",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "A reset link was requested from Forgot password.",
+      "steps": [
+       "Request a reset link",
+       "Wait 61 minutes",
+       "Open the link from the email"
+      ],
+      "data": "Reset email for tester01@example.com",
+      "expected": "The page says the link has expired and offers to send a new one; the password stays unchanged.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-005"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-005": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-023",
+      "key": "kmxkpnnjch4c5ee",
+      "title": "Password is masked and never sent in the URL",
+      "type": "Security",
+      "priority": "High",
+      "pre": "Browser developer tools are open on the Network tab.",
+      "steps": [
+       "Type a password in the password field",
+       "Click Sign in",
+       "Check the address bar and the sign-in request"
+      ],
+      "data": "Valid@123",
+      "expected": "The field shows dots, the password is not in the URL or query string, and the request is an HTTPS POST.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-024",
+      "key": "kmxkpnnjczzienh",
+      "title": "Login form works with the keyboard alone",
+      "type": "UI",
+      "priority": "Low",
+      "pre": "",
+      "steps": [
+       "Press Tab from the top of the page",
+       "Fill each field and move on with Tab",
+       "Press Enter on Sign in"
+      ],
+      "data": "tester01@example.com / Valid@123",
+      "expected": "Focus moves email, password, Remember me, Sign in in order with a visible outline, and Enter submits the form.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "manual"
+      }
+     }
+    ],
+    "meta0": {
+     "title": "Login sign-in (sample)",
+     "module": "LOGIN"
+    }
+   }
+  },
+  {
+   "key": "rk-mxkpnnoe3oqu3w",
+   "id": "RQ-002",
+   "name": "Book an appointment (renamed)",
+   "status": "saved",
+   "archived": false,
+   "module": "APPT",
+   "created": "2026-12-12T17:49:51.779Z",
+   "updated": "2026-12-12T17:50:44.894Z",
+   "data": {
+    "platforms": [
+     "Web"
+    ],
+    "ver": 1,
+    "base": "A registered patient can book an appointment.\n- The patient selects a specialization and a doctor.\n- Only free time slots can be chosen.\n- The patient must enter a reason of up to 200 characters.",
+    "vers": [
+     {
+      "v": 1,
+      "at": 1797097791779,
+      "by": "generate",
+      "text": "A registered patient can book an appointment.\n- The patient selects a specialization and a doctor.\n- Only free time slots can be chosen.\n- The patient must enter a reason of up to 200 characters."
+     }
+    ],
+    "chg": [
+     {
+      "at": 1797097844894,
+      "v": 1,
+      "kind": "import",
+      "was": "RQ-002"
+     },
+     {
+      "at": 1797097810292,
+      "v": 1,
+      "kind": "name",
+      "old": "A registered patient can book an appointment.",
+      "new": "Book an appointment (renamed)",
+      "by": "rename",
+      "aff": [
+       "TC-APPT-001",
+       "TC-APPT-002",
+       "TC-APPT-003",
+       "TC-APPT-004"
+      ]
+     },
+     {
+      "at": 1797097791779,
+      "v": 1,
+      "kind": "created",
+      "by": "generate",
+      "lines": [],
+      "aff": []
+     }
+    ],
+    "snap": {
+     "kmxkpnnjc45nclz": [
+      "REQ-001"
+     ],
+     "kmxkpnnjcbnr33c": [
+      "REQ-001"
+     ],
+     "kmxkpnnjcjc6omk": [
+      "REQ-001"
+     ],
+     "kmxkpnnjclobnhv": [
+      "REQ-001"
+     ]
+    },
+    "qhist": [
+     {
+      "at": 1797097791801,
+      "s": 50,
+      "n": 4,
+      "by": "generate"
+     }
+    ],
+    "lastRun": {
+     "at": 1797097791799,
+     "mode": "replace",
+     "pfs": {
+      "Web": {
+       "req": 4,
+       "got": 4,
+       "dup": 0
+      }
+     }
+    },
+    "sugg": [],
+    "rej": [],
+    "rvNo": 1,
+    "req": "A registered patient can book an appointment.\n- The patient selects a specialization and a doctor.\n- Only free time slots can be chosen.\n- The patient must enter a reason of up to 200 characters.",
+    "module": "APPT",
+    "title": "Book an appointment (renamed)",
+    "ridWant": "",
+    "prefix": "APPT",
+    "platform": "Web",
+    "types": [
+     "Positive",
+     "Negative",
+     "Boundary"
+    ],
+    "typeMode": "auto",
+    "countMode": "custom",
+    "count": 4,
+    "gherkin": false,
+    "sample": false,
+    "next": 5,
+    "review": {
+     "v": 3,
+     "sv": 2,
+     "sig": "1678698727",
+     "at": 1797097792495,
+     "no": 1,
+     "ch": {
+      "TC-APPT-001": "722098342",
+      "TC-APPT-002": "-969216338",
+      "TC-APPT-003": "1171730451",
+      "TC-APPT-004": "-2104330452"
+     },
+     "rl": {
+      "REQ-001": "1901013",
+      "REQ-002": "734752804",
+      "REQ-003": "287681869",
+      "REQ-004": "1448703989"
+     },
+     "rq": "-1462370506",
+     "runs": [
+      {
+       "at": 1797097792495,
+       "no": 1,
+       "kind": "full",
+       "n": 4
+      }
+     ],
+     "cases": 4,
+     "reqs": 4,
+     "parts": 1,
+     "findings": [
+      {
+       "n": 1,
+       "fid": "FND-00001",
+       "sev": "Major",
+       "caseId": "TC-APPT-001",
+       "reqId": "REQ-001",
+       "cat": "Unsupported",
+       "issue": "Tests SMS reminders, which the requirement does not mention.",
+       "reason": "No line states reminders.",
+       "fix": "Remove the case.",
+       "apply": null,
+       "link": [],
+       "status": "open",
+       "at": 0,
+       "by": "",
+       "re": null
+      },
+      {
+       "n": 2,
+       "fid": "FND-00002",
+       "sev": "Major",
+       "caseId": "",
+       "reqId": "REQ-003",
+       "cat": "Missing scenario",
+       "issue": "No case checks a booked slot is refused.",
+       "reason": "REQ-003 says only free slots.",
+       "fix": "Add a negative case.",
+       "apply": null,
+       "link": [],
+       "status": "open",
+       "at": 0,
+       "by": "",
+       "re": null
+      },
+      {
+       "n": 3,
+       "fid": "FND-00003",
+       "sev": "Minor",
+       "caseId": "TC-APPT-002",
+       "reqId": "REQ-002",
+       "cat": "Traceability",
+       "issue": "Linked to REQ-001 but verifies REQ-002.",
+       "reason": "Steps select a doctor.",
+       "fix": "Link it to REQ-002.",
+       "apply": null,
+       "link": [
+        "REQ-002"
+       ],
+       "status": "ignored",
+       "at": 1797097792851,
+       "by": "manual",
+       "re": null
+      },
+      {
+       "n": 4,
+       "fid": "FND-00004",
+       "sev": "Minor",
+       "caseId": "TC-APPT-003",
+       "reqId": "REQ-004",
+       "cat": "Expected result",
+       "issue": "Expected result is vague.",
+       "reason": "No message given.",
+       "fix": "State the exact message.",
+       "apply": null,
+       "link": [],
+       "status": "resolved",
+       "at": 1797097792754,
+       "by": "manual",
+       "re": null
+      }
+     ],
+     "inc": null
+    },
+    "reviewErr": null,
+    "aiHist": [],
+    "cases": [
+     {
+      "id": "TC-APPT-001",
+      "key": "kmxkpnnjc45nclz",
+      "title": "Web case 1: sign in with valid email variant 1",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      },
+      "rv": {
+       "at": 1797097810292,
+       "v": 1,
+       "why": "Requirement title changed from \"A registered patient can book an appointment.\" to \"Book an appointment (renamed)\". Check that this case still fits the requirement."
+      }
+     },
+     {
+      "id": "TC-APPT-002",
+      "key": "kmxkpnnjcbnr33c",
+      "title": "Web case 2: sign in with valid email variant 2",
+      "type": "Boundary",
+      "priority": "Low",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      },
+      "rv": {
+       "at": 1797097810292,
+       "v": 1,
+       "why": "Requirement title changed from \"A registered patient can book an appointment.\" to \"Book an appointment (renamed)\". Check that this case still fits the requirement."
+      }
+     },
+     {
+      "id": "TC-APPT-003",
+      "key": "kmxkpnnjcjc6omk",
+      "title": "Web case 3: sign in with valid email variant 3",
+      "type": "Positive",
+      "priority": "High",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      },
+      "rv": {
+       "at": 1797097810292,
+       "v": 1,
+       "why": "Requirement title changed from \"A registered patient can book an appointment.\" to \"Book an appointment (renamed)\". Check that this case still fits the requirement."
+      }
+     },
+     {
+      "id": "TC-APPT-004",
+      "key": "kmxkpnnjclobnhv",
+      "title": "Web case 4: sign in with valid email variant 4",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      },
+      "rv": {
+       "at": 1797097810292,
+       "v": 1,
+       "why": "Requirement title changed from \"A registered patient can book an appointment.\" to \"Book an appointment (renamed)\". Check that this case still fits the requirement."
+      }
+     }
+    ],
+    "meta0": {
+     "title": "Book an appointment (renamed)",
+     "module": "APPT"
+    }
+   }
+  },
+  {
+   "key": "rk-mxkpnnoe05ke2z",
+   "id": "RQ-003",
+   "name": "Invoice PDF download (custom name)",
+   "status": "saved",
+   "archived": false,
+   "module": "",
+   "created": "2026-12-12T17:49:53.088Z",
+   "updated": "2026-12-12T17:50:44.894Z",
+   "data": {
+    "platforms": [
+     "Web"
+    ],
+    "ver": 1,
+    "base": "Users can download an invoice as PDF.\n- The PDF shows the invoice number.",
+    "vers": [
+     {
+      "v": 1,
+      "at": 1797097793088,
+      "by": "generate",
+      "text": "Users can download an invoice as PDF.\n- The PDF shows the invoice number."
+     }
+    ],
+    "chg": [
+     {
+      "at": 1797097844894,
+      "v": 1,
+      "kind": "import",
+      "was": "RQ-003"
+     },
+     {
+      "at": 1797097794311,
+      "kind": "name",
+      "old": "Users can download an invoice as PDF.",
+      "new": "Invoice PDF download (custom name)",
+      "v": 0
+     },
+     {
+      "at": 1797097793088,
+      "v": 1,
+      "kind": "created",
+      "by": "generate",
+      "lines": [],
+      "aff": []
+     }
+    ],
+    "snap": {
+     "kmxkpnnjc0w4hvu": [
+      "REQ-001"
+     ],
+     "kmxkpnnjc37ciuu": [
+      "REQ-001"
+     ]
+    },
+    "qhist": [
+     {
+      "at": 1797097793106,
+      "s": 50,
+      "n": 2,
+      "by": "generate"
+     }
+    ],
+    "lastRun": {
+     "at": 1797097793106,
+     "mode": "replace",
+     "pfs": {
+      "Web": {
+       "req": 2,
+       "got": 2,
+       "dup": 0
+      }
+     }
+    },
+    "sugg": [],
+    "rej": [],
+    "rvNo": 0,
+    "req": "Users can download an invoice as PDF.\n- The PDF shows the invoice number.",
+    "module": "",
+    "title": "Invoice PDF download (custom name)",
+    "ridWant": "",
+    "prefix": "",
+    "platform": "Web",
+    "types": [
+     "Positive",
+     "Negative",
+     "UI",
+     "Accessibility"
+    ],
+    "typeMode": "auto",
+    "countMode": "custom",
+    "count": 2,
+    "gherkin": false,
+    "sample": false,
+    "next": 3,
+    "review": null,
+    "reviewErr": null,
+    "aiHist": [],
+    "cases": [
+     {
+      "id": "TC-001",
+      "key": "kmxkpnnjc0w4hvu",
+      "title": "Web case 5: sign in with valid email variant 5",
+      "type": "Boundary",
+      "priority": "Low",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     },
+     {
+      "id": "TC-002",
+      "key": "kmxkpnnjc37ciuu",
+      "title": "Web case 6: sign in with valid email variant 6",
+      "type": "Positive",
+      "priority": "High",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     }
+    ],
+    "meta0": {
+     "title": "Invoice PDF download (custom name)",
+     "module": ""
+    }
+   }
+  },
+  {
+   "key": "rk-mxkpnnoejqga6g",
+   "id": "RQ-004",
+   "name": "A registered patient can book an appointment. (copy)",
+   "status": "saved",
+   "archived": true,
+   "module": "APPT",
+   "created": "2026-12-12T17:49:53.821Z",
+   "updated": "2026-12-12T17:50:44.894Z",
+   "data": {
+    "platforms": [
+     "Web"
+    ],
+    "ver": 1,
+    "base": "A registered patient can book an appointment.\n- The patient selects a specialization and a doctor.\n- Only free time slots can be chosen.\n- The patient must enter a reason of up to 200 characters.",
+    "vers": [
+     {
+      "v": 1,
+      "at": 1797097793821,
+      "by": "duplicate",
+      "text": "A registered patient can book an appointment.\n- The patient selects a specialization and a doctor.\n- Only free time slots can be chosen.\n- The patient must enter a reason of up to 200 characters."
+     }
+    ],
+    "chg": [
+     {
+      "at": 1797097844894,
+      "v": 1,
+      "kind": "import",
+      "was": "RQ-004"
+     },
+     {
+      "at": 1797097793821,
+      "v": 1,
+      "kind": "dup",
+      "from": "RQ-002",
+      "n": 4,
+      "ids": [
+       [
+        "TC-APPT-001",
+        "TC-APPT-005"
+       ],
+       [
+        "TC-APPT-002",
+        "TC-APPT-006"
+       ],
+       [
+        "TC-APPT-003",
+        "TC-APPT-007"
+       ],
+       [
+        "TC-APPT-004",
+        "TC-APPT-008"
+       ]
+      ]
+     }
+    ],
+    "snap": {
+     "kmxkpnnjcq8yu14": [
+      "REQ-001"
+     ],
+     "kmxkpnnjcvx8vbk": [
+      "REQ-001"
+     ],
+     "kmxkpnnjcy2a8es": [
+      "REQ-001"
+     ],
+     "kmxkpnnjc8lcu82": [
+      "REQ-001"
+     ]
+    },
+    "qhist": [],
+    "lastRun": null,
+    "sugg": [],
+    "rej": [],
+    "rvNo": 0,
+    "req": "A registered patient can book an appointment.\n- The patient selects a specialization and a doctor.\n- Only free time slots can be chosen.\n- The patient must enter a reason of up to 200 characters.",
+    "module": "APPT",
+    "title": "A registered patient can book an appointment. (copy)",
+    "ridWant": "",
+    "prefix": "APPT",
+    "platform": "Web",
+    "types": [
+     "Positive",
+     "Negative",
+     "Boundary"
+    ],
+    "typeMode": "auto",
+    "countMode": "custom",
+    "count": 4,
+    "gherkin": false,
+    "sample": false,
+    "next": 9,
+    "review": null,
+    "reviewErr": null,
+    "aiHist": [],
+    "cases": [
+     {
+      "id": "TC-APPT-005",
+      "key": "kmxkpnnjcq8yu14",
+      "title": "Web case 1: sign in with valid email variant 1",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     },
+     {
+      "id": "TC-APPT-006",
+      "key": "kmxkpnnjcvx8vbk",
+      "title": "Web case 2: sign in with valid email variant 2",
+      "type": "Boundary",
+      "priority": "Low",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     },
+     {
+      "id": "TC-APPT-007",
+      "key": "kmxkpnnjcy2a8es",
+      "title": "Web case 3: sign in with valid email variant 3",
+      "type": "Positive",
+      "priority": "High",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     },
+     {
+      "id": "TC-APPT-008",
+      "key": "kmxkpnnjc8lcu82",
+      "title": "Web case 4: sign in with valid email variant 4",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     }
+    ],
+    "meta0": {
+     "title": "A registered patient can book an appointment. (copy)",
+     "module": "APPT"
+    }
+   }
+  },
+  {
+   "key": "rk-mxkpnnoes1p4dd",
+   "id": "RQ-005",
+   "name": "Draft with module and title only",
+   "status": "draft",
+   "archived": false,
+   "module": "Appointment Management",
+   "created": "2026-12-12T17:50:07.502Z",
+   "updated": "2026-12-12T17:50:44.894Z",
+   "data": {
+    "platforms": [
+     "Web"
+    ],
+    "ver": 0,
+    "base": "",
+    "vers": [],
+    "chg": [
+     {
+      "at": 1797097844894,
+      "v": 1,
+      "kind": "import",
+      "was": "RQ-005"
+     }
+    ],
+    "snap": {},
+    "qhist": [],
+    "lastRun": null,
+    "sugg": [],
+    "rej": [],
+    "rvNo": 0,
+    "req": "",
+    "module": "Appointment Management",
+    "title": "Draft with module and title only",
+    "ridWant": "",
+    "prefix": "",
+    "platform": "Web",
+    "types": [
+     "Positive",
+     "Negative"
+    ],
+    "typeMode": "auto",
+    "countMode": "ai",
+    "count": 12,
+    "gherkin": false,
+    "sample": false,
+    "next": 1,
+    "review": null,
+    "reviewErr": null,
+    "aiHist": [],
+    "cases": [],
+    "meta0": {
+     "title": "Draft with module and title only",
+     "module": "Appointment Management"
+    }
+   }
+  },
+  {
+   "key": "rk-mxkpnnoeu18fba",
+   "id": "APPT-REQ-001",
+   "name": "Typed title not yet committed",
+   "status": "saved",
+   "archived": false,
+   "module": "Appointments",
+   "created": "2026-12-12T17:50:07.803Z",
+   "updated": "2026-12-12T17:50:44.894Z",
+   "data": {
+    "platforms": [
+     "Web"
+    ],
+    "ver": 1,
+    "base": "A registered patient should be able to select a specialization, choose a doctor, select an available date and time slot, enter a reason, and confirm an appointment.",
+    "vers": [
+     {
+      "v": 1,
+      "at": 1797097807803,
+      "by": "save",
+      "text": "A registered patient should be able to select a specialization, choose a doctor, select an available date and time slot, enter a reason, and confirm an appointment."
+     }
+    ],
+    "chg": [
+     {
+      "at": 1797097844894,
+      "v": 1,
+      "kind": "import",
+      "was": "APPT-REQ-001"
+     },
+     {
+      "at": 1797097809935,
+      "v": 1,
+      "kind": "name",
+      "old": "Patient Appointment Booking and Confirmation",
+      "new": "Typed title not yet committed",
+      "by": "edit",
+      "aff": [
+       "TC-APPOINTMENT-001",
+       "TC-APPOINTMENT-002",
+       "TC-APPOINTMENT-003"
+      ]
+     },
+     {
+      "at": 1797097809561,
+      "v": 1,
+      "kind": "module",
+      "old": "Appointment Management",
+      "new": "Appointments",
+      "by": "edit"
+     },
+     {
+      "at": 1797097809028,
+      "v": 1,
+      "kind": "name",
+      "old": "Patient Appointment Booking",
+      "new": "Patient Appointment Booking and Confirmation",
+      "by": "edit",
+      "aff": [
+       "TC-APPOINTMENT-001",
+       "TC-APPOINTMENT-002",
+       "TC-APPOINTMENT-003"
+      ]
+     },
+     {
+      "at": 1797097808270,
+      "kind": "id",
+      "old": "REQ-001",
+      "new": "APPT-REQ-001",
+      "v": 1
+     },
+     {
+      "at": 1797097807803,
+      "v": 1,
+      "kind": "created",
+      "by": "save",
+      "lines": [],
+      "aff": []
+     }
+    ],
+    "snap": {
+     "kmxkpnnjd7ul0f3": [
+      "REQ-001"
+     ],
+     "kmxkpnnjdej9pt6": [
+      "REQ-001"
+     ],
+     "kmxkpnnjdunieme": [
+      "REQ-001"
+     ]
+    },
+    "qhist": [
+     {
+      "at": 1797097808385,
+      "s": 50,
+      "n": 3,
+      "by": "generate"
+     }
+    ],
+    "lastRun": {
+     "at": 1797097808384,
+     "mode": "replace",
+     "pfs": {
+      "Web": {
+       "req": 3,
+       "got": 3,
+       "dup": 0
+      }
+     }
+    },
+    "sugg": [],
+    "rej": [],
+    "rvNo": 0,
+    "req": "A registered patient should be able to select a specialization, choose a doctor, select an available date and time slot, enter a reason, and confirm an appointment.",
+    "module": "Appointments",
+    "title": "Typed title not yet committed",
+    "ridWant": "",
+    "prefix": "",
+    "platform": "Web",
+    "types": [
+     "Positive",
+     "Negative"
+    ],
+    "typeMode": "auto",
+    "countMode": "custom",
+    "count": 3,
+    "gherkin": false,
+    "sample": false,
+    "next": 4,
+    "review": null,
+    "reviewErr": null,
+    "aiHist": [],
+    "cases": [
+     {
+      "id": "TC-APPOINTMENT-001",
+      "key": "kmxkpnnjd7ul0f3",
+      "title": "Web case 1: sign in with valid email variant 1",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      },
+      "rv": {
+       "at": 1797097809935,
+       "v": 1,
+       "why": "Requirement title changed from \"Patient Appointment Booking and Confirmation\" to \"Typed title not yet committed\". Check that this case still fits the requirement."
+      }
+     },
+     {
+      "id": "TC-APPOINTMENT-002",
+      "key": "kmxkpnnjdej9pt6",
+      "title": "Web case 2: sign in with valid email variant 2",
+      "type": "Boundary",
+      "priority": "Low",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      },
+      "rv": {
+       "at": 1797097809935,
+       "v": 1,
+       "why": "Requirement title changed from \"Patient Appointment Booking and Confirmation\" to \"Typed title not yet committed\". Check that this case still fits the requirement."
+      }
+     },
+     {
+      "id": "TC-APPOINTMENT-003",
+      "key": "kmxkpnnjdunieme",
+      "title": "Web case 3: sign in with valid email variant 3",
+      "type": "Positive",
+      "priority": "High",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      },
+      "rv": {
+       "at": 1797097809935,
+       "v": 1,
+       "why": "Requirement title changed from \"Patient Appointment Booking and Confirmation\" to \"Typed title not yet committed\". Check that this case still fits the requirement."
+      }
+     }
+    ],
+    "meta0": {
+     "title": "Typed title not yet committed",
+     "module": "Appointments"
+    }
+   }
+  },
+  {
+   "key": "rk-mxkpnnoenf0x5q",
+   "id": "RQ-006",
+   "name": "Typed title not yet committed (copy)",
+   "status": "saved",
+   "archived": false,
+   "module": "Appointments",
+   "created": "2026-12-12T17:50:10.748Z",
+   "updated": "2026-12-12T17:50:44.894Z",
+   "data": {
+    "platforms": [
+     "Web"
+    ],
+    "ver": 1,
+    "base": "A registered patient should be able to select a specialization, choose a doctor, select an available date and time slot, enter a reason, and confirm an appointment.",
+    "vers": [
+     {
+      "v": 1,
+      "at": 1797097810748,
+      "by": "duplicate",
+      "text": "A registered patient should be able to select a specialization, choose a doctor, select an available date and time slot, enter a reason, and confirm an appointment."
+     }
+    ],
+    "chg": [
+     {
+      "at": 1797097844894,
+      "v": 1,
+      "kind": "import",
+      "was": "RQ-006"
+     },
+     {
+      "at": 1797097810748,
+      "v": 1,
+      "kind": "dup",
+      "from": "APPT-REQ-001",
+      "n": 3,
+      "ids": [
+       [
+        "TC-APPOINTMENT-001",
+        "TC-APPOINTMENT-004"
+       ],
+       [
+        "TC-APPOINTMENT-002",
+        "TC-APPOINTMENT-005"
+       ],
+       [
+        "TC-APPOINTMENT-003",
+        "TC-APPOINTMENT-006"
+       ]
+      ]
+     }
+    ],
+    "snap": {
+     "kmxkpnnjd46lo0h": [
+      "REQ-001"
+     ],
+     "kmxkpnnjdl76c9g": [
+      "REQ-001"
+     ],
+     "kmxkpnnjdcb8ti6": [
+      "REQ-001"
+     ]
+    },
+    "qhist": [],
+    "lastRun": null,
+    "sugg": [],
+    "rej": [],
+    "rvNo": 0,
+    "req": "A registered patient should be able to select a specialization, choose a doctor, select an available date and time slot, enter a reason, and confirm an appointment.",
+    "module": "Appointments",
+    "title": "Typed title not yet committed (copy)",
+    "ridWant": "",
+    "prefix": "",
+    "platform": "Web",
+    "types": [
+     "Positive",
+     "Negative"
+    ],
+    "typeMode": "auto",
+    "countMode": "custom",
+    "count": 3,
+    "gherkin": false,
+    "sample": false,
+    "next": 4,
+    "review": null,
+    "reviewErr": null,
+    "aiHist": [],
+    "cases": [
+     {
+      "id": "TC-APPOINTMENT-004",
+      "key": "kmxkpnnjd46lo0h",
+      "title": "Web case 1: sign in with valid email variant 1",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      },
+      "rv": {
+       "at": 1797097809935,
+       "v": 1,
+       "why": "Requirement title changed from \"Patient Appointment Booking and Confirmation\" to \"Typed title not yet committed\". Check that this case still fits the requirement."
+      }
+     },
+     {
+      "id": "TC-APPOINTMENT-005",
+      "key": "kmxkpnnjdl76c9g",
+      "title": "Web case 2: sign in with valid email variant 2",
+      "type": "Boundary",
+      "priority": "Low",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      },
+      "rv": {
+       "at": 1797097809935,
+       "v": 1,
+       "why": "Requirement title changed from \"Patient Appointment Booking and Confirmation\" to \"Typed title not yet committed\". Check that this case still fits the requirement."
+      }
+     },
+     {
+      "id": "TC-APPOINTMENT-006",
+      "key": "kmxkpnnjdcb8ti6",
+      "title": "Web case 3: sign in with valid email variant 3",
+      "type": "Positive",
+      "priority": "High",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      },
+      "rv": {
+       "at": 1797097809935,
+       "v": 1,
+       "why": "Requirement title changed from \"Patient Appointment Booking and Confirmation\" to \"Typed title not yet committed\". Check that this case still fits the requirement."
+      }
+     }
+    ],
+    "meta0": {
+     "title": "Typed title not yet committed (copy)",
+     "module": "Appointments"
+    }
+   }
+  },
+  {
+   "key": "rk-mxkpnnoenp8hbd",
+   "id": "RQ-007",
+   "name": "Lock check",
+   "status": "saved",
+   "archived": false,
+   "module": "LOCK",
+   "created": "2026-12-12T17:50:11.113Z",
+   "updated": "2026-12-12T17:50:44.894Z",
+   "data": {
+    "platforms": [
+     "Web"
+    ],
+    "ver": 1,
+    "base": "XSS check line.",
+    "vers": [
+     {
+      "v": 1,
+      "at": 1797097811113,
+      "by": "save",
+      "text": "XSS check line."
+     }
+    ],
+    "chg": [
+     {
+      "at": 1797097844894,
+      "v": 1,
+      "kind": "import",
+      "was": "RQ-007"
+     },
+     {
+      "at": 1797097811520,
+      "v": 1,
+      "kind": "module",
+      "old": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "new": "LOCK",
+      "by": "edit"
+     },
+     {
+      "at": 1797097811518,
+      "v": 1,
+      "kind": "name",
+      "old": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+      "new": "Lock check",
+      "by": "edit"
+     },
+     {
+      "at": 1797097811432,
+      "v": 1,
+      "kind": "module",
+      "old": "<img src=x onerror=\"window.__p10x=1\">Mod",
+      "new": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+      "by": "edit"
+     },
+     {
+      "at": 1797097811430,
+      "v": 1,
+      "kind": "name",
+      "old": "<script>window.__p10y=1</script>T&\"'",
+      "new": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+      "by": "edit"
+     },
+     {
+      "at": 1797097811113,
+      "v": 1,
+      "kind": "created",
+      "by": "save",
+      "lines": [],
+      "aff": []
+     }
+    ],
+    "snap": {
+     "kmxkpnnjdeozeyf": [
+      "REQ-001"
+     ],
+     "kmxkpnnjd1z9au2": [
+      "REQ-001"
+     ],
+     "kmxkpnnjd0ldq6i": [
+      "REQ-001"
+     ]
+    },
+    "qhist": [
+     {
+      "at": 1797097812053,
+      "s": 50,
+      "n": 3,
+      "by": "generate"
+     }
+    ],
+    "lastRun": {
+     "at": 1797097812052,
+     "mode": "replace",
+     "pfs": {
+      "Web": {
+       "req": 3,
+       "got": 3,
+       "dup": 0
+      }
+     }
+    },
+    "sugg": [],
+    "rej": [],
+    "rvNo": 0,
+    "req": "XSS check line.",
+    "module": "LOCK",
+    "title": "Lock check",
+    "ridWant": "",
+    "prefix": "",
+    "platform": "Web",
+    "types": [
+     "Positive",
+     "Negative"
+    ],
+    "typeMode": "auto",
+    "countMode": "custom",
+    "count": 3,
+    "gherkin": false,
+    "sample": false,
+    "next": 4,
+    "review": null,
+    "reviewErr": null,
+    "aiHist": [],
+    "cases": [
+     {
+      "id": "TC-LOCK-001",
+      "key": "kmxkpnnjdeozeyf",
+      "title": "Web case 4: sign in with valid email variant 4",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     },
+     {
+      "id": "TC-LOCK-002",
+      "key": "kmxkpnnjd1z9au2",
+      "title": "Web case 5: sign in with valid email variant 5",
+      "type": "Boundary",
+      "priority": "Low",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     },
+     {
+      "id": "TC-LOCK-003",
+      "key": "kmxkpnnjd0ldq6i",
+      "title": "Web case 6: sign in with valid email variant 6",
+      "type": "Positive",
+      "priority": "High",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     }
+    ],
+    "meta0": {
+     "title": "Lock check",
+     "module": "LOCK"
+    }
+   }
+  },
+  {
+   "key": "rk-mxkpnnofl64gk3",
+   "id": "RQ-008",
+   "name": "Patient Appointment Booking and Cancellation",
+   "status": "saved",
+   "archived": false,
+   "module": "Appointments",
+   "created": "2026-12-12T17:50:17.448Z",
+   "updated": "2026-12-12T17:50:44.894Z",
+   "data": {
+    "platforms": [
+     "Web"
+    ],
+    "ver": 2,
+    "base": "A registered patient can book an appointment.\n- The patient selects a specialization and a doctor.\n- Only free time slots can be chosen.\n- The patient must enter a reason of up to 250 characters.",
+    "vers": [
+     {
+      "v": 1,
+      "at": 1797097817448,
+      "by": "generate",
+      "text": "A registered patient can book an appointment.\n- The patient selects a specialization and a doctor.\n- Only free time slots can be chosen.\n- The patient must enter a reason of up to 200 characters."
+     },
+     {
+      "v": 2,
+      "at": 1797097818130,
+      "by": "edit",
+      "text": "A registered patient can book an appointment.\n- The patient selects a specialization and a doctor.\n- Only free time slots can be chosen.\n- The patient must enter a reason of up to 250 characters."
+     }
+    ],
+    "chg": [
+     {
+      "at": 1797097844895,
+      "v": 2,
+      "kind": "import",
+      "was": "RQ-008"
+     },
+     {
+      "at": 1797097818342,
+      "v": 2,
+      "kind": "name",
+      "old": "Patient Appointment Booking",
+      "new": "Patient Appointment Booking and Cancellation",
+      "by": "edit",
+      "aff": [
+       "TC-APPOINTMENTS-001",
+       "TC-APPOINTMENTS-002",
+       "TC-APPOINTMENTS-003",
+       "TC-APPOINTMENTS-004",
+       "TC-APPOINTMENTS-005"
+      ]
+     },
+     {
+      "at": 1797097818130,
+      "v": 2,
+      "kind": "text",
+      "by": "edit",
+      "lines": [
+       {
+        "k": "mod",
+        "id": "REQ-004",
+        "old": "REQ-004",
+        "ot": "The patient must enter a reason of up to 200 characters.",
+        "nt": "The patient must enter a reason of up to 250 characters."
+       }
+      ],
+      "aff": [
+       "TC-APPOINTMENTS-001"
+      ]
+     },
+     {
+      "at": 1797097817448,
+      "v": 1,
+      "kind": "created",
+      "by": "generate",
+      "lines": [],
+      "aff": []
+     }
+    ],
+    "snap": {
+     "kmxkpnnjdl2qm68": [
+      "REQ-004"
+     ],
+     "kmxkpnnjdp1detn": [
+      "REQ-001"
+     ],
+     "kmxkpnnjdm0bxiq": [
+      "REQ-001"
+     ],
+     "kmxkpnnjd3opb0i": [
+      "REQ-002"
+     ],
+     "kmxkpnnjd95ai4c": [
+      "REQ-003"
+     ]
+    },
+    "qhist": [
+     {
+      "at": 1797097817479,
+      "s": 71,
+      "n": 5,
+      "by": "generate"
+     }
+    ],
+    "lastRun": {
+     "at": 1797097817479,
+     "mode": "replace",
+     "pfs": {
+      "Web": {
+       "req": 5,
+       "got": 5,
+       "dup": 0
+      }
+     }
+    },
+    "sugg": [],
+    "rej": [],
+    "rvNo": 3,
+    "req": "A registered patient can book an appointment.\n- The patient selects a specialization and a doctor.\n- Only free time slots can be chosen.\n- The patient must enter a reason of up to 250 characters.",
+    "module": "Appointments",
+    "title": "Patient Appointment Booking and Cancellation",
+    "ridWant": "",
+    "prefix": "",
+    "platform": "Web",
+    "types": [
+     "Positive",
+     "Negative",
+     "Boundary"
+    ],
+    "typeMode": "auto",
+    "countMode": "custom",
+    "count": 5,
+    "gherkin": false,
+    "sample": false,
+    "next": 6,
+    "review": {
+     "v": 3,
+     "sv": 2,
+     "sig": "1023688697",
+     "at": 1797097818603,
+     "no": 3,
+     "ch": {
+      "TC-APPOINTMENTS-001": "-994578735",
+      "TC-APPOINTMENTS-002": "503638664",
+      "TC-APPOINTMENTS-003": "-1346847148",
+      "TC-APPOINTMENTS-004": "1784604700",
+      "TC-APPOINTMENTS-005": "388763629"
+     },
+     "rl": {
+      "REQ-001": "1901013",
+      "REQ-002": "734752804",
+      "REQ-003": "287681869",
+      "REQ-004": "-1079089136"
+     },
+     "rq": "304803665",
+     "rt": "-671800401",
+     "ctx": {
+      "module": "Appointments",
+      "title": "Patient Appointment Booking and Cancellation",
+      "rid": "RQ-008"
+     },
+     "basis": {
+      "TC-APPOINTMENTS-005": "stated"
+     },
+     "runs": [
+      {
+       "at": 1797097818603,
+       "no": 2,
+       "kind": "full",
+       "n": 5
+      },
+      {
+       "at": 1797097818966,
+       "no": 3,
+       "kind": "changed",
+       "n": 1,
+       "miss": 0
+      }
+     ],
+     "cases": 5,
+     "reqs": 4,
+     "parts": 1,
+     "findings": [
+      {
+       "n": 1,
+       "fid": "FND-00005",
+       "sev": "Major",
+       "caseId": "TC-APPOINTMENTS-003",
+       "reqId": "REQ-001",
+       "cat": "Unsupported",
+       "issue": "Still checks SMS reminders.",
+       "reason": "Not in the requirement.",
+       "fix": "Remove it.",
+       "apply": null,
+       "link": [],
+       "status": "open",
+       "at": 0,
+       "by": "",
+       "re": null,
+       "rn": 2
+      },
+      {
+       "n": 2,
+       "fid": "FND-00006",
+       "sev": "Minor",
+       "caseId": "",
+       "reqId": "REQ-003",
+       "cat": "Missing scenario",
+       "issue": "Taken slot not covered.",
+       "reason": "REQ-003.",
+       "fix": "Add it.",
+       "apply": null,
+       "link": [],
+       "status": "open",
+       "at": 0,
+       "by": "",
+       "re": null,
+       "rn": 2
+      },
+      {
+       "n": 3,
+       "fid": "FND-00007",
+       "sev": "Minor",
+       "caseId": "__proto__",
+       "reqId": "REQ-001",
+       "cat": "constructor",
+       "issue": "Hostile values <img src=x onerror=window.__p10a=1>.",
+       "reason": "r",
+       "fix": "s",
+       "apply": null,
+       "link": [],
+       "status": "open",
+       "at": 0,
+       "by": "",
+       "re": null,
+       "rn": 2,
+       "sup": 3
+      },
+      {
+       "n": 4,
+       "fid": "FND-00008",
+       "rn": 3,
+       "sev": "Minor",
+       "caseId": "TC-APPOINTMENTS-005",
+       "reqId": "REQ-003",
+       "cat": "Expected result",
+       "issue": "Confirmation not observable.",
+       "reason": "No message named.",
+       "fix": "Name the message.",
+       "apply": null,
+       "link": [],
+       "status": "open",
+       "at": 0,
+       "by": "",
+       "re": null,
+       "kind": "Case defect"
+      }
+     ],
+     "inc": null
+    },
+    "reviewErr": null,
+    "aiHist": [
+     {
+      "kind": "rereview",
+      "at": 1797097818966,
+      "no": 3,
+      "n": 1,
+      "f": 1,
+      "sup": 1,
+      "miss": 0
+     },
+     {
+      "kind": "review",
+      "at": 1797097817607,
+      "r": {
+       "v": 3,
+       "sv": 2,
+       "sig": "-1983252438",
+       "at": 1797097817607,
+       "no": 1,
+       "ch": {
+        "TC-APPOINTMENTS-001": "-994578735",
+        "TC-APPOINTMENTS-002": "503638664",
+        "TC-APPOINTMENTS-003": "-1346847148",
+        "TC-APPOINTMENTS-004": "1784604700",
+        "TC-APPOINTMENTS-005": "1254794339"
+       },
+       "rl": {
+        "REQ-001": "1901013",
+        "REQ-002": "734752804",
+        "REQ-003": "287681869",
+        "REQ-004": "1448703989"
+       },
+       "rq": "-1462370506",
+       "rt": "1992178397",
+       "ctx": {
+        "module": "Appointments",
+        "title": "Patient Appointment Booking",
+        "rid": "RQ-008"
+       },
+       "basis": {
+        "TC-APPOINTMENTS-001": "stated",
+        "TC-APPOINTMENTS-002": "implied",
+        "TC-APPOINTMENTS-003": "unsupported",
+        "TC-APPOINTMENTS-004": "implied",
+        "TC-APPOINTMENTS-005": "stated"
+       },
+       "runs": [
+        {
+         "at": 1797097817607,
+         "no": 1,
+         "kind": "full",
+         "n": 5
+        }
+       ],
+       "cases": 5,
+       "reqs": 4,
+       "parts": 1,
+       "findings": [
+        {
+         "n": 1,
+         "fid": "FND-00009",
+         "sev": "Major",
+         "caseId": "TC-APPOINTMENTS-003",
+         "reqId": "REQ-001",
+         "cat": "Unsupported",
+         "issue": "Checks SMS reminders.",
+         "reason": "Neither the title nor the description mentions reminders.",
+         "fix": "Remove the case.",
+         "apply": null,
+         "link": [],
+         "status": "open",
+         "at": 0,
+         "by": "",
+         "re": null,
+         "kind": "Unsupported",
+         "rn": 1
+        },
+        {
+         "n": 2,
+         "fid": "FND-00010",
+         "sev": "Major",
+         "caseId": "",
+         "reqId": "REQ-003",
+         "cat": "Missing scenario",
+         "issue": "No case tries to book a taken slot.",
+         "reason": "REQ-003 allows only free slots.",
+         "fix": "Add a negative case for a taken slot.",
+         "apply": null,
+         "link": [],
+         "status": "open",
+         "at": 0,
+         "by": "",
+         "re": null,
+         "kind": "Missing coverage",
+         "rn": 1
+        },
+        {
+         "n": 3,
+         "fid": "FND-00011",
+         "sev": "Minor",
+         "caseId": "TC-APPOINTMENTS-002",
+         "reqId": "REQ-002",
+         "cat": "Traceability",
+         "issue": "Linked to REQ-001 but checks the doctor choice.",
+         "reason": "Its steps pick a doctor.",
+         "fix": "Link it to REQ-002.",
+         "apply": null,
+         "link": [
+          "REQ-002"
+         ],
+         "status": "open",
+         "at": 0,
+         "by": "",
+         "re": null,
+         "kind": "Incorrect mapping",
+         "rn": 1
+        },
+        {
+         "n": 4,
+         "fid": "FND-00012",
+         "sev": "Minor",
+         "caseId": "",
+         "reqId": "REQ-004",
+         "cat": "Security",
+         "issue": "The reason text could carry script.",
+         "reason": "Free text is shown to doctors.",
+         "fix": "Add a case with HTML in the reason.",
+         "apply": null,
+         "link": [],
+         "status": "open",
+         "at": 0,
+         "by": "",
+         "re": null,
+         "kind": "Potential risk",
+         "opt": true,
+         "rn": 1
+        },
+        {
+         "n": 5,
+         "fid": "FND-00013",
+         "sev": "Minor",
+         "caseId": "TC-APPOINTMENTS-001",
+         "reqId": "REQ-004",
+         "cat": "Boundary",
+         "issue": "No 201-character check.",
+         "reason": "REQ-004 sets 200 as the limit.",
+         "fix": "Add a case with 201 characters.",
+         "apply": null,
+         "link": [],
+         "status": "resolved",
+         "at": 1797097817936,
+         "by": "manual",
+         "re": null,
+         "kind": "Case defect",
+         "rn": 1
+        },
+        {
+         "n": 6,
+         "fid": "FND-00014",
+         "sev": "Minor",
+         "caseId": "TC-APPOINTMENTS-004",
+         "reqId": "REQ-002",
+         "cat": "Unsupported",
+         "issue": "Checks doctor ratings.",
+         "reason": "Ratings are not stated.",
+         "fix": "Remove the case.",
+         "apply": null,
+         "link": [],
+         "status": "open",
+         "at": 0,
+         "by": "",
+         "re": null,
+         "kind": "Unsupported",
+         "rn": 1
+        },
+        {
+         "n": 7,
+         "fid": "FND-00015",
+         "sev": "Minor",
+         "caseId": "",
+         "reqId": "REQ-001",
+         "cat": "Requirement",
+         "issue": "The confirmation message is not defined.",
+         "reason": "Testers cannot check the wording.",
+         "fix": "Ask the product owner for the message.",
+         "apply": null,
+         "link": [],
+         "status": "ignored",
+         "at": 1797097818028,
+         "by": "manual",
+         "re": null,
+         "kind": "Requirement issue",
+         "opt": true,
+         "rn": 1
+        }
+       ],
+       "inc": null
+      }
+     }
+    ],
+    "cases": [
+     {
+      "id": "TC-APPOINTMENTS-001",
+      "key": "kmxkpnnjdl2qm68",
+      "title": "Reason of 200 characters is accepted",
+      "type": "Boundary",
+      "priority": "Medium",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-004"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-004": "ai"
+      },
+      "rv": {
+       "at": 1797097818342,
+       "v": 2,
+       "why": "REQ-004 changed in version 2: \"The patient must enter a reason of up to 200 characters.\" is now \"The patient must enter a reason of up to 250 characters.\". Requirement title changed from \"Patient Appointment Booking\" to \"Patient Appointment Booking and Cancellation\". Check that this case still fits the requirement."
+      }
+     },
+     {
+      "id": "TC-APPOINTMENTS-002",
+      "key": "kmxkpnnjdp1detn",
+      "title": "Choose a cardiologist",
+      "type": "Positive",
+      "priority": "Low",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      },
+      "rv": {
+       "at": 1797097818342,
+       "v": 2,
+       "why": "Requirement title changed from \"Patient Appointment Booking\" to \"Patient Appointment Booking and Cancellation\". Check that this case still fits the requirement."
+      }
+     },
+     {
+      "id": "TC-APPOINTMENTS-003",
+      "key": "kmxkpnnjdm0bxiq",
+      "title": "Patient gets an SMS reminder",
+      "type": "Positive",
+      "priority": "High",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      },
+      "rv": {
+       "at": 1797097818342,
+       "v": 2,
+       "why": "Requirement title changed from \"Patient Appointment Booking\" to \"Patient Appointment Booking and Cancellation\". Check that this case still fits the requirement."
+      }
+     },
+     {
+      "id": "TC-APPOINTMENTS-004",
+      "key": "kmxkpnnjd3opb0i",
+      "title": "Doctor ratings are shown",
+      "type": "Positive",
+      "priority": "Medium",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-002"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-002": "ai"
+      },
+      "rv": {
+       "at": 1797097818342,
+       "v": 2,
+       "why": "Requirement title changed from \"Patient Appointment Booking\" to \"Patient Appointment Booking and Cancellation\". Check that this case still fits the requirement."
+      }
+     },
+     {
+      "id": "TC-APPOINTMENTS-005",
+      "key": "kmxkpnnjd95ai4c",
+      "title": "Free slot can be booked and confirmed",
+      "type": "Positive",
+      "priority": "Low",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-003"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-003": "ai"
+      },
+      "rv": {
+       "at": 1797097818342,
+       "v": 2,
+       "why": "Requirement title changed from \"Patient Appointment Booking\" to \"Patient Appointment Booking and Cancellation\". Check that this case still fits the requirement."
+      }
+     }
+    ],
+    "meta0": {
+     "title": "Patient Appointment Booking and Cancellation",
+     "module": "Appointments"
+    }
+   }
+  },
+  {
+   "key": "rk-mxkpnnofbtvus1",
+   "id": "REQ-201",
+   "name": "Patient Appointment Booking v2",
+   "status": "saved",
+   "archived": false,
+   "module": "Appointment Management",
+   "created": "2026-12-12T17:50:24.413Z",
+   "updated": "2026-12-12T17:50:44.894Z",
+   "data": {
+    "platforms": [
+     "Web"
+    ],
+    "ver": 1,
+    "base": "The patient selects a specialization and a doctor.\nOnly free time slots can be chosen.\nA reason of up to 200 characters is required.",
+    "vers": [
+     {
+      "v": 1,
+      "at": 1797097824413,
+      "by": "save",
+      "text": "The patient selects a specialization and a doctor.\nOnly free time slots can be chosen.\nA reason of up to 200 characters is required."
+     }
+    ],
+    "chg": [
+     {
+      "at": 1797097844895,
+      "v": 1,
+      "kind": "import",
+      "was": "REQ-201"
+     },
+     {
+      "at": 1797097832847,
+      "v": 1,
+      "kind": "name",
+      "old": "Patient Appointment Booking",
+      "new": "Patient Appointment Booking v2",
+      "by": "edit",
+      "aff": [
+       "TC-APPOINTMENT-007",
+       "TC-APPOINTMENT-008",
+       "TC-APPOINTMENT-009",
+       "TC-APPOINTMENT-010"
+      ]
+     },
+     {
+      "at": 1797097827187,
+      "v": 1,
+      "kind": "module",
+      "old": "@SUM(A1)",
+      "new": "Appointment Management",
+      "by": "edit"
+     },
+     {
+      "at": 1797097827183,
+      "v": 1,
+      "kind": "name",
+      "old": "=1+1 booking",
+      "new": "Patient Appointment Booking",
+      "by": "edit",
+      "aff": [
+       "TC-APPOINTMENT-007",
+       "TC-APPOINTMENT-008",
+       "TC-APPOINTMENT-009",
+       "TC-APPOINTMENT-010"
+      ]
+     },
+     {
+      "at": 1797097826706,
+      "v": 1,
+      "kind": "module",
+      "old": "Appointment Management",
+      "new": "@SUM(A1)",
+      "by": "edit"
+     },
+     {
+      "at": 1797097826702,
+      "v": 1,
+      "kind": "name",
+      "old": "Patient Appointment Booking",
+      "new": "=1+1 booking",
+      "by": "edit",
+      "aff": [
+       "TC-APPOINTMENT-007",
+       "TC-APPOINTMENT-008",
+       "TC-APPOINTMENT-009",
+       "TC-APPOINTMENT-010"
+      ]
+     },
+     {
+      "at": 1797097824413,
+      "v": 1,
+      "kind": "created",
+      "by": "save",
+      "lines": [],
+      "aff": []
+     }
+    ],
+    "snap": {
+     "kmxkpnnjdg9xslg": [
+      "REQ-001"
+     ],
+     "kmxkpnnjd58tcok": [
+      "REQ-002"
+     ],
+     "kmxkpnnjddpbz1h": [
+      "REQ-003"
+     ],
+     "kmxkpnnjdthiuc6": []
+    },
+    "qhist": [
+     {
+      "at": 1797097824593,
+      "s": 57,
+      "n": 4,
+      "by": "generate"
+     }
+    ],
+    "lastRun": {
+     "at": 1797097824592,
+     "mode": "replace",
+     "pfs": {
+      "Web": {
+       "req": 4,
+       "got": 4,
+       "dup": 0
+      }
+     }
+    },
+    "sugg": [],
+    "rej": [],
+    "rvNo": 0,
+    "req": "The patient selects a specialization and a doctor.\nOnly free time slots can be chosen.\nA reason of up to 200 characters is required.",
+    "module": "Appointment Management",
+    "title": "Patient Appointment Booking v2",
+    "ridWant": "",
+    "prefix": "",
+    "platform": "Web",
+    "types": [
+     "Positive",
+     "Negative",
+     "Boundary",
+     "UI",
+     "Validation",
+     "Accessibility"
+    ],
+    "typeMode": "auto",
+    "countMode": "custom",
+    "count": 4,
+    "gherkin": false,
+    "sample": false,
+    "next": 11,
+    "review": null,
+    "reviewErr": null,
+    "aiHist": [],
+    "cases": [
+     {
+      "id": "TC-APPOINTMENT-007",
+      "key": "kmxkpnnjdg9xslg",
+      "title": "Pick a cardiologist",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      },
+      "rv": {
+       "at": 1797097832847,
+       "v": 1,
+       "why": "Requirement title changed from \"Patient Appointment Booking\" to \"=1+1 booking\". Check that this case still fits the requirement. Requirement title changed from \"=1+1 booking\" to \"Patient Appointment Booking\". Check that this case still fits the requirement. Requirement title changed from \"Patient Appointment Booking\" to \"Patient Appointment Booking v2\". Check that this case still fits the requirement."
+      }
+     },
+     {
+      "id": "TC-APPOINTMENT-008",
+      "key": "kmxkpnnjd58tcok",
+      "title": "Taken slot is refused",
+      "type": "Negative",
+      "priority": "Low",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-002"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-002": "ai"
+      },
+      "rv": {
+       "at": 1797097832847,
+       "v": 1,
+       "why": "Requirement title changed from \"Patient Appointment Booking\" to \"=1+1 booking\". Check that this case still fits the requirement. Requirement title changed from \"=1+1 booking\" to \"Patient Appointment Booking\". Check that this case still fits the requirement. Requirement title changed from \"Patient Appointment Booking\" to \"Patient Appointment Booking v2\". Check that this case still fits the requirement."
+      }
+     },
+     {
+      "id": "TC-APPOINTMENT-009",
+      "key": "kmxkpnnjddpbz1h",
+      "title": "Reason of 200 characters",
+      "type": "Boundary",
+      "priority": "High",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-003"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-003": "ai"
+      },
+      "rv": {
+       "at": 1797097832847,
+       "v": 1,
+       "why": "Requirement title changed from \"Patient Appointment Booking\" to \"=1+1 booking\". Check that this case still fits the requirement. Requirement title changed from \"=1+1 booking\" to \"Patient Appointment Booking\". Check that this case still fits the requirement. Requirement title changed from \"Patient Appointment Booking\" to \"Patient Appointment Booking v2\". Check that this case still fits the requirement."
+      }
+     },
+     {
+      "id": "TC-APPOINTMENT-010",
+      "key": "kmxkpnnjdthiuc6",
+      "title": "Page loads",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [],
+      "platform": "Web",
+      "map": {},
+      "rv": {
+       "at": 1797097832847,
+       "v": 1,
+       "why": "Requirement title changed from \"Patient Appointment Booking\" to \"=1+1 booking\". Check that this case still fits the requirement. Requirement title changed from \"=1+1 booking\" to \"Patient Appointment Booking\". Check that this case still fits the requirement. Requirement title changed from \"Patient Appointment Booking\" to \"Patient Appointment Booking v2\". Check that this case still fits the requirement."
+      }
+     }
+    ],
+    "meta0": {
+     "title": "Patient Appointment Booking v2",
+     "module": "Appointment Management"
+    }
+   }
+  },
+  {
+   "key": "rk-mxkpno4kzwv0qo",
+   "id": "RQ-010",
+   "name": "Login sign-in (sample)",
+   "status": "saved",
+   "archived": false,
+   "module": "LOGIN",
+   "created": "2026-12-12T08:05:28.503Z",
+   "updated": "2026-12-12T17:50:45.476Z",
+   "data": {
+    "platforms": [
+     "Web"
+    ],
+    "ver": 1,
+    "base": "As a registered user, I want to sign in with my email and password so that I can reach my dashboard.\n- Password must be 8 to 20 characters.\n- After 5 wrong passwords in a row, the account locks for 15 minutes.\n- \"Remember me\" keeps the user signed in for 30 days.\n- \"Forgot password\" emails a reset link that expires in 1 hour.",
+    "vers": [
+     {
+      "v": 1,
+      "at": 1797062728504,
+      "by": "save",
+      "text": "As a registered user, I want to sign in with my email and password so that I can reach my dashboard.\n- Password must be 8 to 20 characters.\n- After 5 wrong passwords in a row, the account locks for 15 minutes.\n- \"Remember me\" keeps the user signed in for 30 days.\n- \"Forgot password\" emails a reset link that expires in 1 hour."
+     }
+    ],
+    "chg": [
+     {
+      "at": 1797097845476,
+      "v": 1,
+      "kind": "import",
+      "was": "RQ-001"
+     },
+     {
+      "at": 1797097845329,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-012",
+      "to": "TC-LOGIN-036",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097845329,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-011",
+      "to": "TC-LOGIN-035",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097845329,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-010",
+      "to": "TC-LOGIN-034",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097845329,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-009",
+      "to": "TC-LOGIN-033",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097845329,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-008",
+      "to": "TC-LOGIN-032",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097845329,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-007",
+      "to": "TC-LOGIN-031",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097845328,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-006",
+      "to": "TC-LOGIN-030",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097845328,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-005",
+      "to": "TC-LOGIN-029",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097845328,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-004",
+      "to": "TC-LOGIN-028",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097845328,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-003",
+      "to": "TC-LOGIN-027",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097845328,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-002",
+      "to": "TC-LOGIN-026",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097845328,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-LOGIN-001",
+      "to": "TC-LOGIN-025",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797062728504,
+      "v": 1,
+      "kind": "created",
+      "by": "save",
+      "lines": [],
+      "aff": []
+     }
+    ],
+    "snap": {
+     "kmxkpno0hi2xgr2": [
+      "REQ-001"
+     ],
+     "kmxkpno0h4frl4e": [
+      "REQ-001"
+     ],
+     "kmxkpno0h0p378r": [
+      "REQ-001"
+     ],
+     "kmxkpno0hygj5av": [
+      "REQ-002"
+     ],
+     "kmxkpno0hsfmj0u": [
+      "REQ-002"
+     ],
+     "kmxkpno0hzka7uu": [
+      "REQ-002"
+     ],
+     "kmxkpno0hipzzzx": [
+      "REQ-003"
+     ],
+     "kmxkpno0hdvu6bl": [
+      "REQ-003"
+     ],
+     "kmxkpno0hwee1z2": [
+      "REQ-004"
+     ],
+     "kmxkpno0hzi1b8b": [
+      "REQ-005"
+     ],
+     "kmxkpno0hx4xd2w": [
+      "REQ-001"
+     ],
+     "kmxkpno0hgg1v6s": [
+      "REQ-001"
+     ]
+    },
+    "qhist": [],
+    "lastRun": null,
+    "sugg": [],
+    "rej": [],
+    "rvNo": 0,
+    "req": "As a registered user, I want to sign in with my email and password so that I can reach my dashboard.\n- Password must be 8 to 20 characters.\n- After 5 wrong passwords in a row, the account locks for 15 minutes.\n- \"Remember me\" keeps the user signed in for 30 days.\n- \"Forgot password\" emails a reset link that expires in 1 hour.",
+    "module": "LOGIN",
+    "title": "Login sign-in (sample)",
+    "ridWant": "",
+    "prefix": "LOGIN",
+    "platform": "Web",
+    "types": [
+     "Positive",
+     "Negative",
+     "Boundary",
+     "UI",
+     "Security",
+     "Functional",
+     "Validation",
+     "Integration",
+     "End-to-End",
+     "Accessibility"
+    ],
+    "typeMode": "auto",
+    "countMode": "ai",
+    "count": 12,
+    "gherkin": false,
+    "sample": false,
+    "next": 13,
+    "review": null,
+    "reviewErr": null,
+    "aiHist": [],
+    "cases": [
+     {
+      "id": "TC-LOGIN-025",
+      "key": "kmxkpno0hi2xgr2",
+      "title": "Sign in with a valid email and password",
+      "type": "Positive",
+      "priority": "High",
+      "pre": "User account exists and is active.",
+      "steps": [
+       "Open the login page",
+       "Enter the registered email",
+       "Enter the correct password",
+       "Click Sign in"
+      ],
+      "data": "tester01@example.com / Valid@123",
+      "expected": "User lands on the dashboard and their name shows in the header.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-026",
+      "key": "kmxkpno0h4frl4e",
+      "title": "Wrong password shows a generic error",
+      "type": "Negative",
+      "priority": "High",
+      "pre": "User account exists.",
+      "steps": [
+       "Open the login page",
+       "Enter the registered email",
+       "Enter a wrong password",
+       "Click Sign in"
+      ],
+      "data": "tester01@example.com / Wrong@123",
+      "expected": "\"Invalid email or password\" shows, the user stays on the login page and the password field is cleared.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-027",
+      "key": "kmxkpno0h0p378r",
+      "title": "Unregistered email gets the same error",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "No account exists for the email.",
+      "steps": [
+       "Open the login page",
+       "Enter an unregistered email",
+       "Enter any valid-length password",
+       "Click Sign in"
+      ],
+      "data": "nobody@example.com / Valid@123",
+      "expected": "The same generic error shows, with no hint that the email is not registered.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-028",
+      "key": "kmxkpno0hygj5av",
+      "title": "Password of 7 characters is rejected",
+      "type": "Boundary",
+      "priority": "High",
+      "pre": "",
+      "steps": [
+       "Open the login page",
+       "Enter the registered email",
+       "Enter a 7-character password",
+       "Click Sign in"
+      ],
+      "data": "Abc@123 (7 characters)",
+      "expected": "\"Password must be 8 to 20 characters\" shows and no sign-in request is sent.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-002"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-002": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-029",
+      "key": "kmxkpno0hsfmj0u",
+      "title": "Password of exactly 8 characters is accepted",
+      "type": "Boundary",
+      "priority": "High",
+      "pre": "Account password is 8 characters long.",
+      "steps": [
+       "Open the login page",
+       "Enter the registered email",
+       "Enter the 8-character password",
+       "Click Sign in"
+      ],
+      "data": "Abcd@123 (8 characters)",
+      "expected": "Sign-in succeeds and the dashboard opens.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-002"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-002": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-030",
+      "key": "kmxkpno0hzka7uu",
+      "title": "Password of 21 characters is rejected",
+      "type": "Boundary",
+      "priority": "Medium",
+      "pre": "",
+      "steps": [
+       "Open the login page",
+       "Enter the registered email",
+       "Enter a 21-character password",
+       "Click Sign in"
+      ],
+      "data": "Abcdefghij@1234567890 (21 characters)",
+      "expected": "\"Password must be 8 to 20 characters\" shows and no sign-in request is sent.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-002"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-002": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-031",
+      "key": "kmxkpno0hipzzzx",
+      "title": "Account locks after 5 wrong passwords in a row",
+      "type": "Negative",
+      "priority": "High",
+      "pre": "Account is active with 0 failed attempts.",
+      "steps": [
+       "Enter a wrong password 5 times in a row",
+       "Enter the correct password on the 6th try"
+      ],
+      "data": "tester01@example.com / Wrong@123 x5, then Valid@123",
+      "expected": "After the 5th failure \"Account locked. Try again in 15 minutes\" shows, and the correct password on the 6th try is refused.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-003"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-003": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-032",
+      "key": "kmxkpno0hdvu6bl",
+      "title": "Locked account opens again after 15 minutes",
+      "type": "Boundary",
+      "priority": "Medium",
+      "pre": "Account was locked by 5 failed attempts.",
+      "steps": [
+       "After 14 minutes, sign in with the correct password",
+       "After 15 minutes have passed, sign in again"
+      ],
+      "data": "tester01@example.com / Valid@123",
+      "expected": "At 14 minutes the account is still locked; after 15 minutes sign-in succeeds and the failure count resets.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-003"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-003": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-033",
+      "key": "kmxkpno0hwee1z2",
+      "title": "Remember me keeps the user signed in for 30 days",
+      "type": "Positive",
+      "priority": "Medium",
+      "pre": "",
+      "steps": [
+       "Sign in with Remember me ticked",
+       "Close and reopen the browser",
+       "Move the session clock to day 29, then day 31"
+      ],
+      "data": "tester01@example.com / Valid@123",
+      "expected": "The user is still signed in on day 29 and is asked to sign in again on day 31.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-004"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-004": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-034",
+      "key": "kmxkpno0hzi1b8b",
+      "title": "Expired reset link is refused",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "A reset link was requested from Forgot password.",
+      "steps": [
+       "Request a reset link",
+       "Wait 61 minutes",
+       "Open the link from the email"
+      ],
+      "data": "Reset email for tester01@example.com",
+      "expected": "The page says the link has expired and offers to send a new one; the password stays unchanged.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-005"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-005": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-035",
+      "key": "kmxkpno0hx4xd2w",
+      "title": "Password is masked and never sent in the URL",
+      "type": "Security",
+      "priority": "High",
+      "pre": "Browser developer tools are open on the Network tab.",
+      "steps": [
+       "Type a password in the password field",
+       "Click Sign in",
+       "Check the address bar and the sign-in request"
+      ],
+      "data": "Valid@123",
+      "expected": "The field shows dots, the password is not in the URL or query string, and the request is an HTTPS POST.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "manual"
+      }
+     },
+     {
+      "id": "TC-LOGIN-036",
+      "key": "kmxkpno0hgg1v6s",
+      "title": "Login form works with the keyboard alone",
+      "type": "UI",
+      "priority": "Low",
+      "pre": "",
+      "steps": [
+       "Press Tab from the top of the page",
+       "Fill each field and move on with Tab",
+       "Press Enter on Sign in"
+      ],
+      "data": "tester01@example.com / Valid@123",
+      "expected": "Focus moves email, password, Remember me, Sign in in order with a visible outline, and Enter submits the form.",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "manual"
+      }
+     }
+    ],
+    "meta0": {
+     "title": "Login sign-in (sample)",
+     "module": "LOGIN"
+    }
+   }
+  },
+  {
+   "key": "rk-mxkpno4llmulx9",
+   "id": "RQ-011",
+   "name": "A registered patient can book an appointment.",
+   "status": "saved",
+   "archived": false,
+   "module": "APPT",
+   "created": "2026-12-12T08:05:29.454Z",
+   "updated": "2026-12-12T17:50:45.476Z",
+   "data": {
+    "platforms": [
+     "Web"
+    ],
+    "ver": 1,
+    "base": "A registered patient can book an appointment.\n- The patient selects a specialization and a doctor.\n- Only free time slots can be chosen.\n- The patient must enter a reason of up to 200 characters.",
+    "vers": [
+     {
+      "v": 1,
+      "at": 1797062729454,
+      "by": "generate",
+      "text": "A registered patient can book an appointment.\n- The patient selects a specialization and a doctor.\n- Only free time slots can be chosen.\n- The patient must enter a reason of up to 200 characters."
+     }
+    ],
+    "chg": [
+     {
+      "at": 1797097845477,
+      "v": 1,
+      "kind": "import",
+      "was": "RQ-002"
+     },
+     {
+      "at": 1797097845329,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-APPT-004",
+      "to": "TC-APPT-012",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097845329,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-APPT-003",
+      "to": "TC-APPT-011",
+      "why": "import",
+      "f": 1
+     },
+     {
+      "at": 1797097845329,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-APPT-002",
+      "to": "TC-APPT-010",
+      "why": "import",
+      "f": 1
+     },
+     {
+      "at": 1797097845329,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-APPT-001",
+      "to": "TC-APPT-009",
+      "why": "import",
+      "f": 1
+     },
+     {
+      "at": 1797062729454,
+      "v": 1,
+      "kind": "created",
+      "by": "generate",
+      "lines": [],
+      "aff": []
+     }
+    ],
+    "snap": {
+     "kmxkpno0hrhe8uj": [
+      "REQ-001"
+     ],
+     "kmxkpno0h0sz1zc": [
+      "REQ-001"
+     ],
+     "kmxkpno0h8i8ytc": [
+      "REQ-001"
+     ],
+     "kmxkpno0h3gn3nu": [
+      "REQ-001"
+     ]
+    },
+    "qhist": [
+     {
+      "at": 1797062729478,
+      "s": 50,
+      "n": 4,
+      "by": "generate"
+     }
+    ],
+    "lastRun": {
+     "at": 1797062729478,
+     "mode": "replace",
+     "pfs": {
+      "Web": {
+       "req": 4,
+       "got": 4,
+       "dup": 0
+      }
+     }
+    },
+    "sugg": [],
+    "rej": [],
+    "rvNo": 1,
+    "req": "A registered patient can book an appointment.\n- The patient selects a specialization and a doctor.\n- Only free time slots can be chosen.\n- The patient must enter a reason of up to 200 characters.",
+    "module": "APPT",
+    "title": "A registered patient can book an appointment.",
+    "ridWant": "",
+    "prefix": "APPT",
+    "platform": "Web",
+    "types": [
+     "Positive",
+     "Negative",
+     "Boundary"
+    ],
+    "typeMode": "auto",
+    "countMode": "custom",
+    "count": 4,
+    "gherkin": false,
+    "sample": false,
+    "next": 5,
+    "review": {
+     "v": 3,
+     "sv": 2,
+     "sig": "-1886655652",
+     "at": 1797062730181,
+     "no": 1,
+     "ch": {
+      "TC-APPT-009": "722098342",
+      "TC-APPT-010": "-969216338",
+      "TC-APPT-011": "1171730451",
+      "TC-APPT-012": "-2104330452"
+     },
+     "rl": {
+      "REQ-001": "1901013",
+      "REQ-002": "734752804",
+      "REQ-003": "287681869",
+      "REQ-004": "1448703989"
+     },
+     "rq": "-1462370506",
+     "runs": [
+      {
+       "at": 1797062730181,
+       "no": 1,
+       "kind": "full",
+       "n": 4
+      }
+     ],
+     "cases": 4,
+     "reqs": 4,
+     "parts": 1,
+     "findings": [
+      {
+       "n": 1,
+       "fid": "FND-00016",
+       "sev": "Major",
+       "caseId": "TC-APPT-009",
+       "reqId": "REQ-001",
+       "cat": "Unsupported",
+       "issue": "Tests SMS reminders, which the requirement does not mention.",
+       "reason": "No line states reminders.",
+       "fix": "Remove the case.",
+       "apply": null,
+       "link": [],
+       "status": "open",
+       "at": 0,
+       "by": "",
+       "re": null
+      },
+      {
+       "n": 2,
+       "fid": "FND-00017",
+       "sev": "Major",
+       "caseId": "",
+       "reqId": "REQ-003",
+       "cat": "Missing scenario",
+       "issue": "No case checks a booked slot is refused.",
+       "reason": "REQ-003 says only free slots.",
+       "fix": "Add a negative case.",
+       "apply": null,
+       "link": [],
+       "status": "open",
+       "at": 0,
+       "by": "",
+       "re": null
+      },
+      {
+       "n": 3,
+       "fid": "FND-00018",
+       "sev": "Minor",
+       "caseId": "TC-APPT-010",
+       "reqId": "REQ-002",
+       "cat": "Traceability",
+       "issue": "Linked to REQ-001 but verifies REQ-002.",
+       "reason": "Steps select a doctor.",
+       "fix": "Link it to REQ-002.",
+       "apply": null,
+       "link": [
+        "REQ-002"
+       ],
+       "status": "ignored",
+       "at": 1797062730537,
+       "by": "manual",
+       "re": null
+      },
+      {
+       "n": 4,
+       "fid": "FND-00019",
+       "sev": "Minor",
+       "caseId": "TC-APPT-011",
+       "reqId": "REQ-004",
+       "cat": "Expected result",
+       "issue": "Expected result is vague.",
+       "reason": "No message given.",
+       "fix": "State the exact message.",
+       "apply": null,
+       "link": [],
+       "status": "resolved",
+       "at": 1797062730440,
+       "by": "manual",
+       "re": null
+      }
+     ],
+     "inc": null
+    },
+    "reviewErr": null,
+    "aiHist": [],
+    "cases": [
+     {
+      "id": "TC-APPT-009",
+      "key": "kmxkpno0hrhe8uj",
+      "title": "Web case 1: sign in with valid email variant 1",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     },
+     {
+      "id": "TC-APPT-010",
+      "key": "kmxkpno0h0sz1zc",
+      "title": "Web case 2: sign in with valid email variant 2",
+      "type": "Boundary",
+      "priority": "Low",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     },
+     {
+      "id": "TC-APPT-011",
+      "key": "kmxkpno0h8i8ytc",
+      "title": "Web case 3: sign in with valid email variant 3",
+      "type": "Positive",
+      "priority": "High",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     },
+     {
+      "id": "TC-APPT-012",
+      "key": "kmxkpno0h3gn3nu",
+      "title": "Web case 4: sign in with valid email variant 4",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     }
+    ],
+    "meta0": {
+     "title": "A registered patient can book an appointment.",
+     "module": "APPT"
+    }
+   }
+  },
+  {
+   "key": "rk-mxkpno4l8pxa7u",
+   "id": "RQ-012",
+   "name": "Invoice PDF download (custom name)",
+   "status": "saved",
+   "archived": false,
+   "module": "",
+   "created": "2026-12-12T08:05:30.773Z",
+   "updated": "2026-12-12T17:50:45.476Z",
+   "data": {
+    "platforms": [
+     "Web"
+    ],
+    "ver": 1,
+    "base": "Users can download an invoice as PDF.\n- The PDF shows the invoice number.",
+    "vers": [
+     {
+      "v": 1,
+      "at": 1797062730773,
+      "by": "generate",
+      "text": "Users can download an invoice as PDF.\n- The PDF shows the invoice number."
+     }
+    ],
+    "chg": [
+     {
+      "at": 1797097845477,
+      "v": 1,
+      "kind": "import",
+      "was": "RQ-003"
+     },
+     {
+      "at": 1797097845330,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-002",
+      "to": "TC-004",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097845330,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-001",
+      "to": "TC-003",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797062731977,
+      "kind": "name",
+      "old": "Users can download an invoice as PDF.",
+      "new": "Invoice PDF download (custom name)",
+      "v": 0
+     },
+     {
+      "at": 1797062730773,
+      "v": 1,
+      "kind": "created",
+      "by": "generate",
+      "lines": [],
+      "aff": []
+     }
+    ],
+    "snap": {
+     "kmxkpno0ioa134z": [
+      "REQ-001"
+     ],
+     "kmxkpno0iqtp1xx": [
+      "REQ-001"
+     ]
+    },
+    "qhist": [
+     {
+      "at": 1797062730790,
+      "s": 50,
+      "n": 2,
+      "by": "generate"
+     }
+    ],
+    "lastRun": {
+     "at": 1797062730789,
+     "mode": "replace",
+     "pfs": {
+      "Web": {
+       "req": 2,
+       "got": 2,
+       "dup": 0
+      }
+     }
+    },
+    "sugg": [],
+    "rej": [],
+    "rvNo": 0,
+    "req": "Users can download an invoice as PDF.\n- The PDF shows the invoice number.",
+    "module": "",
+    "title": "Invoice PDF download (custom name)",
+    "ridWant": "",
+    "prefix": "",
+    "platform": "Web",
+    "types": [
+     "Positive",
+     "Negative",
+     "UI",
+     "Accessibility"
+    ],
+    "typeMode": "auto",
+    "countMode": "custom",
+    "count": 2,
+    "gherkin": false,
+    "sample": false,
+    "next": 3,
+    "review": null,
+    "reviewErr": null,
+    "aiHist": [],
+    "cases": [
+     {
+      "id": "TC-003",
+      "key": "kmxkpno0ioa134z",
+      "title": "Web case 5: sign in with valid email variant 5",
+      "type": "Boundary",
+      "priority": "Low",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     },
+     {
+      "id": "TC-004",
+      "key": "kmxkpno0iqtp1xx",
+      "title": "Web case 6: sign in with valid email variant 6",
+      "type": "Positive",
+      "priority": "High",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     }
+    ],
+    "meta0": {
+     "title": "Invoice PDF download (custom name)",
+     "module": ""
+    }
+   }
+  },
+  {
+   "key": "rk-mxkpno4luxspdi",
+   "id": "RQ-013",
+   "name": "A registered patient can book an appointment. (copy)",
+   "status": "saved",
+   "archived": true,
+   "module": "APPT",
+   "created": "2026-12-12T08:05:31.487Z",
+   "updated": "2026-12-12T17:50:45.476Z",
+   "data": {
+    "platforms": [
+     "Web"
+    ],
+    "ver": 1,
+    "base": "A registered patient can book an appointment.\n- The patient selects a specialization and a doctor.\n- Only free time slots can be chosen.\n- The patient must enter a reason of up to 200 characters.",
+    "vers": [
+     {
+      "v": 1,
+      "at": 1797062731487,
+      "by": "duplicate",
+      "text": "A registered patient can book an appointment.\n- The patient selects a specialization and a doctor.\n- Only free time slots can be chosen.\n- The patient must enter a reason of up to 200 characters."
+     }
+    ],
+    "chg": [
+     {
+      "at": 1797097845477,
+      "v": 1,
+      "kind": "import",
+      "was": "RQ-004"
+     },
+     {
+      "at": 1797097845330,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-APPT-008",
+      "to": "TC-APPT-016",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097845330,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-APPT-007",
+      "to": "TC-APPT-015",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097845330,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-APPT-006",
+      "to": "TC-APPT-014",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797097845330,
+      "v": 1,
+      "kind": "caseid",
+      "from": "TC-APPT-005",
+      "to": "TC-APPT-013",
+      "why": "import",
+      "f": 0
+     },
+     {
+      "at": 1797062731487,
+      "v": 1,
+      "kind": "dup",
+      "from": "RQ-002",
+      "n": 4,
+      "ids": [
+       [
+        "TC-APPT-001",
+        "TC-APPT-005"
+       ],
+       [
+        "TC-APPT-002",
+        "TC-APPT-006"
+       ],
+       [
+        "TC-APPT-003",
+        "TC-APPT-007"
+       ],
+       [
+        "TC-APPT-004",
+        "TC-APPT-008"
+       ]
+      ]
+     }
+    ],
+    "snap": {
+     "kmxkpno0iun77ei": [
+      "REQ-001"
+     ],
+     "kmxkpno0i4o23w7": [
+      "REQ-001"
+     ],
+     "kmxkpno0ix8x1mp": [
+      "REQ-001"
+     ],
+     "kmxkpno0iqj95ur": [
+      "REQ-001"
+     ]
+    },
+    "qhist": [],
+    "lastRun": null,
+    "sugg": [],
+    "rej": [],
+    "rvNo": 0,
+    "req": "A registered patient can book an appointment.\n- The patient selects a specialization and a doctor.\n- Only free time slots can be chosen.\n- The patient must enter a reason of up to 200 characters.",
+    "module": "APPT",
+    "title": "A registered patient can book an appointment. (copy)",
+    "ridWant": "",
+    "prefix": "APPT",
+    "platform": "Web",
+    "types": [
+     "Positive",
+     "Negative",
+     "Boundary"
+    ],
+    "typeMode": "auto",
+    "countMode": "custom",
+    "count": 4,
+    "gherkin": false,
+    "sample": false,
+    "next": 9,
+    "review": null,
+    "reviewErr": null,
+    "aiHist": [],
+    "cases": [
+     {
+      "id": "TC-APPT-013",
+      "key": "kmxkpno0iun77ei",
+      "title": "Web case 1: sign in with valid email variant 1",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     },
+     {
+      "id": "TC-APPT-014",
+      "key": "kmxkpno0i4o23w7",
+      "title": "Web case 2: sign in with valid email variant 2",
+      "type": "Boundary",
+      "priority": "Low",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     },
+     {
+      "id": "TC-APPT-015",
+      "key": "kmxkpno0ix8x1mp",
+      "title": "Web case 3: sign in with valid email variant 3",
+      "type": "Positive",
+      "priority": "High",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     },
+     {
+      "id": "TC-APPT-016",
+      "key": "kmxkpno0iqj95ur",
+      "title": "Web case 4: sign in with valid email variant 4",
+      "type": "Negative",
+      "priority": "Medium",
+      "pre": "User has an account",
+      "steps": [
+       "Open the sign-in page",
+       "Enter email and password",
+       "Press Sign in"
+      ],
+      "data": "user@example.com / Passw0rd!",
+      "expected": "The dashboard opens and shows the user name",
+      "gherkin": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "platform": "Web",
+      "map": {
+       "REQ-001": "ai"
+      }
+     }
+    ],
+    "meta0": {
+     "title": "A registered patient can book an appointment. (copy)",
+     "module": "APPT"
+    }
+   }
+  },
+  {
+   "key": "rk-mxkpnoqf6rj3xt",
+   "id": "HX-1",
+   "name": "<img src=x onerror=\"window.__p10b=1\">Named",
+   "status": "saved",
+   "archived": false,
+   "module": "M1",
+   "created": "2026-12-12T17:50:46.263Z",
+   "updated": "2026-12-12T17:50:46.263Z",
+   "data": {
+    "platforms": [
+     "Web"
+    ],
+    "ver": 1,
+    "base": "Hostile line one.",
+    "vers": [
+     {
+      "v": 1,
+      "at": 1797097846137,
+      "by": "imported",
+      "text": "Hostile line one."
+     }
+    ],
+    "chg": [
+     {
+      "at": 1797097846263,
+      "v": 1,
+      "kind": "import",
+      "was": "HX-1"
+     },
+     {
+      "at": 1797097846137,
+      "v": 1,
+      "kind": "created",
+      "by": "imported",
+      "lines": [],
+      "aff": []
+     }
+    ],
+    "snap": {},
+    "qhist": [],
+    "lastRun": null,
+    "sugg": [],
+    "rej": [],
+    "rvNo": 0,
+    "req": "Hostile line one.",
+    "module": "M1",
+    "title": "<img src=x onerror=\"window.__p10b=1\">Named",
+    "ridWant": "",
+    "prefix": "",
+    "platform": "Web",
+    "types": [
+     "Positive",
+     "Negative",
+     "Boundary",
+     "UI",
+     "Security"
+    ],
+    "typeMode": "manual",
+    "countMode": "ai",
+    "count": 12,
+    "gherkin": false,
+    "sample": false,
+    "next": 1,
+    "review": null,
+    "reviewErr": null,
+    "aiHist": [],
+    "cases": [],
+    "meta0": {
+     "title": "<img src=x onerror=\"window.__p10b=1\">Named",
+     "module": "M1"
+    }
+   }
+  },
+  {
+   "key": "rk-mxkpnoqfdmgsi6",
+   "id": "HX-2",
+   "name": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "status": "saved",
+   "archived": false,
+   "module": "<svg onload=\"window.__p10b=2\">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+   "created": "2026-12-12T17:50:46.263Z",
+   "updated": "2026-12-12T17:50:46.263Z",
+   "data": {
+    "platforms": [
+     "Web"
+    ],
+    "ver": 1,
+    "base": "Hostile line two.",
+    "vers": [
+     {
+      "v": 1,
+      "at": 1797097846137,
+      "by": "imported",
+      "text": "Hostile line two."
+     }
+    ],
+    "chg": [
+     {
+      "at": 1797097846263,
+      "v": 1,
+      "kind": "import",
+      "was": "HX-2"
+     },
+     {
+      "at": 1797097846137,
+      "v": 1,
+      "kind": "created",
+      "by": "imported",
+      "lines": [],
+      "aff": []
+     }
+    ],
+    "snap": {},
+    "qhist": [],
+    "lastRun": null,
+    "sugg": [],
+    "rej": [],
+    "rvNo": 1,
+    "req": "Hostile line two.",
+    "module": "<svg onload=\"window.__p10b=2\">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+    "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "ridWant": "",
+    "prefix": "",
+    "platform": "Web",
+    "types": [
+     "Positive",
+     "Negative",
+     "Boundary",
+     "UI",
+     "Security"
+    ],
+    "typeMode": "manual",
+    "countMode": "ai",
+    "count": 12,
+    "gherkin": false,
+    "sample": false,
+    "next": 1,
+    "review": {
+     "v": 1,
+     "no": 1,
+     "findings": [
+      {
+       "n": 1,
+       "fid": "FND-00021",
+       "sev": "Major",
+       "caseId": "",
+       "reqId": "REQ-001",
+       "cat": "constructor",
+       "kind": {
+        "x": 1
+       },
+       "rn": "<b>9</b>",
+       "opt": "yes",
+       "issue": "i",
+       "reason": "r",
+       "fix": "f",
+       "status": "open",
+       "at": 0
+      }
+     ],
+     "sv": 2
+    },
+    "reviewErr": null,
+    "aiHist": [],
+    "cases": [],
+    "meta0": {
+     "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+     "module": "<svg onload=\"window.__p10b=2\">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+    }
+   }
+  },
+  {
+   "key": "rk-mxkpnoqf4gc1hs",
+   "id": "HX-3",
+   "name": "N3",
+   "status": "saved",
+   "archived": false,
+   "module": "",
+   "created": "2026-12-12T17:50:46.263Z",
+   "updated": "2026-12-12T17:50:46.263Z",
+   "data": {
+    "platforms": [
+     "Web"
+    ],
+    "ver": 1,
+    "base": "Hostile line three.",
+    "vers": [
+     {
+      "v": 1,
+      "at": 1797097846137,
+      "by": "imported",
+      "text": "Hostile line three."
+     }
+    ],
+    "chg": [
+     {
+      "at": 1797097846263,
+      "v": 1,
+      "kind": "import",
+      "was": "HX-3"
+     },
+     {
+      "at": 1797097846137,
+      "v": 1,
+      "kind": "created",
+      "by": "imported",
+      "lines": [],
+      "aff": []
+     }
+    ],
+    "snap": {},
+    "qhist": [],
+    "lastRun": null,
+    "sugg": [],
+    "rej": [],
+    "rvNo": 0,
+    "req": "Hostile line three.",
+    "module": "",
+    "title": "N3",
+    "ridWant": "",
+    "prefix": "",
+    "platform": "Web",
+    "types": [
+     "Positive",
+     "Negative",
+     "Boundary",
+     "UI",
+     "Security"
+    ],
+    "typeMode": "manual",
+    "countMode": "ai",
+    "count": 12,
+    "gherkin": false,
+    "sample": false,
+    "next": 1,
+    "review": null,
+    "reviewErr": null,
+    "aiHist": [],
+    "cases": [],
+    "meta0": {
+     "title": "N3",
+     "module": ""
+    }
+   }
+  }
+ ],
+ "runs": {
+  "next": 4,
+  "exn": 9,
+  "runs": [
+   {
+    "key": "rk-mxkpnnofp084vd",
+    "id": "RUN-001",
+    "name": "Test run 1 · 12 Dec 2026",
+    "platform": "Web",
+    "env": "",
+    "build": "",
+    "tester": "",
+    "created": "2026-12-12T17:49:54.751Z",
+    "items": [
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjcyojae9",
+      "cid": "TC-LOGIN-001",
+      "title": "Sign in with a valid email and password",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Positive",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:49:54.751Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjcx5rsgk",
+      "cid": "TC-LOGIN-002",
+      "title": "Wrong password shows a generic error",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Negative",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:49:54.751Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjcc4y0fr",
+      "cid": "TC-LOGIN-003",
+      "title": "Unregistered email gets the same error",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Negative",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:49:54.751Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjcvfnj0c",
+      "cid": "TC-LOGIN-004",
+      "title": "Password of 7 characters is rejected",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-002"
+      ],
+      "type": "Boundary",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:49:54.751Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjcbge32z",
+      "cid": "TC-LOGIN-005",
+      "title": "Password of exactly 8 characters is accepted",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-002"
+      ],
+      "type": "Boundary",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:49:54.751Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjcmuaiby",
+      "cid": "TC-LOGIN-006",
+      "title": "Password of 21 characters is rejected",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-002"
+      ],
+      "type": "Boundary",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:49:54.751Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjc7haxfr",
+      "cid": "TC-LOGIN-007",
+      "title": "Account locks after 5 wrong passwords in a row",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-003"
+      ],
+      "type": "Negative",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:49:54.751Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjcvyp667",
+      "cid": "TC-LOGIN-008",
+      "title": "Locked account opens again after 15 minutes",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-003"
+      ],
+      "type": "Boundary",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:49:54.751Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjcrb5jfy",
+      "cid": "TC-LOGIN-009",
+      "title": "Remember me keeps the user signed in for 30 days",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-004"
+      ],
+      "type": "Positive",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:49:54.751Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjc2222jm",
+      "cid": "TC-LOGIN-010",
+      "title": "Expired reset link is refused",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-005"
+      ],
+      "type": "Negative",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:49:54.751Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjch4c5ee",
+      "cid": "TC-LOGIN-011",
+      "title": "Password is masked and never sent in the URL",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Security",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:49:54.751Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjczzienh",
+      "cid": "TC-LOGIN-012",
+      "title": "Login form works with the keyboard alone",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "UI",
+      "priority": "Low",
+      "platform": "Web",
+      "added": "2026-12-12T17:49:54.751Z"
+     },
+     {
+      "rec": "rk-mxkpnnoe3oqu3w",
+      "ck": "kmxkpnnjc45nclz",
+      "cid": "TC-APPT-001",
+      "title": "Web case 1: sign in with valid email variant 1",
+      "rid": "RQ-002",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Negative",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:49:54.751Z"
+     },
+     {
+      "rec": "rk-mxkpnnoe3oqu3w",
+      "ck": "kmxkpnnjcbnr33c",
+      "cid": "TC-APPT-002",
+      "title": "Web case 2: sign in with valid email variant 2",
+      "rid": "RQ-002",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Boundary",
+      "priority": "Low",
+      "platform": "Web",
+      "added": "2026-12-12T17:49:54.751Z"
+     },
+     {
+      "rec": "rk-mxkpnnoe3oqu3w",
+      "ck": "kmxkpnnjcjc6omk",
+      "cid": "TC-APPT-003",
+      "title": "Web case 3: sign in with valid email variant 3",
+      "rid": "RQ-002",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Positive",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:49:54.751Z"
+     },
+     {
+      "rec": "rk-mxkpnnoe3oqu3w",
+      "ck": "kmxkpnnjclobnhv",
+      "cid": "TC-APPT-004",
+      "title": "Web case 4: sign in with valid email variant 4",
+      "rid": "RQ-002",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Negative",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:49:54.751Z"
+     },
+     {
+      "rec": "rk-mxkpnnoe05ke2z",
+      "ck": "kmxkpnnjc0w4hvu",
+      "cid": "TC-001",
+      "title": "Web case 5: sign in with valid email variant 5",
+      "rid": "RQ-003",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Boundary",
+      "priority": "Low",
+      "platform": "Web",
+      "added": "2026-12-12T17:49:54.751Z"
+     },
+     {
+      "rec": "rk-mxkpnnoe05ke2z",
+      "ck": "kmxkpnnjc37ciuu",
+      "cid": "TC-002",
+      "title": "Web case 6: sign in with valid email variant 6",
+      "rid": "RQ-003",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Positive",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:49:54.751Z"
+     }
+    ]
+   },
+   {
+    "key": "rk-mxkpnnof4kpall",
+    "id": "RUN-002",
+    "name": "Test run 2 · 12 Dec 2026",
+    "platform": "Web",
+    "env": "",
+    "build": "",
+    "tester": "QA Tester",
+    "created": "2026-12-12T17:50:32.344Z",
+    "items": [
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjcyojae9",
+      "cid": "TC-LOGIN-001",
+      "title": "Sign in with a valid email and password",
+      "rid": "RQ-001",
+      "rt": "Login sign-in (sample)",
+      "mod": "LOGIN",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Positive",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjcx5rsgk",
+      "cid": "TC-LOGIN-002",
+      "title": "Wrong password shows a generic error",
+      "rid": "RQ-001",
+      "rt": "Login sign-in (sample)",
+      "mod": "LOGIN",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Negative",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjcc4y0fr",
+      "cid": "TC-LOGIN-003",
+      "title": "Unregistered email gets the same error",
+      "rid": "RQ-001",
+      "rt": "Login sign-in (sample)",
+      "mod": "LOGIN",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Negative",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjcvfnj0c",
+      "cid": "TC-LOGIN-004",
+      "title": "Password of 7 characters is rejected",
+      "rid": "RQ-001",
+      "rt": "Login sign-in (sample)",
+      "mod": "LOGIN",
+      "reqs": [
+       "REQ-002"
+      ],
+      "type": "Boundary",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjcbge32z",
+      "cid": "TC-LOGIN-005",
+      "title": "Password of exactly 8 characters is accepted",
+      "rid": "RQ-001",
+      "rt": "Login sign-in (sample)",
+      "mod": "LOGIN",
+      "reqs": [
+       "REQ-002"
+      ],
+      "type": "Boundary",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjcmuaiby",
+      "cid": "TC-LOGIN-006",
+      "title": "Password of 21 characters is rejected",
+      "rid": "RQ-001",
+      "rt": "Login sign-in (sample)",
+      "mod": "LOGIN",
+      "reqs": [
+       "REQ-002"
+      ],
+      "type": "Boundary",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjc7haxfr",
+      "cid": "TC-LOGIN-007",
+      "title": "Account locks after 5 wrong passwords in a row",
+      "rid": "RQ-001",
+      "rt": "Login sign-in (sample)",
+      "mod": "LOGIN",
+      "reqs": [
+       "REQ-003"
+      ],
+      "type": "Negative",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjcvyp667",
+      "cid": "TC-LOGIN-008",
+      "title": "Locked account opens again after 15 minutes",
+      "rid": "RQ-001",
+      "rt": "Login sign-in (sample)",
+      "mod": "LOGIN",
+      "reqs": [
+       "REQ-003"
+      ],
+      "type": "Boundary",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjcrb5jfy",
+      "cid": "TC-LOGIN-009",
+      "title": "Remember me keeps the user signed in for 30 days",
+      "rid": "RQ-001",
+      "rt": "Login sign-in (sample)",
+      "mod": "LOGIN",
+      "reqs": [
+       "REQ-004"
+      ],
+      "type": "Positive",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjc2222jm",
+      "cid": "TC-LOGIN-010",
+      "title": "Expired reset link is refused",
+      "rid": "RQ-001",
+      "rt": "Login sign-in (sample)",
+      "mod": "LOGIN",
+      "reqs": [
+       "REQ-005"
+      ],
+      "type": "Negative",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjch4c5ee",
+      "cid": "TC-LOGIN-011",
+      "title": "Password is masked and never sent in the URL",
+      "rid": "RQ-001",
+      "rt": "Login sign-in (sample)",
+      "mod": "LOGIN",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Security",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoebzkay1",
+      "ck": "kmxkpnnjczzienh",
+      "cid": "TC-LOGIN-012",
+      "title": "Login form works with the keyboard alone",
+      "rid": "RQ-001",
+      "rt": "Login sign-in (sample)",
+      "mod": "LOGIN",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "UI",
+      "priority": "Low",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoe3oqu3w",
+      "ck": "kmxkpnnjc45nclz",
+      "cid": "TC-APPT-001",
+      "title": "Web case 1: sign in with valid email variant 1",
+      "rid": "RQ-002",
+      "rt": "Book an appointment (renamed)",
+      "mod": "APPT",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Negative",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoe3oqu3w",
+      "ck": "kmxkpnnjcbnr33c",
+      "cid": "TC-APPT-002",
+      "title": "Web case 2: sign in with valid email variant 2",
+      "rid": "RQ-002",
+      "rt": "Book an appointment (renamed)",
+      "mod": "APPT",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Boundary",
+      "priority": "Low",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoe3oqu3w",
+      "ck": "kmxkpnnjcjc6omk",
+      "cid": "TC-APPT-003",
+      "title": "Web case 3: sign in with valid email variant 3",
+      "rid": "RQ-002",
+      "rt": "Book an appointment (renamed)",
+      "mod": "APPT",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Positive",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoe3oqu3w",
+      "ck": "kmxkpnnjclobnhv",
+      "cid": "TC-APPT-004",
+      "title": "Web case 4: sign in with valid email variant 4",
+      "rid": "RQ-002",
+      "rt": "Book an appointment (renamed)",
+      "mod": "APPT",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Negative",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoe05ke2z",
+      "ck": "kmxkpnnjc0w4hvu",
+      "cid": "TC-001",
+      "title": "Web case 5: sign in with valid email variant 5",
+      "rid": "RQ-003",
+      "rt": "Invoice PDF download (custom name)",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Boundary",
+      "priority": "Low",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoe05ke2z",
+      "ck": "kmxkpnnjc37ciuu",
+      "cid": "TC-002",
+      "title": "Web case 6: sign in with valid email variant 6",
+      "rid": "RQ-003",
+      "rt": "Invoice PDF download (custom name)",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Positive",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoeu18fba",
+      "ck": "kmxkpnnjd7ul0f3",
+      "cid": "TC-APPOINTMENT-001",
+      "title": "Web case 1: sign in with valid email variant 1",
+      "rid": "APPT-REQ-001",
+      "rt": "Typed title not yet committed",
+      "mod": "Appointments",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Negative",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoeu18fba",
+      "ck": "kmxkpnnjdej9pt6",
+      "cid": "TC-APPOINTMENT-002",
+      "title": "Web case 2: sign in with valid email variant 2",
+      "rid": "APPT-REQ-001",
+      "rt": "Typed title not yet committed",
+      "mod": "Appointments",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Boundary",
+      "priority": "Low",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoeu18fba",
+      "ck": "kmxkpnnjdunieme",
+      "cid": "TC-APPOINTMENT-003",
+      "title": "Web case 3: sign in with valid email variant 3",
+      "rid": "APPT-REQ-001",
+      "rt": "Typed title not yet committed",
+      "mod": "Appointments",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Positive",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoenf0x5q",
+      "ck": "kmxkpnnjd46lo0h",
+      "cid": "TC-APPOINTMENT-004",
+      "title": "Web case 1: sign in with valid email variant 1",
+      "rid": "RQ-006",
+      "rt": "Typed title not yet committed (copy)",
+      "mod": "Appointments",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Negative",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoenf0x5q",
+      "ck": "kmxkpnnjdl76c9g",
+      "cid": "TC-APPOINTMENT-005",
+      "title": "Web case 2: sign in with valid email variant 2",
+      "rid": "RQ-006",
+      "rt": "Typed title not yet committed (copy)",
+      "mod": "Appointments",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Boundary",
+      "priority": "Low",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoenf0x5q",
+      "ck": "kmxkpnnjdcb8ti6",
+      "cid": "TC-APPOINTMENT-006",
+      "title": "Web case 3: sign in with valid email variant 3",
+      "rid": "RQ-006",
+      "rt": "Typed title not yet committed (copy)",
+      "mod": "Appointments",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Positive",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoenp8hbd",
+      "ck": "kmxkpnnjdeozeyf",
+      "cid": "TC-LOCK-001",
+      "title": "Web case 4: sign in with valid email variant 4",
+      "rid": "RQ-007",
+      "rt": "Lock check",
+      "mod": "LOCK",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Negative",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoenp8hbd",
+      "ck": "kmxkpnnjd1z9au2",
+      "cid": "TC-LOCK-002",
+      "title": "Web case 5: sign in with valid email variant 5",
+      "rid": "RQ-007",
+      "rt": "Lock check",
+      "mod": "LOCK",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Boundary",
+      "priority": "Low",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnoenp8hbd",
+      "ck": "kmxkpnnjd0ldq6i",
+      "cid": "TC-LOCK-003",
+      "title": "Web case 6: sign in with valid email variant 6",
+      "rid": "RQ-007",
+      "rt": "Lock check",
+      "mod": "LOCK",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Positive",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnofl64gk3",
+      "ck": "kmxkpnnjdl2qm68",
+      "cid": "TC-APPOINTMENTS-001",
+      "title": "Reason of 200 characters is accepted",
+      "rid": "RQ-008",
+      "rt": "Patient Appointment Booking and Cancellation",
+      "mod": "Appointments",
+      "reqs": [
+       "REQ-004"
+      ],
+      "type": "Boundary",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnofl64gk3",
+      "ck": "kmxkpnnjdp1detn",
+      "cid": "TC-APPOINTMENTS-002",
+      "title": "Choose a cardiologist",
+      "rid": "RQ-008",
+      "rt": "Patient Appointment Booking and Cancellation",
+      "mod": "Appointments",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Positive",
+      "priority": "Low",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnofl64gk3",
+      "ck": "kmxkpnnjdm0bxiq",
+      "cid": "TC-APPOINTMENTS-003",
+      "title": "Patient gets an SMS reminder",
+      "rid": "RQ-008",
+      "rt": "Patient Appointment Booking and Cancellation",
+      "mod": "Appointments",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Positive",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnofl64gk3",
+      "ck": "kmxkpnnjd3opb0i",
+      "cid": "TC-APPOINTMENTS-004",
+      "title": "Doctor ratings are shown",
+      "rid": "RQ-008",
+      "rt": "Patient Appointment Booking and Cancellation",
+      "mod": "Appointments",
+      "reqs": [
+       "REQ-002"
+      ],
+      "type": "Positive",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnofl64gk3",
+      "ck": "kmxkpnnjd95ai4c",
+      "cid": "TC-APPOINTMENTS-005",
+      "title": "Free slot can be booked and confirmed",
+      "rid": "RQ-008",
+      "rt": "Patient Appointment Booking and Cancellation",
+      "mod": "Appointments",
+      "reqs": [
+       "REQ-003"
+      ],
+      "type": "Positive",
+      "priority": "Low",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnofbtvus1",
+      "ck": "kmxkpnnjdg9xslg",
+      "cid": "TC-APPOINTMENT-007",
+      "title": "Pick a cardiologist",
+      "rid": "REQ-201",
+      "rt": "Patient Appointment Booking",
+      "mod": "Appointment Management",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Negative",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnofbtvus1",
+      "ck": "kmxkpnnjd58tcok",
+      "cid": "TC-APPOINTMENT-008",
+      "title": "Taken slot is refused",
+      "rid": "REQ-201",
+      "rt": "Patient Appointment Booking",
+      "mod": "Appointment Management",
+      "reqs": [
+       "REQ-002"
+      ],
+      "type": "Negative",
+      "priority": "Low",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnofbtvus1",
+      "ck": "kmxkpnnjddpbz1h",
+      "cid": "TC-APPOINTMENT-009",
+      "title": "Reason of 200 characters",
+      "rid": "REQ-201",
+      "rt": "Patient Appointment Booking",
+      "mod": "Appointment Management",
+      "reqs": [
+       "REQ-003"
+      ],
+      "type": "Boundary",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     },
+     {
+      "rec": "rk-mxkpnnofbtvus1",
+      "ck": "kmxkpnnjdthiuc6",
+      "cid": "TC-APPOINTMENT-010",
+      "title": "Page loads",
+      "rid": "REQ-201",
+      "rt": "Patient Appointment Booking",
+      "mod": "Appointment Management",
+      "reqs": [],
+      "type": "Negative",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T17:50:32.344Z"
+     }
+    ]
+   },
+   {
+    "key": "rk-mxkpno4le1vtdg",
+    "id": "RUN-003",
+    "name": "Test run 1 · 12 Dec 2026",
+    "platform": "Web",
+    "env": "",
+    "build": "",
+    "tester": "",
+    "created": "2026-12-12T08:05:32.408Z",
+    "items": [
+     {
+      "rec": "rk-mxkpno4kzwv0qo",
+      "ck": "kmxkpno0hi2xgr2",
+      "cid": "TC-LOGIN-001",
+      "title": "Sign in with a valid email and password",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Positive",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T08:05:32.408Z"
+     },
+     {
+      "rec": "rk-mxkpno4kzwv0qo",
+      "ck": "kmxkpno0h4frl4e",
+      "cid": "TC-LOGIN-002",
+      "title": "Wrong password shows a generic error",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Negative",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T08:05:32.408Z"
+     },
+     {
+      "rec": "rk-mxkpno4kzwv0qo",
+      "ck": "kmxkpno0h0p378r",
+      "cid": "TC-LOGIN-003",
+      "title": "Unregistered email gets the same error",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Negative",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T08:05:32.408Z"
+     },
+     {
+      "rec": "rk-mxkpno4kzwv0qo",
+      "ck": "kmxkpno0hygj5av",
+      "cid": "TC-LOGIN-004",
+      "title": "Password of 7 characters is rejected",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-002"
+      ],
+      "type": "Boundary",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T08:05:32.408Z"
+     },
+     {
+      "rec": "rk-mxkpno4kzwv0qo",
+      "ck": "kmxkpno0hsfmj0u",
+      "cid": "TC-LOGIN-005",
+      "title": "Password of exactly 8 characters is accepted",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-002"
+      ],
+      "type": "Boundary",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T08:05:32.408Z"
+     },
+     {
+      "rec": "rk-mxkpno4kzwv0qo",
+      "ck": "kmxkpno0hzka7uu",
+      "cid": "TC-LOGIN-006",
+      "title": "Password of 21 characters is rejected",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-002"
+      ],
+      "type": "Boundary",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T08:05:32.408Z"
+     },
+     {
+      "rec": "rk-mxkpno4kzwv0qo",
+      "ck": "kmxkpno0hipzzzx",
+      "cid": "TC-LOGIN-007",
+      "title": "Account locks after 5 wrong passwords in a row",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-003"
+      ],
+      "type": "Negative",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T08:05:32.408Z"
+     },
+     {
+      "rec": "rk-mxkpno4kzwv0qo",
+      "ck": "kmxkpno0hdvu6bl",
+      "cid": "TC-LOGIN-008",
+      "title": "Locked account opens again after 15 minutes",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-003"
+      ],
+      "type": "Boundary",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T08:05:32.408Z"
+     },
+     {
+      "rec": "rk-mxkpno4kzwv0qo",
+      "ck": "kmxkpno0hwee1z2",
+      "cid": "TC-LOGIN-009",
+      "title": "Remember me keeps the user signed in for 30 days",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-004"
+      ],
+      "type": "Positive",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T08:05:32.408Z"
+     },
+     {
+      "rec": "rk-mxkpno4kzwv0qo",
+      "ck": "kmxkpno0hzi1b8b",
+      "cid": "TC-LOGIN-010",
+      "title": "Expired reset link is refused",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-005"
+      ],
+      "type": "Negative",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T08:05:32.408Z"
+     },
+     {
+      "rec": "rk-mxkpno4kzwv0qo",
+      "ck": "kmxkpno0hx4xd2w",
+      "cid": "TC-LOGIN-011",
+      "title": "Password is masked and never sent in the URL",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Security",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T08:05:32.408Z"
+     },
+     {
+      "rec": "rk-mxkpno4kzwv0qo",
+      "ck": "kmxkpno0hgg1v6s",
+      "cid": "TC-LOGIN-012",
+      "title": "Login form works with the keyboard alone",
+      "rid": "RQ-001",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "UI",
+      "priority": "Low",
+      "platform": "Web",
+      "added": "2026-12-12T08:05:32.408Z"
+     },
+     {
+      "rec": "rk-mxkpno4llmulx9",
+      "ck": "kmxkpno0hrhe8uj",
+      "cid": "TC-APPT-001",
+      "title": "Web case 1: sign in with valid email variant 1",
+      "rid": "RQ-002",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Negative",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T08:05:32.408Z"
+     },
+     {
+      "rec": "rk-mxkpno4llmulx9",
+      "ck": "kmxkpno0h0sz1zc",
+      "cid": "TC-APPT-002",
+      "title": "Web case 2: sign in with valid email variant 2",
+      "rid": "RQ-002",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Boundary",
+      "priority": "Low",
+      "platform": "Web",
+      "added": "2026-12-12T08:05:32.408Z"
+     },
+     {
+      "rec": "rk-mxkpno4llmulx9",
+      "ck": "kmxkpno0h8i8ytc",
+      "cid": "TC-APPT-003",
+      "title": "Web case 3: sign in with valid email variant 3",
+      "rid": "RQ-002",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Positive",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T08:05:32.408Z"
+     },
+     {
+      "rec": "rk-mxkpno4llmulx9",
+      "ck": "kmxkpno0h3gn3nu",
+      "cid": "TC-APPT-004",
+      "title": "Web case 4: sign in with valid email variant 4",
+      "rid": "RQ-002",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Negative",
+      "priority": "Medium",
+      "platform": "Web",
+      "added": "2026-12-12T08:05:32.408Z"
+     },
+     {
+      "rec": "rk-mxkpno4l8pxa7u",
+      "ck": "kmxkpno0ioa134z",
+      "cid": "TC-001",
+      "title": "Web case 5: sign in with valid email variant 5",
+      "rid": "RQ-003",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Boundary",
+      "priority": "Low",
+      "platform": "Web",
+      "added": "2026-12-12T08:05:32.408Z"
+     },
+     {
+      "rec": "rk-mxkpno4l8pxa7u",
+      "ck": "kmxkpno0iqtp1xx",
+      "cid": "TC-002",
+      "title": "Web case 6: sign in with valid email variant 6",
+      "rid": "RQ-003",
+      "rt": "",
+      "mod": "",
+      "reqs": [
+       "REQ-001"
+      ],
+      "type": "Positive",
+      "priority": "High",
+      "platform": "Web",
+      "added": "2026-12-12T08:05:32.408Z"
+     }
+    ]
+   }
+  ],
+  "ex": [
+   {
+    "n": 1,
+    "run": "rk-mxkpnnofp084vd",
+    "rec": "rk-mxkpnnoe3oqu3w",
+    "ck": "kmxkpnnjc45nclz",
+    "cid": "TC-APPT-001",
+    "title": "Web case 1: sign in with valid email variant 1",
+    "rid": "RQ-002",
+    "rt": "",
+    "mod": "",
+    "platform": "Web",
+    "at": 1797097795033,
+    "date": "2026-12-12",
+    "status": "Pass",
+    "actual": "",
+    "notes": "",
+    "tester": "QA Tester",
+    "env": "",
+    "build": "",
+    "evidence": "",
+    "defect": "",
+    "retest": false,
+    "prev": null,
+    "imp": true
+   },
+   {
+    "n": 2,
+    "run": "rk-mxkpnnofp084vd",
+    "rec": "rk-mxkpnnoe3oqu3w",
+    "ck": "kmxkpnnjcbnr33c",
+    "cid": "TC-APPT-002",
+    "title": "Web case 2: sign in with valid email variant 2",
+    "rid": "RQ-002",
+    "rt": "",
+    "mod": "",
+    "platform": "Web",
+    "at": 1797097795288,
+    "date": "2026-12-12",
+    "status": "Fail",
+    "actual": "The doctor list stays empty",
+    "notes": "",
+    "tester": "QA Tester",
+    "env": "",
+    "build": "",
+    "evidence": "",
+    "defect": "BUG-310",
+    "retest": false,
+    "prev": null,
+    "imp": true
+   },
+   {
+    "n": 3,
+    "run": "rk-mxkpnnofp084vd",
+    "rec": "rk-mxkpnnoe3oqu3w",
+    "ck": "kmxkpnnjcbnr33c",
+    "cid": "TC-APPT-002",
+    "title": "Web case 2: sign in with valid email variant 2",
+    "rid": "RQ-002",
+    "rt": "",
+    "mod": "",
+    "platform": "Web",
+    "at": 1797097795548,
+    "date": "2026-12-12",
+    "status": "Pass",
+    "actual": "Doctor list loads",
+    "notes": "",
+    "tester": "QA Tester",
+    "env": "",
+    "build": "",
+    "evidence": "",
+    "defect": "BUG-310",
+    "retest": true,
+    "prev": 2,
+    "imp": true
+   },
+   {
+    "n": 4,
+    "run": "rk-mxkpnnof4kpall",
+    "rec": "rk-mxkpnnofbtvus1",
+    "ck": "kmxkpnnjd58tcok",
+    "cid": "TC-APPOINTMENT-008",
+    "title": "Taken slot is refused",
+    "rid": "REQ-201",
+    "rt": "Patient Appointment Booking",
+    "mod": "Appointment Management",
+    "platform": "Web",
+    "at": 1797097832626,
+    "date": "2026-12-12",
+    "status": "Fail",
+    "actual": "A taken slot can still be booked",
+    "notes": "",
+    "tester": "QA Tester",
+    "env": "",
+    "build": "",
+    "evidence": "",
+    "defect": "BUG-501",
+    "retest": false,
+    "prev": null,
+    "imp": true
+   },
+   {
+    "n": 5,
+    "run": "rk-mxkpnnof4kpall",
+    "rec": "rk-mxkpnnofbtvus1",
+    "ck": "kmxkpnnjd58tcok",
+    "cid": "TC-APPOINTMENT-008",
+    "title": "Taken slot is refused",
+    "rid": "REQ-201",
+    "rt": "Patient Appointment Booking v2",
+    "mod": "Appointment Management",
+    "platform": "Web",
+    "at": 1797097833292,
+    "date": "2026-12-12",
+    "status": "Pass",
+    "actual": "Taken slot is refused",
+    "notes": "",
+    "tester": "QA Tester",
+    "env": "",
+    "build": "",
+    "evidence": "",
+    "defect": "BUG-501",
+    "retest": true,
+    "prev": 4,
+    "imp": true
+   },
+   {
+    "n": 6,
+    "run": "rk-mxkpnnof4kpall",
+    "rec": "rk-mxkpnnofbtvus1",
+    "ck": "kmxkpnnjddpbz1h",
+    "cid": "TC-APPOINTMENT-009",
+    "title": "Reason of 200 characters",
+    "rid": "REQ-201",
+    "rt": "Patient Appointment Booking v2",
+    "mod": "Appointment Management",
+    "platform": "Web",
+    "at": 1797097833640,
+    "date": "2026-12-12",
+    "status": "Blocked",
+    "actual": "The reason box is missing",
+    "notes": "",
+    "tester": "QA Tester",
+    "env": "",
+    "build": "",
+    "evidence": "",
+    "defect": "",
+    "retest": false,
+    "prev": null,
+    "imp": true
+   },
+   {
+    "n": 7,
+    "run": "rk-mxkpno4le1vtdg",
+    "rec": "rk-mxkpno4llmulx9",
+    "ck": "kmxkpno0hrhe8uj",
+    "cid": "TC-APPT-001",
+    "title": "Web case 1: sign in with valid email variant 1",
+    "rid": "RQ-002",
+    "rt": "",
+    "mod": "",
+    "platform": "Web",
+    "at": 1797062732684,
+    "date": "2026-12-12",
+    "status": "Pass",
+    "actual": "",
+    "notes": "",
+    "tester": "QA Tester",
+    "env": "",
+    "build": "",
+    "evidence": "",
+    "defect": "",
+    "retest": false,
+    "prev": null,
+    "imp": true
+   },
+   {
+    "n": 8,
+    "run": "rk-mxkpno4le1vtdg",
+    "rec": "rk-mxkpno4llmulx9",
+    "ck": "kmxkpno0h0sz1zc",
+    "cid": "TC-APPT-002",
+    "title": "Web case 2: sign in with valid email variant 2",
+    "rid": "RQ-002",
+    "rt": "",
+    "mod": "",
+    "platform": "Web",
+    "at": 1797062732940,
+    "date": "2026-12-12",
+    "status": "Fail",
+    "actual": "The doctor list stays empty",
+    "notes": "",
+    "tester": "QA Tester",
+    "env": "",
+    "build": "",
+    "evidence": "",
+    "defect": "BUG-310",
+    "retest": false,
+    "prev": null,
+    "imp": true
+   },
+   {
+    "n": 9,
+    "run": "rk-mxkpno4le1vtdg",
+    "rec": "rk-mxkpno4llmulx9",
+    "ck": "kmxkpno0h0sz1zc",
+    "cid": "TC-APPT-002",
+    "title": "Web case 2: sign in with valid email variant 2",
+    "rid": "RQ-002",
+    "rt": "",
+    "mod": "",
+    "platform": "Web",
+    "at": 1797062733195,
+    "date": "2026-12-12",
+    "status": "Pass",
+    "actual": "Doctor list loads",
+    "notes": "",
+    "tester": "QA Tester",
+    "env": "",
+    "build": "",
+    "evidence": "",
+    "defect": "BUG-310",
+    "retest": true,
+    "prev": 8,
+    "imp": true
+   }
+  ]
+ }
+}

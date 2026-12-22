@@ -1,0 +1,24 @@
+[
+ {
+  "id": "AUD-SEC-08b",
+  "mod": "Backup and restore",
+  "sc": "Restoring a backup with 600 requirements",
+  "data": "Clean workspace (sample only); import a backup with 600 small requirements CAP-0 … CAP-599",
+  "exp": "All 600 are added, or the user is told how many were left out",
+  "act": "library 1 → 501 (added 500); highest CAP number 499; preview status \"Check what will be added below, then press Import.\"; result \"Imported 500 requirements: CAP-0, CAP-1, CAP-2, CAP-3, CAP-4, CAP-5, CAP-6, CAP-7, CAP-8, CAP-9, CAP-10, CAP-11, CAP-12, CAP-13, CAP-14, CAP-15, CAP-16, CAP-17, CAP-18, CAP-19, CAP-20, CAP-21, CAP-22, CAP-23, CAP-24, CAP-25, CAP-26, CAP-27, CAP-28, CAP-29, CAP-30, CAP-31, CAP-32, CAP-33, CAP-34, CAP-35, CAP-36, CAP-37, CAP-38, CAP-39, CAP-40, CAP-41, CAP-42, CAP-43, CAP-44, CAP-45, CAP-46, CAP-47, CAP-48, CAP-49, CAP-50, CAP-51, CAP-52, CAP-53, CAP-54, CAP-55, CAP-56, CAP-57, CAP-58, CAP-59, CAP-60, CAP-61, CAP-62, CAP-63, CAP-64, CAP-65, CAP-66, CAP-67, CAP-68, CAP-69, CAP-70, CAP-71, CAP-72, CAP-73, CAP-74, CAP-75, CAP-76, CAP-77, CAP-78, CAP-79, CAP-80, CAP-81, CAP-82, CAP-83, CAP-84, CAP-85, CAP-86, CAP-87, CAP-88, CAP-89, CAP-90, CAP-91, CAP-92, CAP-93, C",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "AUD-7-import-cap"
+ },
+ {
+  "id": "AUD-SEC-08c",
+  "mod": "Backup and restore",
+  "sc": "No script errors during the large import",
+  "data": "Same",
+  "exp": "No uncaught errors",
+  "act": "[]",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-7-import-cap"
+ }
+]

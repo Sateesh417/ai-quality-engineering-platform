@@ -1,0 +1,68 @@
+[
+ {
+  "id": "P9-UI-01",
+  "mod": "Accessibility",
+  "sc": "Every visible control has an accessible name",
+  "data": "Case detail (with the new Test case ID field and Move button), RTM row with reassign, AI review, Execution, Reports, Library at width 375px",
+  "exp": "No unnamed input, select, textarea or button",
+  "act": "0 unnamed controls",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "J-ui-375"
+ },
+ {
+  "id": "P9-UI-02",
+  "mod": "Accessibility",
+  "sc": "Dialogs are announced as dialogs",
+  "data": "All 8 dialogs incl. the new Move dialog",
+  "exp": "role=dialog or alertdialog, aria-modal=true, a label",
+  "act": "#cfm:alertdialog:true:true #mvm:dialog:true:true #exm:dialog:true:true #runm:dialog:true:true #fixm:dialog:true:true #hism:dialog:true:true #impm:dialog:true:true #modal:dialog:true:true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "J-ui-375"
+ },
+ {
+  "id": "P9-UI-03",
+  "mod": "Accessibility",
+  "sc": "Move dialog focus handling",
+  "data": "Open Move… from a case, then Escape",
+  "exp": "Focus moves into the dialog; Escape closes it and returns focus to the Move button",
+  "act": "focus in dialog=true (mv-to); returned=true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "J-ui-375"
+ },
+ {
+  "id": "P9-UI-04",
+  "mod": "Accessibility",
+  "sc": "Invalid Test case ID is announced",
+  "data": "Type \"bad id\" in the ID field",
+  "exp": "aria-invalid=true, error has role=alert and is linked with aria-describedby; stored ID unchanged",
+  "act": "aria-invalid=true; error \"Use letters, numbers, dots, dashes or underscores (up to 40), starting with a letter or number. It stays CPN-APPLY-5607.\" role=alert; describedby=\"cide-kmxkp86rqxec3t4\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "J-ui-375"
+ },
+ {
+  "id": "P9-UI-05",
+  "mod": "Compatibility",
+  "sc": "No sideways scrolling at this width",
+  "data": "All 6 tabs at 375px",
+  "exp": "Page width never exceeds the window",
+  "act": "no overflow on any tab",
+  "st": "Pass",
+  "kind": "Visual",
+  "stage": "J-ui-375"
+ },
+ {
+  "id": "P9-UI-06",
+  "mod": "Compatibility",
+  "sc": "RTM KPI tiles fit",
+  "data": "RTM KPIs at 375px",
+  "exp": "All 13 tiles visible without clipped text",
+  "act": "13 tiles; clipped: none",
+  "st": "Pass",
+  "kind": "Visual",
+  "stage": "J-ui-375"
+ }
+]

@@ -1,0 +1,90 @@
+[
+ {
+  "id": "P9-SEC-01",
+  "mod": "Security",
+  "sc": "Stored XSS through every text field",
+  "data": "img onerror, svg onload and </textarea><script> payloads in the requirement, module-generated case fields (title, type, priority, preconditions, steps, data, expected, Gherkin, links), a case edit, the test run (name, environment, build, tester), a Fail result (tester, actual, defect, evidence, notes) and an AI finding (all fields + fix preview). All views, the history and library panels, and reports were rendered.",
+  "exp": "No payload runs; no element with an inline event handler; no new script element",
+  "act": "__xss=undefined; inline-handler elements=0; new scripts=0; javascript: links=0; fix preview shows text=true",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "I-security"
+ },
+ {
+  "id": "P9-SEC-02",
+  "mod": "Security",
+  "sc": "Invalid values from Claude are normalised",
+  "data": "Type \"Positive<img…>\", priority \"<b>High</b><img…>\", link \"<img…>\" from mocked Claude",
+  "exp": "Type and priority fall back to allowed values; the bad link is dropped",
+  "act": "TC-XSS-001: Positive/Medium/REQ-001; TC-XSS-002: Positive/High/REQ-001; TC-XSS-003: Positive/High/REQ-001",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "I-security"
+ },
+ {
+  "id": "P9-SEC-03",
+  "mod": "Security",
+  "sc": "Poisoned backup: preview",
+  "data": "Hand-made backup with HTML in every field, __proto__/constructor keys, invalid IDs, wrong types, a non-object entry and a case list of numbers",
+  "exp": "Preview renders as text, names the invalid test case IDs and the skipped entries and run, and nothing runs",
+  "act": "button \"Import 1 requirement and 1 run\"; What will be addedRQ-023 <img src=x onerror=window.__xss=2> · 2 cases · Saved (was <img src=x onerror=windo: that ID is already used here, so it gets a new one) 2 test case IDs have characters an ID cannot use and get a new one; the old ID stays in the history.1 test run with 1 recorded result. Run IDs already used here get new ones.2 entries are not valid and will be skipped.1 test run is not valid and will be skipp; __xss=undefined",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "I-security"
+ },
+ {
+  "id": "P9-SEC-04",
+  "mod": "Security",
+  "sc": "Poisoned backup: nothing runs after import",
+  "data": "Import P9-SEC-03 and open every view of the imported requirement and run",
+  "exp": "No payload runs; no inline handlers; no new scripts",
+  "act": "\"Imported 1 requirement: RQ-023 and 1 test run with 1 result. Skipped 2 without valid data.\"; __xss=undefined; handlers=0; scripts=0",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "I-security"
+ },
+ {
+  "id": "P9-SEC-05",
+  "mod": "Security",
+  "sc": "Prototype pollution blocked",
+  "data": "__proto__ and constructor.prototype keys at top level and inside data",
+  "exp": "Object.prototype unchanged; keys not stored",
+  "act": "({}).polluted=undefined; stored record mentions polluted=false",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "I-security"
+ },
+ {
+  "id": "P9-SEC-06",
+  "mod": "Security",
+  "sc": "Invalid imported IDs and types are repaired",
+  "data": "IDs \"<img …>\" and \"TC 2 with spaces\", steps with an object and null, priority \"<i>High</i>\", type \"Weird\", reqs as a string",
+  "exp": "IDs replaced by valid workspace-unique IDs with a history entry naming the old ID; steps are text; priority and type allowed values; findings follow the new IDs",
+  "act": "ids TC-P-X-001,TC-P-X-002; history: TC 2 with spaces → TC-P-X-002, <img src=x onerror=w → TC-P-X-001; steps [\"{\\\"a\\\":1}\",\"<img src=x onerror=window.__xss=6>\",\"\"]; priority Medium,High; type Positive,Positive; findings 1:FND-00017:TC-P-X-001,2:FND-00018:TC-P-X-002",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "I-security"
+ },
+ {
+  "id": "P9-SEC-07",
+  "mod": "Security",
+  "sc": "Poisoned runs are cleaned on import",
+  "data": "Run with HTML ID and platform, result with HTML fields, a result with status \"<b>Pass</b>\", a run whose key is a number",
+  "exp": "Run ID becomes RUN-nnn and platform Web; invalid status and invalid run skipped; result numbers are numbers; items resolve to the imported cases",
+  "act": "run RUN-010 Web, 2 items; results 18:Fail",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "I-security"
+ },
+ {
+  "id": "P9-SEC-08",
+  "mod": "Security",
+  "sc": "Very large requirement text",
+  "data": "288,000 characters typed into the requirement box, module and title filled (required since Phase 10), then Save",
+  "exp": "Saved or a clear message; page stays responsive",
+  "act": "288000 characters; 243 ms to set and save; header RQ-024 Saved; status \"New requirement started as a draft. It is added to the library when you save it or generate test cases.\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "I-security"
+ }
+]

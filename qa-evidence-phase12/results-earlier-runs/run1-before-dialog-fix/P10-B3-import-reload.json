@@ -1,0 +1,13 @@
+[
+ {
+  "id": "P10-BK-09",
+  "mod": "Backup and import",
+  "sc": "Imported data survives a reload unchanged",
+  "data": "Workspace after P10-BK-03..08, page reloaded",
+  "exp": "Every tcg.* key has the same content after reload (key order inside JSON not compared)",
+  "act": "20 keys equal in content; tcg.lib.v1 saved again with a different key order only",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-B3-import-reload"
+ }
+]

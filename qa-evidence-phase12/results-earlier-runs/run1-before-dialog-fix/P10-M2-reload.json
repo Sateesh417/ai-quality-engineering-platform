@@ -1,0 +1,13 @@
+[
+ {
+  "id": "P10-MIG-10",
+  "mod": "Data migration",
+  "sc": "Reload after migration changes nothing",
+  "data": "Workspace right after P10-MIG-01..09",
+  "exp": "Every tcg.* key identical after a reload (migration runs once)",
+  "act": "6 keys identical after reload",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-M2-reload"
+ }
+]

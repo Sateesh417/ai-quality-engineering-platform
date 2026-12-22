@@ -1,0 +1,40 @@
+Test pages used in Phase 12 (all made from the Phase 12 index.html; a one-line script is inserted after <head>, at character 39, by p11_sync.py):
+
+cap.html      Records script errors and unhandled rejections in window.__errs.
+nostore.html  Browser storage blocked (localStorage access throws SecurityError).
+quota.html    Writing a "tcg.bad." key throws QuotaExceededError (Phase 11 tests).
+quota2.html   NEW. Storage.prototype.setItem throws QuotaExceededError whenever window.__qfail(key) returns true,
+              so a test can make chosen writes fail (one record, the library index, the kept backup, every write of a key),
+              plus the cap.html error capture. Used by AS-04, RS-23, RS-24, RS-25, RS-25b, RS-26.
+harness.html  A page with no app code. p11.js, p12.js and aud6.js run here and load the pages above in iframes (same origin).
+pre_p9.html / pre_p10.html  Phase 8 and Phase 9 builds, used only to seed the regression chains (seed_A.js, seed10.js).
+pre_p12.html  The Phase 11 build (live version 1797073957-7a90, SHA-256 47a33092…19b9). AS-01 compares the toolbar buttons with it.
+
+One-off investigation pages (not part of the suites):
+cap_pre12.html / cap_pre12s.html  Phase 11 build with error capture (s = with stack traces). Used to show the "#rep" start-up error is pre-existing.
+mut_nofix2.html  Phase 12 build without the extra Reports re-render (p12_fix2.py). Used by p12_mut.js (mutation check for RS-31).
+mut_nofix4.html  Phase 12 build without the requirement-ID counter change (p12_fix4.py). Used by p12_mut4.js (mutation check for RS-36).
+
+Server: serve_p12.py (127.0.0.1 ports 8796 and 8797; saves each stage's JSON to results). Started for this run and stopped at the end.
+Origins: 127.0.0.1:8796 Phase 9 chain (cleared first); localhost:8796 Phase 10 suites (cleared first), then AUD-6;
+         127.0.0.1:8797 P12 and P11 suites, then AUD-1..5 and AUD-7 (cleared first); localhost:8797 screenshots.
+runner.js: loads qa.js and p9b.js and runs the stage scripts one after another in the page.
+
+PRE-01 fix (13 Dec 2026), added pages (same 39-character insertion point):
+pre_pre01.html  The Phase 12 build before the PRE-01 fix (live version 1797097946-ac1d, SHA-256 cb5b7ab4…2720).
+cap_old.html / nostore_old.html  That build with error capture / with storage blocked. pre01.js runs against them with
+              window.__PRE01={page:'cap_old.html',nostore:'nostore_old.html'} to show the tests fail without the fix.
+cap_olds.html / cap_news.html  Previous / fixed build with error capture and stack traces (root-cause check).
+pre01.js runs in harness.html on 127.0.0.1:8797. Screenshots were taken on localhost:8797 (pre_pre01.html#rep and index.html#rep).
+aud4.js: AUD-EXE-04 now builds "tomorrow" from the local date (see pre01-fix/aud4-test-date-fix.diff.txt).
+
+Note added 14 Dec 2026: the test pages above, serve_p12.py and p11_sync.py ran from a temporary scratch
+folder outside the repository (a reboot can clear it). The pages are not in the repository; each is the
+app's index.html with one line added. Copies of the scripts are in qa-evidence-phase12/tests/.
+
+Note added 15 Dec 2026, before commit: in tests/p11_sync.py, tests/serve_p12.py and the first header line of
+pre01-fix/index-before-after-pre01.diff.txt, the session number in the temporary scratch-folder path was replaced
+with <session-id>. Nothing else in these files changed: the commands, the project path and the diff hunks are the
+same, and the redacted diff still turns build cb5b7ab4 into 5125ff60. The originals (SHA-256 919bfaea...c98c,
+8ebfabdb...aff8 and 6a0b4d9a...f46c) are kept outside the repository. The checksums/ files in
+rc01-orphan-note-fix/ and rc01-orphan-note-low-fixes/ still list these three files by those original hashes.

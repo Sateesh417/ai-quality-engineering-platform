@@ -1,0 +1,200 @@
+[
+ {
+  "id": "AUD-GEN-01",
+  "mod": "Generation",
+  "sc": "Very long description: what Claude receives",
+  "data": "400 numbered lines (about 26,000 characters), Generate 1 case (Claude mocked, prompt captured)",
+  "exp": "Every line reaches the prompt, or the user is told some lines are left out",
+  "act": "last rule in prompt: 311; status \"Wrote 1 case.\"",
+  "st": "Fail",
+  "kind": "Mocked AI",
+  "stage": "AUD-2-req-rtm-stale-perf"
+ },
+ {
+  "id": "AUD-GEN-02",
+  "mod": "Generation",
+  "sc": "Generated cases are stored with links",
+  "data": "4-line card payment requirement, 8 cases (Claude mocked)",
+  "exp": "8 cases, unique IDs, each with a permanent key and the requested line links",
+  "act": "Wrote 8 cases.; TC-PAYMENTS-001→REQ-001, TC-PAYMENTS-002→REQ-001, TC-PAYMENTS-003→REQ-002, TC-PAYMENTS-004→REQ-002, TC-PAYMENTS-005→REQ-003, TC-PAYMENTS-006→REQ-003, TC-PAYMENTS-007→REQ-004, TC-PAYMENTS-008→REQ-001+REQ-004",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "AUD-2-req-rtm-stale-perf"
+ },
+ {
+  "id": "AUD-RTM-01",
+  "mod": "RTM",
+  "sc": "Matrix rows match the stored links",
+  "data": "Compare each RTM row with the links stored on the cases",
+  "exp": "For every line, the case IDs shown equal the cases that link to it",
+  "act": "expected {\"REQ-001\":\"TC-PAYMENTS-001,TC-PAYMENTS-002,TC-PAYMENTS-008\",\"REQ-002\":\"TC-PAYMENTS-003,TC-PAYMENTS-004\",\"REQ-003\":\"TC-PAYMENTS-005,TC-PAYMENTS-006\",\"REQ-004\":\"TC-PAYMENTS-007,TC-PAYMENTS-008\"}; shown {\"REQ-001\":\"TC-PAYMENTS-001,TC-PAYMENTS-002,TC-PAYMENTS-008\",\"REQ-002\":\"TC-PAYMENTS-003,TC-PAYMENTS-004\",\"REQ-003\":\"TC-PAYMENTS-005,TC-PAYMENTS-006\",\"REQ-004\":\"TC-PAYMENTS-007,TC-PAYMENTS-008\"}",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-2-req-rtm-stale-perf"
+ },
+ {
+  "id": "AUD-RTM-02",
+  "mod": "RTM",
+  "sc": "Coverage figures match the stored links",
+  "data": "KPIs after generation, before any link is confirmed",
+  "exp": "Linked coverage 100% (4 of 4 lines); confirmed coverage 0% because Claude's links are not confirmed",
+  "act": "{\"Confirmed coverage\":\"0%\",\"Linked, incl. not confirmed\":\"100%\",\"Scenario coverage\":\"33%\",\"Requirements\":\"4\",\"Fully covered\":\"0\",\"Partly covered\":\"0\",\"Not confirmed\":\"4\",\"Not covered\":\"0\",\"Orphan cases\":\"0\",\"Low-confidence links\":\"0\",\"Links not confirmed\":\"9\",\"Suggested links to review\":\"0\",\"Cases to review after changes\":\"0\"}",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-2-req-rtm-stale-perf"
+ },
+ {
+  "id": "AUD-VER-01",
+  "mod": "Versions",
+  "sc": "Changing one line flags only its cases",
+  "data": "Change the text of line 3 (expired card) and commit",
+  "exp": "Version 2; cases linked to REQ-003 need review, others do not; other line IDs unchanged",
+  "act": "version 2; needs review TC-PAYMENTS-005,TC-PAYMENTS-006; expected TC-PAYMENTS-005,TC-PAYMENTS-006; line IDs REQ-001,REQ-002,REQ-003,REQ-004",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-2-req-rtm-stale-perf"
+ },
+ {
+  "id": "AUD-VER-02",
+  "mod": "Versions",
+  "sc": "Inserting a line keeps the existing line IDs",
+  "data": "Add a new first line and commit",
+  "exp": "Old lines keep REQ-001…004; the new line gets a new ID; every case stays linked to the same line text",
+  "act": "rows after insert: REQ-001:The page shows the acc | REQ-002:The user can pay with  | REQ-003:The card number must b | REQ-004:An expired card is ref | REQ-005:A successful payment s; links still point at the same line text: true",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "AUD-2-req-rtm-stale-perf"
+ },
+ {
+  "id": "AUD-VER-03",
+  "mod": "Versions",
+  "sc": "Removing a line flags its cases",
+  "data": "Delete line REQ-002 (16 digits) and commit",
+  "exp": "Cases that verified REQ-002 need review and the change is in the history",
+  "act": "cases for the removed line: TC-PAYMENTS-003 reqs= review=true; TC-PAYMENTS-004 reqs= review=true; orphan cases KPI 2; version 4",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-2-req-rtm-stale-perf"
+ },
+ {
+  "id": "AUD-VER-04",
+  "mod": "Versions",
+  "sc": "History shows versions and line changes",
+  "data": "Open History",
+  "exp": "Lists versions 1…4 with what changed",
+  "act": "Version 4 is the current description. A new version is saved when you save the requirement, generate cases, or finish editing the requirement text and leave the box. The last 20 versions and 100 changes are kept. Requirement change history 12 Dec 2026, 23:21 · Version 4: description edited. REQ-004 is now REQ-003, same text; its links moved with it. REQ-005 is now REQ-004, same text; its links mov",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-2-req-rtm-stale-perf"
+ },
+ {
+  "id": "AUD-VER-05",
+  "mod": "Versions",
+  "sc": "How many description versions are kept",
+  "data": "Commit 22 more description changes",
+  "exp": "The earliest versions are still available, or the user is told only the last 20 are kept",
+  "act": "current version 26; stored versions 7…26 (20); history mentions a limit: true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-2-req-rtm-stale-perf"
+ },
+ {
+  "id": "AUD-STL-01",
+  "mod": "Stale findings",
+  "sc": "Editing a case marks its finding stale",
+  "data": "Review (mocked), then change the expected result of TC-PAYMENTS-011",
+  "exp": "The finding on TC-PAYMENTS-011 shows it is outdated; the other finding does not",
+  "act": "[{\"fid\":\"FND-00001\",\"stale\":true,\"badge\":\"Outdated · Case changed after review\"},{\"fid\":\"FND-00002\",\"stale\":false,\"badge\":\"Review #1, not affected by later changes\"}]",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "AUD-2-req-rtm-stale-perf"
+ },
+ {
+  "id": "AUD-STL-02",
+  "mod": "Stale findings",
+  "sc": "Undoing the edit clears the stale mark",
+  "data": "Put the expected result back to its old text",
+  "exp": "The finding is no longer marked stale",
+  "act": "[{\"fid\":\"FND-00001\",\"stale\":false,\"badge\":\"Latest review #1\"},{\"fid\":\"FND-00002\",\"stale\":false,\"badge\":\"Latest review #1\"}]",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "AUD-2-req-rtm-stale-perf"
+ },
+ {
+  "id": "AUD-STL-03",
+  "mod": "Stale findings",
+  "sc": "Changing a requirement line marks line findings stale",
+  "data": "Change line REQ-002 (manager approval) and commit",
+  "exp": "The REQ-002 finding is marked stale",
+  "act": "[{\"fid\":\"FND-00001\",\"stale\":false,\"badge\":\"Review #1, not affected by later changes\"},{\"fid\":\"FND-00002\",\"stale\":true,\"badge\":\"Outdated · Requirement text changed after review\"}]",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "AUD-2-req-rtm-stale-perf"
+ },
+ {
+  "id": "AUD-STL-04",
+  "mod": "Stale findings",
+  "sc": "Changing the requirement title",
+  "data": "Change the title",
+  "exp": "The review says the title changed after it ran",
+  "act": "Reviewed at 23:21, before the requirement or cases changed. The requirement title changed, so run a full review for current findings: every finding from before the change is marked outdated.",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "AUD-2-req-rtm-stale-perf"
+ },
+ {
+  "id": "AUD-EDT-01",
+  "mod": "Test case editing",
+  "sc": "Edits are saved and affect quality",
+  "data": "Clear the expected result of TC-PAYMENTS-009",
+  "exp": "Stored value is empty; Quality lists the case as missing an expected result",
+  "act": "stored \"\"; quality mentions TC-PAYMENTS-009: true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-2-req-rtm-stale-perf"
+ },
+ {
+  "id": "AUD-DUP-01",
+  "mod": "Test case editing",
+  "sc": "Duplicate cases are detected",
+  "data": "Duplicate TC-PAYMENTS-010 and give the copy the same title",
+  "exp": "Quality lists the two cases as duplicates",
+  "act": "copy TC-PAYMENTS-012; section: Duplicate cases 1 warning Same behaviour with the same data. Merge them or change one. TC-PAYMENTS-010 and TC-PAYMENTS-012 look like duplicates: same title.",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-2-req-rtm-stale-perf"
+ },
+ {
+  "id": "AUD-PERF-01",
+  "mod": "Performance",
+  "sc": "Typing in a case with 100 cases in the requirement",
+  "data": "100 generated cases (Claude mocked); time 5 keystrokes in a case title",
+  "exp": "Each keystroke handled in under 100 ms",
+  "act": "100 cases; generation 1127 ms; keystroke ms 4.2, 4.3, 4.5, 4.5, 4.5 (median 4.5)",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "AUD-2-req-rtm-stale-perf"
+ },
+ {
+  "id": "AUD-PERF-02",
+  "mod": "Performance",
+  "sc": "1,000 cases in one requirement",
+  "data": "Back up, clone the 100-case requirement to 1,000 cases, import it, open it, time keystrokes and tab switches",
+  "exp": "Import works; each keystroke under 100 ms; tab switch under 500 ms",
+  "act": "backup 413187 chars; import 760 ms (Imported 1 requirement: BIG-1000.); open 400 ms; cases 1000; keystroke ms 39, 40, 41, 42, 43; tab switch ms {\"rtm\":12,\"quality\":13,\"rep\":12,\"cases\":11}",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-2-req-rtm-stale-perf"
+ },
+ {
+  "id": "AUD-INT-00",
+  "mod": "Data integrity",
+  "sc": "No script errors during stage 2",
+  "data": "All of the above",
+  "exp": "No uncaught errors",
+  "act": "[]",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-2-req-rtm-stale-perf"
+ }
+]

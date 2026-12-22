@@ -1,0 +1,112 @@
+[
+ {
+  "id": "P10-EX-01",
+  "mod": "Test execution",
+  "sc": "A new run stores the requirement title and module with each case",
+  "data": "New Web run with every Web case, including 4 from REQ-201",
+  "exp": "Each REQ-201 item keeps rid REQ-201, title and module as they were when added",
+  "act": "Created RUN-002 with 36 cases.; REQ-201 items 4: TC-APPOINTMENT-007 Patient Appointment Booking / Appointment Management; TC-APPOINTMENT-008 Patient Appointment Booking / Appointment Management; TC-APPOINTMENT-009 Patient Appointment Booking / Appointment Management; TC-APPOINTMENT-010 Patient Appointment Booking / Appointment Management",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-E-execution-reports"
+ },
+ {
+  "id": "P10-EX-02",
+  "mod": "Test execution",
+  "sc": "Run table shows the requirement title and module under each case",
+  "data": "Row of TC-APPOINTMENT-007",
+  "exp": "Row reads the case title, then \"Patient Appointment Booking · Module: Appointment Management\"; ID cell shows REQ-201",
+  "act": "Pick a cardiologistPatient Appointment Booking · Module: Appointment Management",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-E-execution-reports"
+ },
+ {
+  "id": "P10-EX-03",
+  "mod": "Test execution",
+  "sc": "A recorded result keeps the requirement as it was",
+  "data": "Fail for TC-APPOINTMENT-008 with BUG-501",
+  "exp": "Stored result has rid, title and module; history shows \"Requirement at the time REQ-201 · Patient Appointment Booking · Module: Appointment Management\"",
+  "act": "Saved result #4: Fail for TC-APPOINTMENT-008.; stored REQ-201 / Patient Appointment Booking / Appointment Management; history: Case at the timeTC-APPOINTMENT-008 · Taken slot is refusedRequirement at the timeREQ-201 · Patient Appointment Booking · Module: Appointment Management",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-E-execution-reports"
+ },
+ {
+  "id": "P10-EX-04",
+  "mod": "Test execution",
+  "sc": "Changing the title later keeps the history as recorded",
+  "data": "Title → \"Patient Appointment Booking v2\" after the Fail, then a retest Pass",
+  "exp": "Run row shows the new title; the Fail still says the old title; the retest stores the new one; 2 results in history, none lost",
+  "act": "Saved result #5: Pass for TC-APPOINTMENT-008.; row \"Taken slot is refusedPatient Appointment Booking v2 · Module: Appointment Management\"; history 2: Requirement at the timeREQ-201 · Patient Appointment Booking v2 · Module: Appointment Management || Requirement at the timeREQ-201 · Patient Appointment Booking · Module: Appointment Management",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-E-execution-reports"
+ },
+ {
+  "id": "P10-EX-05",
+  "mod": "Exports",
+  "sc": "Run export has module, requirement ID and title",
+  "data": "Copy for Excel of the new run",
+  "exp": "Columns Module, Requirement ID, Requirement title; REQ-201 rows carry the current title and module; RQ-003 rows have an empty module",
+  "act": "Saved result #6: Blocked for TC-APPOINTMENT-009.; header Run ID | Run name | Platform | Environment | Build version | Module | Requirement ID | Requirement title | Test case ID; rows 36; REQ-201 4, RQ-003 2",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-E-execution-reports"
+ },
+ {
+  "id": "P10-EX-06",
+  "mod": "Test execution",
+  "sc": "Phase 9 run and its results are untouched",
+  "data": "RUN-001 from Phase 9: 18 cases, Pass / Fail BUG-310 / retest Pass",
+  "exp": "Run and results byte-identical to before this stage; history shows 2 results without a \"Requirement at the time\" line; no error",
+  "act": "items 18; history 2: Result #3PassRetestExecuted 12 Dec 2026 · recorded 12 Dec 20 || Result #2FailExecuted 12 Dec 2026 · recorded 12 Dec 2026, 23",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-E-execution-reports"
+ },
+ {
+  "id": "P10-REP-01",
+  "mod": "Reports",
+  "sc": "Report for this requirement names it",
+  "data": "Reports, scope \"This requirement\" on REQ-201",
+  "exp": "Scope line \"REQ-201 · Patient Appointment Booking v2 (Module: Appointment Management)\"; coverage note repeats it",
+  "act": "Scope: REQ-201 · Patient Appointment Booking v2 (Module: Appointment Management). Generated 12 Dec 2026, 23:11 from this browser's data.",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-E-execution-reports"
+ },
+ {
+  "id": "P10-REP-02",
+  "mod": "Reports",
+  "sc": "Library-wide coverage table has title and module",
+  "data": "Reports, scope \"All requirements\"",
+  "exp": "Requirement title and Module columns; REQ-201, RQ-002 and RQ-003 rows show their current values; RQ-003 module empty",
+  "act": "RQ-001: Login sign-in (sample) / LOGIN; RQ-002: Book an appointment (renamed) / APPT; RQ-003: Invoice PDF download (custom name) / ∅; RQ-005: Draft with module and title only / Appointment Management; APPT-REQ-001: Typed title not yet committed / Appointments; RQ-006: Typed title not yet committed (copy) / Appointments; RQ-007: Lock check / LOCK; RQ-008: Patient Appointment Booking and Cancellation / Appointments; REQ-201: Patient Appointment Booking v2 / Appointment Management",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-E-execution-reports"
+ },
+ {
+  "id": "P10-REP-03",
+  "mod": "Reports",
+  "sc": "Failed, blocked and defect tables have the requirement title",
+  "data": "All requirements, after Blocked on TC-APPOINTMENT-009 and BUG-501 retested",
+  "exp": "Blocked row shows REQ-201 with its title; the BUG-501 Fail row shows the title and \"No: retested since\" (the retest Pass keeps the defect reference, as in Phase 9, and is the latest); BUG-310 still listed",
+  "act": "blocked: {\"Run ID\":\"RUN-002\",\"Platform\":\"Web\",\"Requirement ID\":\"REQ-201\",\"Requirement title\":\"Patient Appointment Booking v2\",\"Test case ID\":\"TC-APPOINTMENT-009\",\"Title\":\"Reason of 200 characters\",\"Status\":\"Bl; defect: {\"Defect\":\"BUG-501\",\"Run ID\":\"RUN-002\",\"Requirement ID\":\"REQ-201\",\"Requirement title\":\"Patient Appointment Booking v2\",\"Test case ID\":\"TC-APPOINTMENT-008\",\"Status\":\"Fail\",\"Executed on\":\"2026-12-12\",\"T; BUG-310 present true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-E-execution-reports"
+ },
+ {
+  "id": "P10-REP-04",
+  "mod": "Reports",
+  "sc": "Report copy for Excel includes the new columns",
+  "data": "Copy for Excel on the all-requirements report",
+  "exp": "Coverage header has Requirement title and Module; REQ-201 line carries both",
+  "act": "QA report\tAll requirements in the library\t12/12/2026, 23:11:30\r / \r / Requirement coverage\r / Requirement ID\tRequirement title\tModule\tVersion\tRequirement lines\tFully covered\tPartly covered\tNot confirmed\tNot covered\tConfirmed coverage\tLinked, incl. not confirmed\tCases\tOrphan cases\tCases to review\tQua",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-E-execution-reports"
+ }
+]

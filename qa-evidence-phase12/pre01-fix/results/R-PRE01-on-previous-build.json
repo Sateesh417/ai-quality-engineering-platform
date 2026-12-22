@@ -1,0 +1,145 @@
+[
+ {
+  "id": "PRE01-00",
+  "mod": "Setup",
+  "sc": "Test data",
+  "data": "Sample workspace (fresh origin) and the audit backup B1 restored (20 requirements, 3 runs, 9 results); kept-backup key removed",
+  "exp": "Both workspaces exist",
+  "act": "page under test: cap_old.html; sample: 1 requirement; B1 workspace: 20 requirements, 3 runs, 9 results",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "PRE01-on-previous-build"
+ },
+ {
+  "id": "PRE01-01",
+  "mod": "Start-up",
+  "sc": "Normal URL (no hash), sample workspace",
+  "data": "Load cap_old.html without a hash",
+  "exp": "The app starts: requirement header, saved status and case table filled; Test cases view shown and selected; no recovery dialog; no script errors",
+  "act": "header RQ-001; status \"Saved in this browser · 00:10\"; case rows 12; views shown [\"cases\"]; tab selected [\"cases\"]; dialog \"\"; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "PRE01-on-previous-build"
+ },
+ {
+  "id": "PRE01-02",
+  "mod": "Start-up",
+  "sc": "Normal URL (no hash), B1 workspace (20 requirements)",
+  "data": "Load cap_old.html without a hash",
+  "exp": "The app starts: requirement header, saved status and case table filled; Test cases view shown and selected; no recovery dialog; no script errors",
+  "act": "header RQ-001; status \"Saved in this browser · 12 Dec 2026\"; case rows 12; views shown [\"cases\"]; tab selected [\"cases\"]; dialog \"\"; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "PRE01-on-previous-build"
+ },
+ {
+  "id": "PRE01-03",
+  "mod": "Start-up",
+  "sc": "URL ending with #rep, sample workspace",
+  "data": "Load cap_old.html#rep",
+  "exp": "The app starts fully (header, status, case table); Reports shown and selected; Reports has the scope line and the coverage table; its content equals Reports opened again by tab; no script errors",
+  "act": "header ; status \"\"; case rows 0; views shown [\"rep\"]; tab selected [\"rep\"]; Reports \"…\" (0 chars); equals Reports opened by tab true; case rows after switching 0; errors [\"error: Uncaught TypeError: Cannot read properties of null (reading 'R')\",\"error: Uncaught TypeError: Cannot read properties of null (reading 'pfs')\",\"error: Uncaught TypeError: Cannot read properties of null (reading 'pfs')\"]",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "PRE01-on-previous-build"
+ },
+ {
+  "id": "PRE01-04",
+  "mod": "Start-up",
+  "sc": "URL ending with #rep, B1 workspace (20 requirements)",
+  "data": "Load cap_old.html#rep",
+  "exp": "The app starts fully (header, status, case table); Reports shown and selected; Reports has the scope line and the coverage table; its content equals Reports opened again by tab; no script errors; scope \"All requirements in the library\" also renders: 18 rows (the 2 archived requirements are left out, as designed)",
+  "act": "header ; status \"\"; case rows 0; views shown [\"rep\"]; tab selected [\"rep\"]; Reports \"…\" (0 chars); equals Reports opened by tab true; case rows after switching 0; all-requirements coverage rows 18; errors [\"error: Uncaught TypeError: Cannot read properties of null (reading 'R')\",\"error: Uncaught TypeError: Cannot read properties of null (reading 'pfs')\",\"error: Uncaught TypeError: Cannot read properties of null (reading 'pfs')\",\"error: Uncaught TypeError: Cannot read properties of null (reading 'R')\"]",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "PRE01-on-previous-build"
+ },
+ {
+  "id": "PRE01-05",
+  "mod": "Start-up",
+  "sc": "URL ending with #rep, with an unsaved draft open",
+  "data": "Sample workspace; New requirement; type requirement text (kept as a draft); load cap_old.html#rep",
+  "exp": "Starts; Reports scope says \"Unsaved draft\"; no script errors",
+  "act": "draft saved true; header \"\"; views shown [\"rep\"]; Reports \"…\"; errors [\"error: Uncaught TypeError: Cannot read properties of null (reading 'R')\"]",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "PRE01-on-previous-build"
+ },
+ {
+  "id": "PRE01-06",
+  "mod": "Navigation",
+  "sc": "Open Reports by its tab after a normal start-up",
+  "data": "B1 workspace; load without a hash; click the Reports tab",
+  "exp": "Reports shown and selected; the URL hash becomes #rep; Reports has the coverage table; no script errors",
+  "act": "before: view [\"cases\"], hash \"\"; after the click: view [\"rep\"], selected [\"rep\"], hash \"#rep\"; Reports 2100 chars; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "PRE01-on-previous-build"
+ },
+ {
+  "id": "PRE01-07",
+  "mod": "Navigation",
+  "sc": "Refresh while on Reports",
+  "data": "B1 workspace; load without a hash; click Reports; reload the page (location.reload())",
+  "exp": "After the reload: the app starts fully; Reports shown and selected; hash still #rep; same requirement and the same Reports content as before the reload; no recovery dialog; storage unchanged by the reload; no script errors",
+  "act": "before RQ-001, Reports 2100 chars; after the reload: header , status \"\", view [\"rep\"], hash \"#rep\", same Reports false; keys changed by the reload []; errors [\"error: Uncaught TypeError: Cannot read properties of null (reading 'R')\"]",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "PRE01-on-previous-build"
+ },
+ {
+  "id": "PRE01-08",
+  "mod": "Navigation",
+  "sc": "Refresh twice while on Reports, then go back to Test cases",
+  "data": "Sample workspace; open #rep; reload twice; click Test cases",
+  "exp": "Each reload starts fully on Reports; Test cases then shows the case table and hash #cases; no script errors",
+  "act": "reloads started fully on Reports [false,false]; after Test cases: view [\"rep\"], hash \"#rep\", rows 0; errors [\"error: Uncaught TypeError: Cannot read properties of null (reading 'R')\",\"error: Uncaught TypeError: Cannot read properties of null (reading 'pfs')\"]",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "PRE01-on-previous-build"
+ },
+ {
+  "id": "PRE01-09",
+  "mod": "Navigation",
+  "sc": "Every other hash still opens its own view at start-up",
+  "data": "B1 workspace; load with #cases, #rtm, #quality, #ai, #exec, an unknown hash #xyz and an empty hash #",
+  "exp": "Each known hash starts fully with only that view shown and selected; #xyz and # open Test cases; no script errors",
+  "act": "{\"#cases\":\"cases\",\"#rtm\":\"rtm\",\"#quality\":\"quality\",\"#ai\":\"ai\",\"#exec\":\"exec\",\"#xyz\":\"cases\",\"#\":\"cases\"}; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "PRE01-on-previous-build"
+ },
+ {
+  "id": "PRE01-10",
+  "mod": "Navigation",
+  "sc": "Tab clicks still set the URL hash",
+  "data": "B1 workspace; load without a hash; click every tab in turn",
+  "exp": "After each click the hash is #<view> and only that view is shown; no script errors",
+  "act": "rtm:ok, quality:ok, ai:ok, exec:ok, rep:ok, cases:ok; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "PRE01-on-previous-build"
+ },
+ {
+  "id": "PRE01-11",
+  "mod": "Start-up",
+  "sc": "Start-up on #rep writes the same storage as a normal start-up",
+  "data": "B1 workspace; load without a hash, keep the storage; restore the workspace; load with #rep",
+  "exp": "The two storage states are equal (every tcg.* key, as JSON values)",
+  "act": "keys different [] (22 keys compared)",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "PRE01-on-previous-build"
+ },
+ {
+  "id": "PRE01-12",
+  "mod": "Start-up",
+  "sc": "URL ending with #rep while browser storage is blocked",
+  "data": "Page nostore_old.html#rep (storage access throws)",
+  "exp": "The app starts with its sample in memory; Reports shown with the coverage table; header says it is not saved",
+  "act": "header \"\"; status \"…\"; views shown [\"rep\"]; Reports 0 chars (this page has no error capture)",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "PRE01-on-previous-build"
+ }
+]

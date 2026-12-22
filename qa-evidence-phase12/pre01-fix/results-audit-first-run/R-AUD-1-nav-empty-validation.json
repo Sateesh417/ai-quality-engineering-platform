@@ -1,0 +1,222 @@
+[
+ {
+  "id": "AUD-NAV-01",
+  "mod": "Navigation",
+  "sc": "Every tab opens its own view",
+  "data": "Click each of the 6 tabs",
+  "exp": "Hash is #view, only that panel is visible, the tab is aria-selected",
+  "act": "tabs cases,rtm,quality,ai,exec,rep; problems []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-NAV-02",
+  "mod": "Navigation",
+  "sc": "Hash change and browser Back",
+  "data": "Open Reports, set #exec in the address, then Back",
+  "exp": "#exec shows Execution; Back returns to Reports",
+  "act": "after #exec: exec; after Back: rep (#rep)",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-NAV-03",
+  "mod": "Navigation",
+  "sc": "Unknown hash",
+  "data": "Set #does-not-exist",
+  "exp": "One valid view stays visible, no script error",
+  "act": "visible cases; new errors ",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-NAV-04",
+  "mod": "Navigation",
+  "sc": "Keyboard on the tab list",
+  "data": "Focus the Test cases tab, press ArrowRight, End, Home",
+  "exp": "Focus and view move to Traceability, Reports, Test cases",
+  "act": "[[\"tab-rtm\",\"rtm\"],[\"tab-rep\",\"rep\"],[\"tab-cases\",\"cases\"]]",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-NAV-05",
+  "mod": "Navigation",
+  "sc": "Library panel opens and closes with Escape",
+  "data": "Focus Library, press Enter-click, then Escape",
+  "exp": "Panel opens; Escape closes it; focus returns to the Library button",
+  "act": "opened true, focus inside true, closed true, focus now ws-lib",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-NAV-06",
+  "mod": "Navigation",
+  "sc": "History dialog and Escape",
+  "data": "Focus History, click, press Escape",
+  "exp": "Dialog opens with focus inside; Escape closes; focus returns to History",
+  "act": "opened true, focus inside true, closed true, focus now ws-hist",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-EMP-01",
+  "mod": "Empty states",
+  "sc": "Test cases tab with no cases",
+  "data": "New requirement, nothing typed",
+  "exp": "No case rows; a message says how to get cases",
+  "act": "Module: not set Requirement ID: not saved yet Title: not set Test cases Coverage by type Positive 0 Negative 0 Boundary 0 UI 0 Security 0 By priority High 0 Medium 0 Low 0 All Positive Negative Boundary UI Security Functional Validation Integration End-to-End ",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-EMP-02",
+  "mod": "Empty states",
+  "sc": "Traceability tab with no requirement text",
+  "data": "Same",
+  "exp": "A message instead of an empty matrix",
+  "act": "Module: not set Requirement ID: not saved yet Title: not set Requirement traceability Each line of the requirement box gets an ID, such as REQ-001. Start a line with your own ID, such as FR-12:, to keep it fixed. Only confirmed links count as coverage: links y",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-EMP-03",
+  "mod": "Empty states",
+  "sc": "Quality tab with no cases",
+  "data": "Same",
+  "exp": "No score of NaN; a message",
+  "act": "Module: not set Requirement ID: not saved yet Title: not set Quality check Rule-based checks on the cases in the register. They update as you edit. The AI review is a separate tab: it does not use or change this score. 0 No cases Completeness 0% Steps, expecte",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-EMP-04",
+  "mod": "Empty states",
+  "sc": "AI review with no cases",
+  "data": "Click Run AI review (Claude mocked)",
+  "exp": "Nothing is sent to Claude; a message says cases are needed",
+  "act": "button disabled true; prompts sent 0; message \"\"",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-EMP-05",
+  "mod": "Empty states",
+  "sc": "Reports for an empty draft",
+  "data": "Reports, scope This requirement",
+  "exp": "No NaN, undefined or [object Object]",
+  "act": "Reports Built from the requirements, cases, AI reviews and test runs saved in this browser. Nothing here is synced to a server. This requirement All requirements in the library Copy for Excel Export JSON backup Import JSON backup Scope: Unsaved draft · no title (Module: not set). Generated 13 Dec 20",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-EMP-06",
+  "mod": "Empty states",
+  "sc": "No broken values on any tab",
+  "data": "Text of all six tabs for the empty draft",
+  "exp": "No NaN, undefined, null or [object Object]",
+  "act": "{\"cases\":[],\"rtm\":[],\"quality\":[],\"ai\":[],\"exec\":[],\"rep\":[]}",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-VAL-01",
+  "mod": "Validation",
+  "sc": "Generate with every required field empty",
+  "data": "Empty draft, Generate (Claude mocked)",
+  "exp": "Three messages, aria-invalid on module, title and description, nothing sent to Claude",
+  "act": "[[\"mod\",\"true\",\"Enter the module name, such as Appointment Management.\"],[\"rtitle\",\"true\",\"Enter a short title for the requirement.\"],[\"req\",\"true\",\"Enter the requirement description: acceptance criteria or a user story.\"]] prompts 0",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-VAL-02",
+  "mod": "Validation",
+  "sc": "Whitespace-only required fields",
+  "data": "Module \"   \", title \"  \", description \"   \", then Save",
+  "exp": "Treated as empty: messages shown, nothing added to the library",
+  "act": "[\"Enter the module name, such as Appointment Management.\",\"Enter a short title for the requirement.\",\"Enter the requirement description: acceptance criteria or a user story.\"]; library 1 → 1",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-VAL-03",
+  "mod": "Validation",
+  "sc": "Requirement ID format",
+  "data": "Type \"REQ 1/2\", \"-ABC\", 25 characters",
+  "exp": "Each one gets a message",
+  "act": "[{\"v\":\"REQ 1/2\",\"err\":\"Use 1 to 24 letters, digits, dots, dashes or underscores for the requirement ID, starting with a letter or digit.\",\"inv\":\"true\"},{\"v\":\"-ABC\",\"err\":\"Use 1 to 24 letters, digits, dots, dashes or underscores for the requirement ID, starting with a letter or digit.\",\"inv\":\"true\"},{\"v\":\"AAAAAAAAAAAAAAAAAAAAAAAAA\",\"err\":\"Use 1 to 24 letters, digits, dots, dashes or underscores for the requirement ID, starting with a letter or digit.\",\"inv\":\"true\"}]",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-VAL-04",
+  "mod": "Validation",
+  "sc": "Requirement ID must be unique, ignoring case",
+  "data": "Type \"rq-001\" while the sample is RQ-001",
+  "exp": "Message: already used",
+  "act": "{\"v\":\"rq-001\",\"err\":\"rq-001 is already used by another requirement. Pick another ID.\",\"inv\":\"true\"}",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-VAL-05",
+  "mod": "Validation",
+  "sc": "Length limits on module and title",
+  "data": "Set module to 100 characters and title to 200 characters by script, fill description, Save",
+  "exp": "Stored module ≤ 80 and title ≤ 120 characters",
+  "act": "maxlength mod=80 title=120; stored module 80, title 120; library RQ-002 module 80",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-VAL-06",
+  "mod": "Validation",
+  "sc": "Case count input",
+  "data": "Type 0, 101, -5, abc, 2.5, then 100",
+  "exp": "A message for each bad value; 100 is accepted",
+  "act": "[[\"0\",\"The smallest count is 1.\"],[\"101\",\"The largest count is 100 per run. Use Add more cas\"],[\"-5\",\"The smallest count is 1.\"],[\"abc\",\"Enter how many cases you want, from 1 to 100.\"],[\"2.5\",\"Enter a whole number from 1 to 100.\"],[\"100\",\"\"]]",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-VAL-07",
+  "mod": "Validation",
+  "sc": "Very long description: what is used",
+  "data": "Description of 400 numbered lines (about 26,000 characters), look at Traceability",
+  "exp": "Either every line is traced or the user is told that text past a limit is not used",
+  "act": "25783 characters, 400 lines; Traceability rows 311; messages [\"Nothing to save yet: type or paste a requirement first. Empty requirements are not saved to the library.\"]",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "AUD-1-nav-empty-validation"
+ },
+ {
+  "id": "AUD-VAL-08",
+  "mod": "Validation",
+  "sc": "No script errors during stage 1",
+  "data": "All of the above",
+  "exp": "No uncaught errors",
+  "act": "[]",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-1-nav-empty-validation"
+ }
+]

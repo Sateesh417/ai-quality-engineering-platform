@@ -1,0 +1,46 @@
+[
+ {
+  "id": "P9-STO-04",
+  "mod": "Storage",
+  "sc": "Browser blocks storage",
+  "data": "Page where reading localStorage throws SecurityError",
+  "exp": "Page loads with the sample; a message says nothing is saved and to export a backup",
+  "act": " | Not saved: this browser blocks local storage here. Export a backup before you close the page.",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "S2-nostore"
+ },
+ {
+  "id": "P9-STO-05",
+  "mod": "Storage",
+  "sc": "Work continues in memory when storage is blocked",
+  "data": "New requirement (module and title filled), generate 3 (mocked Claude)",
+  "exp": "3 cases on the page; header says they are not saved; no script errors",
+  "act": "rows=3; header \"RQ-002 Not saved: this browser blocks local storage here. Export a backup before you close the page.\"; status \"Wrote 3 cases.\"; errors []",
+  "st": "Pass",
+  "kind": "Mocked AI",
+  "stage": "S2-nostore"
+ },
+ {
+  "id": "P9-STO-06",
+  "mod": "Storage",
+  "sc": "Recording a result when storage is blocked",
+  "data": "New run, Pass for the first case",
+  "exp": "Saved on the page with a message that it is not stored and to export a backup",
+  "act": "Result #1 (Pass for TC-LOGIN-001) is kept on this page only: it could not be saved in this browser because storage is blocked. Export a backup before you close the page.",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "S2-nostore"
+ },
+ {
+  "id": "P9-STO-07",
+  "mod": "Storage",
+  "sc": "Backup still works when storage is blocked",
+  "data": "Export JSON backup",
+  "exp": "Backup holds the in-memory requirement with its title and module, its 3 cases, the run and the result",
+  "act": "2 requirement(s), 1 run(s), 1 result(s); titles Login sign-in (sample) | Add to wishlist (no storage)",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "S2-nostore"
+ }
+]

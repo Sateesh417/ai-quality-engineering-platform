@@ -1,0 +1,189 @@
+[
+ {
+  "id": "AUD-EXE-01",
+  "mod": "Test execution",
+  "sc": "A run needs at least one case",
+  "data": "New test run, select none, Create",
+  "exp": "Message; no run created",
+  "act": "message \"Pick at least one case.\"; runs 0 → 0",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-4-execution-reports"
+ },
+ {
+  "id": "AUD-EXE-02",
+  "mod": "Test execution",
+  "sc": "Create a run for one requirement",
+  "data": "New test run, name \"Audit run\", Web, filter requirement RQ-008, select all shown, Create",
+  "exp": "Run with exactly the 6 cases of RQ-008",
+  "act": "6 selected · 6 shown of 1134 Web cases; created RUN-001 with 6 cases; status \"Created RUN-001 with 6 cases.\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-4-execution-reports"
+ },
+ {
+  "id": "AUD-EXE-03",
+  "mod": "Test execution",
+  "sc": "Fail needs an actual result",
+  "data": "Record Fail for TC-ORDERS-002 with the actual result empty",
+  "exp": "Message; nothing saved",
+  "act": "{\"err\":\"Describe the actual result: what happened when the case failed.\",\"saved\":0}",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-4-execution-reports"
+ },
+ {
+  "id": "AUD-EXE-04",
+  "mod": "Test execution",
+  "sc": "No future execution date",
+  "data": "Record Pass for TC-ORDERS-001 dated tomorrow",
+  "exp": "Message; nothing saved",
+  "act": "date 2026-12-14; {\"err\":\"The execution date is in the future. Enter the date the case was run.\",\"saved\":0}",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-4-execution-reports"
+ },
+ {
+  "id": "AUD-EXE-05",
+  "mod": "Test execution",
+  "sc": "Tester is required",
+  "data": "Record Pass with the tester name empty",
+  "exp": "Message; nothing saved",
+  "act": "{\"err\":\"Enter the tester's name.\",\"saved\":0}",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-4-execution-reports"
+ },
+ {
+  "id": "AUD-EXE-06",
+  "mod": "Test execution",
+  "sc": "Evidence file: only its name is kept",
+  "data": "Record Pass for TC-ORDERS-001 and pick a 9 KB file \"login-proof.png\" in the evidence file picker",
+  "exp": "Evidence field shows the file name; the stored result has the name and none of the file content; the dialog says only the name is saved",
+  "act": "field \"login-proof.png\"; stored evidence \"login-proof.png\"; file content in storage false; note \"Only the file name is saved, not the file itself.\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-4-execution-reports"
+ },
+ {
+  "id": "AUD-EXE-07",
+  "mod": "Test execution",
+  "sc": "Very long actual result",
+  "data": "Record Fail for TC-ORDERS-002 with a 5,000-character actual result and defect BUG-1",
+  "exp": "The full text is kept, or the user is told it was shortened (or the box stops at the limit)",
+  "act": "typed 5000; stored 4000; textarea maxlength -1; messages \"\" / \"Saved result #2: Fail for TC-ORDERS-002.\"",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "AUD-4-execution-reports"
+ },
+ {
+  "id": "AUD-EXE-08",
+  "mod": "Test execution",
+  "sc": "Results are append-only",
+  "data": "Retest TC-ORDERS-003 (Blocked → Pass), then record TC-ORDERS-005 again (Pass → Fail)",
+  "exp": "Earlier result entries are unchanged; two new entries; the retest points at the Blocked result",
+  "act": "entries 5 → 7; retest #6 prev 3 (Blocked was #3); record again #7 Fail retest false",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-4-execution-reports"
+ },
+ {
+  "id": "AUD-EXE-09",
+  "mod": "Test execution",
+  "sc": "Run figures match the stored results",
+  "data": "Compute the latest result per case from storage and compare with the Execution figures",
+  "exp": "All eight figures equal",
+  "act": "expected {\"Cases\":6,\"Passed\":2,\"Failed\":2,\"Blocked\":0,\"Not run\":1,\"Not applicable\":1,\"Pass rate\":\"50%\",\"Progress\":\"83%\"}; shown {\"Cases\":6,\"Passed\":2,\"Failed\":2,\"Blocked\":0,\"Not run\":1,\"Not applicable\":1,\"Pass rate\":\"50%\",\"Progress\":\"83%\"}",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-4-execution-reports"
+ },
+ {
+  "id": "AUD-REP-01",
+  "mod": "Reports",
+  "sc": "Execution summary matches the run",
+  "data": "Reports, all requirements, Execution summary row for \"Audit run\"",
+  "exp": "Same counts, pass rate and progress as the independent calculation",
+  "act": "expected {\"Cases\":6,\"Passed\":2,\"Failed\":2,\"Blocked\":0,\"Not run\":1,\"Not applicable\":1,\"Pass rate\":\"50%\",\"Progress\":\"83%\"}; report {\"Cases\":6,\"Passed\":2,\"Failed\":2,\"Blocked\":0,\"Not run\":1,\"Not applicable\":1,\"Pass rate\":\"50%\",\"Progress\":\"83%\"}",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-4-execution-reports"
+ },
+ {
+  "id": "AUD-REP-02",
+  "mod": "Reports",
+  "sc": "Failed and blocked list, defect list",
+  "data": "Same report",
+  "exp": "Failed/blocked rows for TC-ORDERS-002, TC-ORDERS-005 (the Blocked case passed on retest); defects BUG-1 and BUG-2 listed",
+  "act": "failed/blocked TC-ORDERS-002,TC-ORDERS-005; defects BUG-1,BUG-2",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-4-execution-reports"
+ },
+ {
+  "id": "AUD-EXE-10",
+  "mod": "Test execution",
+  "sc": "Editing a case after it was run",
+  "data": "Change the title of TC-ORDERS-002 (it has a Fail result)",
+  "exp": "Execution shows the current title; the stored result keeps the title it was run with",
+  "act": "row shows edited title true; stored result title \"Cancel button hidden after shipping\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-4-execution-reports"
+ },
+ {
+  "id": "AUD-REP-03",
+  "mod": "Reports",
+  "sc": "Archiving a requirement and its execution results",
+  "data": "Library → Archive RQ-008, then Reports, all requirements",
+  "exp": "The run \"Audit run\" and its results still appear in the Execution summary (they were executed), or the report says archived requirements are left out of execution figures",
+  "act": "row for RUN-001: null; section text \"Execution summary 0 rows \"; restored true",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "AUD-4-execution-reports"
+ },
+ {
+  "id": "AUD-EXE-11",
+  "mod": "Data integrity",
+  "sc": "Deleting a requirement that has results",
+  "data": "Library → Delete permanently RQ-008",
+  "exp": "Dialog says results stay; after delete, the run still shows the 6 cases from snapshots with the same figures; Reports still count them; no script error",
+  "act": "dialog \"This permanently deletes RQ-008 \"Cancel an order\" from this browser: 6 test cases, 1 saved version and its AI review data (0 findings). Execution keeps 6 run items in 1 test run and 7 recorded results\"; rows TC-ORDERS-001,TC-ORDERS-002,TC-ORDERS-003,TC-ORDERS-004,TC-ORDERS-005,TC-ORDERS-006; figures same true; shown {\"Cases\":6,\"Passed\":2,\"Failed\":2,\"Blocked\":0,\"Not run\":1,\"Not applicable\":1,\"Pass rate\":\"50%\",\"Progress\":\"83%\"}; report row undefined; errors 0",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "AUD-4-execution-reports"
+ },
+ {
+  "id": "AUD-EXE-12",
+  "mod": "Test execution",
+  "sc": "Copy a run for Excel",
+  "data": "Copy for Excel on \"Audit run\"",
+  "exp": "Header plus 6 rows, with the latest status of each case",
+  "act": "rows 7; header Run ID | Run name | Platform | Environment | Build version | Module | Requirement ID | Requirement title | Test case ID | Title | Requirement lines | Priority | Type | Latest status | Results recorded | Executed on | Tester | Defect | Actual result | Notes | Evidence | Retest; statuses Pass,Fail,Pass,Not Applicable,Fail,Not Run",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-4-execution-reports"
+ },
+ {
+  "id": "AUD-EXE-13",
+  "mod": "Test execution",
+  "sc": "Deleting a run deletes its results",
+  "data": "Delete run \"Audit run\"",
+  "exp": "Dialog names the number of results and says it cannot be undone; afterwards no results of that run remain",
+  "act": "dialog \"This permanently deletes the test run \"Audit run\" and its 7 recorded results from this browser. It can't be undone. Export a backup first if you might need them.\"; results before 7, after 0",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-4-execution-reports"
+ },
+ {
+  "id": "AUD-EXE-14",
+  "mod": "Test execution",
+  "sc": "No script errors during stage 4",
+  "data": "All of the above",
+  "exp": "No uncaught errors",
+  "act": "[]",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "AUD-4-execution-reports"
+ }
+]

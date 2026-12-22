@@ -1,0 +1,24 @@
+[
+ {
+  "id": "P9-RTM-23",
+  "mod": "RTM",
+  "sc": "Mapping reasons move with renumbered lines",
+  "data": "Manual link TC-XTR-002 → REQ-001 (Alpha), then a new first line is inserted",
+  "exp": "Link now REQ-002 (Alpha) with reason \"Linked by hand on the test case\"; nothing left under the old ID",
+  "act": "reqs REQ-002,REQ-003; mr {\"REQ-002\":{\"why\":\"Linked by hand on the test case\",\"at\":1797096506740}}",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "X-extra"
+ },
+ {
+  "id": "P9-SEC-09",
+  "mod": "Security",
+  "sc": "Imported steps that are objects stay readable",
+  "data": "Step {\"action\":\"Click\",\"target\":\"Save\"}",
+  "exp": "Stored as JSON text, not \"[object Object]\"",
+  "act": "[\"{\\\"action\\\":\\\"Click\\\",\\\"target\\\":\\\"Save\\\"}\",\"Plain step\"]",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "X-extra"
+ }
+]
