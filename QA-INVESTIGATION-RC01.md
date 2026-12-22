@@ -144,7 +144,7 @@ The proposed fix is in section 8. **Not implemented; it waits for your approval.
 - **Generated cases that come back without links:** not tried. That needs AI (real or mocked), and this investigation used none.
 - **Other browsers:** none; only the built-in browser (Chromium) was used.
 
-## 8. Proposed UI-only fix (14 Dec 2026). Approved and implemented locally; see section 9
+## 8. Proposed UI-only fix (14 Dec 2026). Approved and implemented locally; see sections 9 and 10
 
 **Goal:** the single-requirement Reports view should clearly show orphan cases, and explain why Test case distribution and Execution summary can count more cases than Requirement coverage.
 
@@ -196,6 +196,8 @@ ${s.w?`<p class="cwarn" role="note">${esc(s.w)}</p>`:''}
 8. **Full re-runs:** PRE01 (13), P12 (45), P11 (20), regression (217), audit (91), RC01 (7). Real results reported; nothing claimed that was not run.
 
 ## 9. Orphan-case note: implemented locally on 14 Dec 2026. **Not published, not committed: waiting for your review**
+
+> **Superseded in part by section 10 (L1–L4, 14 Dec 2026).** The note's second and third sentences changed and long case IDs now wrap. Section 9 records what build `3347277f` showed and how it was tested; those results are unchanged.
 
 - **Live artifact:** still version 1797101432-1e9b. Nothing was published.
 - **Commits:** none. *(Corrected 14 Dec 2026: this line first said "This folder is not a git repository". That was wrong. The project folder is a git repository (branch `main`, last commit `070ffda` of 12 Dec); this work had not been committed yet. I had checked the parent folder, which is not a repository.)*
@@ -304,3 +306,86 @@ SHA-256 checksums were taken before the change and again after all runs (`checks
 - `screenshots/`:
   - `1-orphan-note-shown-1-orphan.jpg`: the amber note under the coverage section note.
   - `2-no-note-after-linking-0-orphans.jpg`: the same requirement after linking the case; no note.
+
+## 10. Low findings L1–L4: final implementation (14 Dec 2026). **Not published, not committed: waiting for your approval**
+
+- **Live artifact:** still version 1797101432-1e9b (build `5125ff60…ec78`), which has no orphan note.
+- **Local `index.html`:** `3347277f…8519` → `8074e625…5fff`; 321,909 → 322,076 bytes.
+- **Why:** a read-only code review of the section 9 change found no Critical, High or Medium issues and 4 Low ones (L1–L4). You approved fixing all four.
+- **Full write-up and evidence:** `qa-evidence-phase12/rc01-orphan-note-low-fixes/README.md`.
+
+### 10.1 What changed in `index.html` (compared with the section 9 build)
+| Line | Finding | Change |
+|---|---|---|
+| 70 (new line) | L1: a long case ID with no break made the page wider than a 375 px screen | `#rp-body .cwarn{overflow-wrap:anywhere}`. Only the orphan note uses `.cwarn` inside the Reports body. |
+| 1475 | L2: "counted in … Execution summary" was not true for a case that is in no test run | The second sentence now says the case is included in Test case distribution, but not in this requirement's coverage table. |
+| 1475 | L3: with no requirement lines, "Review and link" could not be done | With zero requirement lines, the last sentence is "Add requirement lines first, then link this case / these cases in Traceability." With lines, it is unchanged. |
+
+- Every line after line 69 moved down by one. The note paragraph from section 9 (now line 1489) is unchanged.
+- Coverage calculations, mapping, classification, data structures, report columns, section titles and the Excel / CSV exports are unchanged.
+
+### 10.2 Final note text
+- **1 orphan, lines exist:** "1 of 13 cases in scope is not linked to any requirement line (orphan case): TC-LOGIN-013. This case is included in Test case distribution, but not in this requirement's coverage table. Review and link it in Traceability → Orphan cases."
+- **3 of 15:** "3 of 15 cases in scope are not linked to any requirement line (orphan cases): TC-LOGIN-013, TC-LOGIN-014, TC-LOGIN-015. These cases are included in Test case distribution, but not in this requirement's coverage table. Review and link them in Traceability → Orphan cases."
+- **Zero requirement lines:** "2 of 2 cases in scope are not linked to any requirement line (orphan cases): TC-001, TC-002. These cases are included in Test case distribution, but not in this requirement's coverage table. Add requirement lines first, then link these cases in Traceability."
+- More than 10 orphans: the first 10 IDs, then "and N more", as before.
+
+### 10.3 Tests (L4) and results
+- **New file `rc02v2.js`** (RC-02 v2, 17 tests, Automated, no AI). `rc02.js` is kept unchanged.
+  - ON-00…ON-11 are the RC-02 tests with the new wording.
+  - New tests:
+    - ON-12: 3 orphans of 15 cases.
+    - ON-13: exactly 10 orphans, no "and N more".
+    - ON-14: 11 orphans, "and 1 more".
+    - ON-15: zero requirement lines, then one line added.
+    - ON-16: 375 px frame, 40-character case ID, page width measured.
+  - **Result: 17 / 17 Pass.**
+- **Complete suite, run once on the new build:**
+  | Suite | Passed / total |
+  |---|---|
+  | RC-02 v2 | 17 / 17 |
+  | PRE-01 | 13 / 13 |
+  | Phase 12 | 45 / 45 |
+  | Phase 11 | 20 / 20 |
+  | RC-01 | 7 / 7 |
+  | Phase 9 | 144 / 144 |
+  | Phase 10 | 73 / 73 |
+  | Audit | 81 / 91 |
+  | **Total** | **400 / 410** |
+
+  - The 10 failures are the known open audit bugs: AUD-VAL-07, GEN-01, VER-02, AI-12, EXE-07, REP-03, EXE-11, SEC-08, SEC-08b, INT-03.
+  - No real Claude was used. 44 of the Phase 9 / 10 tests use a mocked Claude.
+- **Extra checks, not counted in the total:**
+  - RC-02 v2 on the section 9 build: 5 / 17. The tests detect every change.
+  - The old `rc02.js` on the new build: 5 / 12. The 7 failures differ only in the L2 sentence.
+- **375 px in the browser itself:** the page is 375 px wide and has no horizontal overflow. The screenshot is in the evidence folder.
+- **Known, not changed (out of scope):** after a case is renamed to a long ID, the status line still widens a 375 px page until the next message or a reload.
+
+### 10.4 Paths
+- **Repository:** `index.html`, the `QA-*.md` reports and everything under `qa-evidence-*/`.
+- **Temporary scratch folder:** used for the test runs, outside the repository; a reboot can clear it.
+  - `site/…`: the test pages (`cap.html`, `nostore.html`, `quota*.html`, `cap_pre_on.html`, `cap_pre_low.html`) and the test scripts as they were run.
+  - `qa/…`: the patch scripts and the results folders, such as `results-p12-run4-pre01-rc01` and `results-p12-run5-orphan-note`.
+  - Copies of the scripts used are in each evidence folder's `tests/`.
+- **Kept outside the repository** (`../tcg-preserved-builds/originals-not-for-git/`): the original live screenshot (`.webp` and `.png`) and the unredacted `commands-executed.md` files, with `SHA256SUMS`.
+  - *(15 Dec 2026)* Also kept there, in `before-scratch-id-redaction/`: `tests/p11_sync.py`, `tests/serve_p12.py` and `pre01-fix/index-before-after-pre01.diff.txt` as they were before the scratch number was replaced.
+- **Build copies:** exact copies of each `index.html` build are kept outside the repository, in the folder next to it: `../tcg-preserved-builds/`, with `SHA256SUMS`. The builds are `47a33092` (Phase 11, git HEAD), `cb5b7ab4` (Phase 12), `5125ff60` (Phase 12 + PRE-01, live), `3347277f` (orphan note) and `8074e625` (L1–L4).
+
+### 10.5 Documentation corrections (14 Dec 2026)
+These are documentation-only changes. No test result was changed.
+- **Section 9:** "This folder is not a git repository" was wrong. It is corrected in place, with a note.
+- **Section 9.4:** a path note was added.
+- **Section 8:** the heading now points to sections 9 and 10.
+- **Section 9:** marked as superseded in part.
+- **Section 10:** added.
+- **Section 2a (before commit):** a note was added. The full-desktop live screenshot is replaced in the repository by a crop of the app panel, and the originals are kept outside the repository.
+- **Section 9.5 and the L1–L4 folder (before commit):** session identifiers in both `commands-executed.md` files were replaced with placeholders.
+- **Checksums:** the `checksums/` files in `rc01-orphan-note-fix/` and `rc01-orphan-note-low-fixes/` were not changed.
+  - They still list the original screenshot and the unredacted `rc01-orphan-note-fix/commands-executed.md`.
+  - Those originals, with exactly those hashes, are kept outside the repository.
+- **Session scratch number (before commit, 15 Dec 2026):** in `tests/p11_sync.py`, `tests/serve_p12.py` and the first header line of `pre01-fix/index-before-after-pre01.diff.txt`, the session number in the scratch-folder path was replaced with `<session-id>`.
+  - Nothing else in those files changed. The redacted diff still turns build `cb5b7ab4` into `5125ff60`.
+  - The originals are kept outside the repository. The `checksums/` files still list these three by their original hashes.
+- **Project paths (reviewed 15 Dec 2026, not changed):** the 30 lines with the local project path in 12 files are all inside scripts or recorded commands.
+  - They are the paths those commands ran against, so they were kept as they are.
+  - The same path is already in 7 files committed before Phase 12.

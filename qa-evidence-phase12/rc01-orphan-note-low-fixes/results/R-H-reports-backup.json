@@ -1,0 +1,167 @@
+[
+ {
+  "id": "P9-EX-12",
+  "mod": "Execution",
+  "sc": "Results survive a page reload",
+  "data": "Results from stage G, page reloaded",
+  "exp": "Same stored results (byte-identical)",
+  "act": "8 results before reload; identical after=true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "H-reports-backup"
+ },
+ {
+  "id": "P9-REP-01",
+  "mod": "Reports",
+  "sc": "All-requirements report sections",
+  "data": "Scope: All requirements",
+  "exp": "8 sections; coverage table has Not confirmed, Confirmed coverage and Linked incl. not confirmed",
+  "act": "Requirement coverage | Test case distribution | Platform-wise coverage | Execution summary | Failed and blocked cases | Defect references | AI review findings | Quality score trend // Requirement ID, Requirement title, Module, Version, Requirement lines, Fully covered, Partly covered, Not confirmed, Not covered, Confirmed coverage, Linked, incl. not confirmed, Cases, Orphan cases, Cases to review, Quality score",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "H-reports-backup"
+ },
+ {
+  "id": "P9-REP-02",
+  "mod": "Reports",
+  "sc": "Coverage rows match the library",
+  "data": "All requirements scope",
+  "exp": "One row per requirement that is not archived",
+  "act": "10 rows, 10 active requirements (10 total)",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "H-reports-backup"
+ },
+ {
+  "id": "P9-REP-03",
+  "mod": "Reports",
+  "sc": "Copy report for Excel",
+  "data": "Copy for Excel",
+  "exp": "Every section title appears in the copied text",
+  "act": "3648 characters; 69 lines",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "H-reports-backup"
+ },
+ {
+  "id": "P9-REP-04",
+  "mod": "Reports",
+  "sc": "This-requirement report",
+  "data": "Scope: This requirement",
+  "exp": "Report names the current requirement only",
+  "act": "Scope: RQ-011 · Phase 9 multi-platform: the user can log out from any page. (Module: G3607M). Generated 14 Dec 2026, 12:11 from this browser",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "H-reports-backup"
+ },
+ {
+  "id": "P9-BK-01",
+  "mod": "Backup",
+  "sc": "Export a JSON backup (copy path)",
+  "data": "Export JSON backup with no download permission available (local test page)",
+  "exp": "Valid JSON with every library requirement, every run and every result",
+  "act": "10 requirements, 4 runs, 8 results; 174092 characters; status \"Backup of 10 requirements and 4 test runs ready.\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "H-reports-backup"
+ },
+ {
+  "id": "P9-BK-02",
+  "mod": "Backup",
+  "sc": "Import rejects text that is not JSON",
+  "data": "\"{this is not json\"",
+  "exp": "Error; nothing changed",
+  "act": "Nothing to import: this text is not valid JSON.",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "H-reports-backup"
+ },
+ {
+  "id": "P9-BK-03",
+  "mod": "Backup",
+  "sc": "Import rejects JSON that is not a backup",
+  "data": "{\"hello\":\"world\"}",
+  "exp": "Error; nothing changed",
+  "act": "Nothing to import: this is not a backup from this tool. A backup has an \"items\" list.",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "H-reports-backup"
+ },
+ {
+  "id": "P9-BK-04",
+  "mod": "Backup",
+  "sc": "Import preview before anything is added",
+  "data": "The backup from P9-BK-01 (every ID already in use)",
+  "exp": "Preview lists the requirements, says clashing test case IDs get new IDs; nothing stored yet",
+  "act": "button \"Import 10 requirements and 4 runs\"; preview: What will be addedRQ-012 Login sign-in (sample) · 13 cases · Saved (was RQ-001: that ID is already used here, so it gets a new one) 13 test case IDs are already used here and get new ones: TC-LOGIN-016 → TC-LOGIN-025, TC-LOGIN-017 → TC-LOGIN-026, TC-LOGIN-018 → TC-LOGIN-027, TC-LOGIN-004 → TC-LOGIN-",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "H-reports-backup"
+ },
+ {
+  "id": "P9-BK-05",
+  "mod": "Backup",
+  "sc": "Import adds and never overwrites",
+  "data": "Import the full backup into the same workspace",
+  "exp": "All 10 requirements added with new requirement IDs; every existing record byte-identical; existing runs and results unchanged",
+  "act": "\"Imported 10 requirements: RQ-012, RQ-013, RQ-014, RQ-015, RQ-016, RQ-017, RQ-018, RQ-019, RQ-020, RQ-021 and 4 test runs with 8 results.\"; items 10→20; originals identical=true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "H-reports-backup"
+ },
+ {
+  "id": "P9-BK-06",
+  "mod": "Backup",
+  "sc": "Imported case IDs are unique in the workspace",
+  "data": "All case IDs after import",
+  "exp": "No duplicate test case ID (case-insensitive)",
+  "act": "310 case IDs, 310 distinct",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "H-reports-backup"
+ },
+ {
+  "id": "P9-BK-07",
+  "mod": "Backup",
+  "sc": "Imported finding IDs are unique",
+  "data": "All finding IDs after import",
+  "exp": "No duplicate FND ID",
+  "act": "14 findings, 14 distinct",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "H-reports-backup"
+ },
+ {
+  "id": "P9-BK-08",
+  "mod": "Backup",
+  "sc": "Imported runs point to the imported cases",
+  "data": "Every item of every imported run",
+  "exp": "Each item points to an imported record and finds its case by its new internal key",
+  "act": "4 runs, 85 items; all point to imported records=true; unresolved: none",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "H-reports-backup"
+ },
+ {
+  "id": "P9-BK-09",
+  "mod": "Backup",
+  "sc": "Imported retest results keep their link to the earlier result",
+  "data": "Retest results in the imported runs",
+  "exp": "prev points to the imported copy of the earlier result",
+  "act": "8 imported results, 1 retests, links ok=true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "H-reports-backup"
+ },
+ {
+  "id": "P9-BK-10",
+  "mod": "Backup",
+  "sc": "Imported run renders with its results",
+  "data": "Open the last imported run",
+  "exp": "No \"No longer in its requirement\" rows; result counts shown",
+  "act": "RUN-008 · Test run 4 · 14 Dec 2026Add casesCopy for ExcelDelete run PlatformAndroidEnvironment–Build version–TesterQA TesterCreated14 Dec 2026, 12:10 2Cases1Passed0Failed0Blocked0Not run1Not applicabl",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "H-reports-backup"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "P9-ID-09",
+  "mod": "Test Case IDs",
+  "sc": "Renamed ID survives a page reload",
+  "data": "Reload after renaming TC-LOGIN-001 to LOGIN-RESET-01",
+  "exp": "ID, key and requirement links unchanged after reload",
+  "act": "LOGIN-RESET-01 key=kmxmwl7d reqs=REQ-001",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "B2-ids"
+ },
+ {
+  "id": "P9-ID-10",
+  "mod": "Test Case IDs",
+  "sc": "Rename an ID that already has execution results",
+  "data": "LOGIN-RESET-01 with result in RUN-002 → LOGIN-RESET-02",
+  "exp": "Run row shows LOGIN-RESET-02 with its result; the stored result keeps the ID it was run under (LOGIN-RESET-01)",
+  "act": "row=LOGIN-RESET-02RQ-002Web case 1: sign in with valid email variant 1Users can rese; stored cid=LOGIN-RESET-01",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "B2-ids"
+ },
+ {
+  "id": "P9-ID-11",
+  "mod": "Requirement IDs",
+  "sc": "Change a library Requirement ID",
+  "data": "RQ-002 → RESET-REQ (has cases, findings, a test run and results)",
+  "exp": "Case links and AI findings unchanged; Execution rows, RTM export and Reports show RESET-REQ",
+  "act": "ws=RESET-REQ; links same; findings 2/2; exec rows with RESET-REQ: 3; chain Requirement ID column (2nd since Phase 10): RESET-REQ; report mentions RESET-REQ: true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "B2-ids"
+ },
+ {
+  "id": "P9-ID-12",
+  "mod": "Test Case IDs",
+  "sc": "Duplicate a requirement with its cases",
+  "data": "RESET-REQ (LOGIN-RESET-02, TC-LOGIN-002, TC-LOGIN-003) → Duplicate with cases",
+  "exp": "Copy gets new workspace-unique case IDs and keys; original IDs, keys and run results unchanged; history lists the new IDs",
+  "act": "RQ-006: LOGIN-RESET-001, TC-LOGIN-023, TC-LOGIN-024; status: Duplicated RESET-REQ as RQ-006 with its 3 cases, renumbered LOGIN-RESET-001 to TC-LOGIN-024.",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "B2-ids"
+ }
+]

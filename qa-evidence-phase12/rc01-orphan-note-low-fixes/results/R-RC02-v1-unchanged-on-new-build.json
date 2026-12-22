@@ -1,0 +1,134 @@
+[
+ {
+  "id": "ON-00",
+  "mod": "Setup",
+  "sc": "Fresh sample workspace",
+  "data": "Fresh origin, built-in sample RQ-001 (12 cases, all linked)",
+  "exp": "Sample loaded",
+  "act": "page under test: cap.html; sample cases 12, all linked true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "RC02-v1-unchanged-on-new-build"
+ },
+ {
+  "id": "ON-01",
+  "mod": "Orphans = 0",
+  "sc": "Sample workspace, every case linked",
+  "data": "Sample RQ-001 → Reports, This requirement",
+  "exp": "No orphan note anywhere in Reports; section title, note, columns and rows as before",
+  "act": "notes []; Traceability orphans []; hint \"RQ-001 · Login sign-in (sample) · Module: Authentication. One row per requirement line.\"; title \"Requirement coverage 5 rows\"; coverage [\"REQ-001:5\",\"REQ-002:3\",\"REQ-003:2\",\"REQ-004:1\",\"REQ-005:1\"]; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "RC02-v1-unchanged-on-new-build"
+ },
+ {
+  "id": "ON-02",
+  "mod": "Orphans > 0",
+  "sc": "One orphan case, with a run and a Pass result (the RC-01 picture)",
+  "data": "Sample → Delete all cases → Add a case (no requirement button clicked) → New test run → Pass → Reports, This requirement",
+  "exp": "One note in the coverage section, right after the section note, with the exact count, case ID and the Traceability → Orphan cases pointer; the case ID matches Traceability's orphan list; columns and rows unchanged (all lines 0)",
+  "act": "note [\"1 of 1 case in scope is not linked to any requirement line (orphan case): TC-LOGIN-013. This case is included in Test case distribution, but not in this requirement's coverage table. Review and link it in Traceability → Orphan cases.\"]; exact text matches false; inside coverage section true, right after the section note true; Traceability orphans [\"TC-LOGIN-013\"]; coverage [\"REQ-001:0\",\"REQ-002:0\",\"REQ-003:0\",\"REQ-004:0\",\"REQ-005:0\"]; errors []",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "RC02-v1-unchanged-on-new-build"
+ },
+ {
+  "id": "ON-03",
+  "mod": "Orphans → 0",
+  "sc": "Link the orphan case, then Reports",
+  "data": "ON-02 data; open the case; click requirement button REQ-001; Reports, This requirement",
+  "exp": "The note disappears; REQ-001 shows 1 case",
+  "act": "notes []; coverage [\"REQ-001:1\",\"REQ-002:0\",\"REQ-003:0\",\"REQ-004:0\",\"REQ-005:0\"]; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "RC02-v1-unchanged-on-new-build"
+ },
+ {
+  "id": "ON-04",
+  "mod": "Orphans > 0",
+  "sc": "One orphan among linked cases",
+  "data": "Sample (12 linked cases) → Add a case → Reports, This requirement",
+  "exp": "Note \"1 of 13 cases … is not linked\"; the linked counts per line are the same as in ON-01",
+  "act": "note [\"1 of 13 cases in scope is not linked to any requirement line (orphan case): TC-LOGIN-013. This case is included in Test case distribution, but not in this requirement's coverage table. Review and link it in Traceability → Orphan cases.\"]; exact text matches false; coverage [\"REQ-001:5\",\"REQ-002:3\",\"REQ-003:2\",\"REQ-004:1\",\"REQ-005:1\"] (ON-01 [\"REQ-001:5\",\"REQ-002:3\",\"REQ-003:2\",\"REQ-004:1\",\"REQ-005:1\"]); errors []",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "RC02-v1-unchanged-on-new-build"
+ },
+ {
+  "id": "ON-05",
+  "mod": "Orphans > 0",
+  "sc": "Twelve orphan cases (plural, list capped at 10 IDs)",
+  "data": "Sample → Delete all cases → Add a case 12 times → Reports, This requirement",
+  "exp": "Note \"12 of 12 cases in scope are not linked … (orphan cases): <10 IDs> and 2 more. They are counted … link them …\"",
+  "act": "note [\"12 of 12 cases in scope are not linked to any requirement line (orphan cases): TC-LOGIN-013, TC-LOGIN-014, TC-LOGIN-015, TC-LOGIN-016, TC-LOGIN-017, TC-LOGIN-018, TC-LOGIN-019, TC-LOGIN-020, TC-LOGIN-021, TC-LOGIN-022 and 2 more. These cases are included in Test case distribution, but not in this requirement's coverage table. Review and link them in Traceability → Orphan cases.\"]; exact text matches false; Traceability orphans 12; errors []",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "RC02-v1-unchanged-on-new-build"
+ },
+ {
+  "id": "ON-06",
+  "mod": "Orphans > 0",
+  "sc": "A case loses its link when its requirement line is removed",
+  "data": "ON-02 data; link the case to REQ-001; remove the first line from the requirement text box; Reports, This requirement",
+  "exp": "Note appears with the case ID",
+  "act": "notes while linked 0; after removing the line [\"1 of 1 case in scope is not linked to any requirement line (orphan case): TC-LOGIN-013. This case is included in Test case distribution, but not in this requirement's coverage table. Review and link it in Traceability → Orphan cases.\"]; errors []",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "RC02-v1-unchanged-on-new-build"
+ },
+ {
+  "id": "ON-07",
+  "mod": "Unchanged",
+  "sc": "Scope \"All requirements in the library\" with an orphan case",
+  "data": "ON-02 data; Reports scope All requirements",
+  "exp": "No orphan note (this view already has the Orphan cases column); its columns unchanged; RQ-001 row Orphan cases 1",
+  "act": "notes []; columns 15 [\"Requirement ID\",\"Requirement title\",\"Module\",\"Version\",\"Requirement lines\",\"Fully covered\",\"Partly covered\",\"Not confirmed\",\"Not covered\",\"Confirmed coverage\",\"Linked, incl. not confirmed\",\"Cases\",\"Orphan cases\",\"Cases to review\",\"Quality score\"]; Orphan cases 1; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "RC02-v1-unchanged-on-new-build"
+ },
+ {
+  "id": "ON-08",
+  "mod": "Unchanged",
+  "sc": "Copy for Excel and CSV output identical to the previous build",
+  "data": "ON-04 data (has an orphan) and ON-02 data; for each, both scopes: call repDsv(\"\\t\") (Copy for Excel) and repDsv(\",\") (Download CSV) in the previous build (cap_pre_on.html) and in the new build (cap.html); drop the first line, which holds the current time",
+  "exp": "The 8 outputs are identical between the builds, and none contains the note",
+  "act": "ON-04 cur: Excel 1775/1775 chars, CSV 1789/1789 chars, identical true; ON-04 all: Excel 1437/1437 chars, CSV 1443/1443 chars, identical true; ON-02 cur: Excel 1570/1570 chars, CSV 1578/1578 chars, identical true; ON-02 all: Excel 1363/1363 chars, CSV 1369/1369 chars, identical true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "RC02-v1-unchanged-on-new-build"
+ },
+ {
+  "id": "ON-09",
+  "mod": "Escaping",
+  "sc": "Orphan case whose stored ID contains HTML",
+  "data": "Sample data with one case stored as an orphan whose ID is <img src=x onerror=window.__xss=1> (written straight to storage, as older data could be); load; Reports, This requirement",
+  "exp": "No element is injected and no script runs; the note shows the ID the app gives the case on load, as text",
+  "act": "case ID after load \"TC-LOGIN-013\"; note [\"1 of 12 cases in scope is not linked to any requirement line (orphan case): TC-LOGIN-013. This case is included in Test case distribution, but not in this requirement's coverage table. Review and link it in Traceability → Orphan cases.\"]; img elements in Reports 0; window.__xss undefined; errors []",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "RC02-v1-unchanged-on-new-build"
+ },
+ {
+  "id": "ON-10",
+  "mod": "Orphans > 0",
+  "sc": "Unsaved draft with an orphan case",
+  "data": "Sample → New requirement (draft) → type 2 requirement lines → Add a case → Reports, This requirement",
+  "exp": "Scope \"Unsaved draft\"; note \"1 of 1 case …\"",
+  "act": "Scope: Unsaved draft · no title (Module: not set).; note [\"1 of 1 case in scope is not linked to any requirement line (orphan case): TC-001. This case is included in Test case distribution, but not in this requirement's coverage table. Review and link it in Traceability → Orphan cases.\"]; coverage [\"REQ-001:0\",\"REQ-002:0\"]; errors []",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "RC02-v1-unchanged-on-new-build"
+ },
+ {
+  "id": "ON-11",
+  "mod": "Orphans > 0",
+  "sc": "Start-up on #rep with an orphan case (PRE-01 path)",
+  "data": "ON-02 data; load with #rep",
+  "exp": "The note is shown right away and equals the note shown when Reports is opened by its tab",
+  "act": "#rep start [\"1 of 1 case in scope is not linked to any requirement line (orphan case): TC-LOGIN-013. This case is included in Test case distribution, but not in this requirement's coverage table. Review and link it in Traceability → Orphan cases.\"]; by tab same true; errors []",
+  "st": "Fail",
+  "kind": "Automated",
+  "stage": "RC02-v1-unchanged-on-new-build"
+ }
+]
