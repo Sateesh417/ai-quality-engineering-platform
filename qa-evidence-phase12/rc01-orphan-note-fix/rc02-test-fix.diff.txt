@@ -1,0 +1,11 @@
+--- rc02.js.first-run
++++ rc02.js
+@@ -25,7 +25,7 @@
+ const COLS='["Req ID","Requirement","Cases","Positive","Negative","Boundary","Other","Status","Cases to review"]';
+ // UI steps
+ const deleteAllCases=async()=>{await tab('cases');$('#clear').click();await wait(150);$('#cfm-yes').click();await wait(300)};
+-const addCase=async(i=0)=>{await tab('cases');$('#add').click();await wait(200);const d=$('tr.det');setv(d.querySelector('input[data-f=title]'),'Sign in check '+(i+1));setv(d.querySelector('textarea[data-f=steps]'),'Open the sign-in page\nEnter a registered email and its password\nClick Sign in');setv(d.querySelector('textarea[data-f=expected]'),'The dashboard opens and shows the user name.');await wait(250);return rec().cases.at(-1).id};
++const addCase=async(i=0)=>{await tab('cases');$('#add').click();await wait(200);const d=$('tr.det');setv(d.querySelector('input[data-f=title]'),'Sign in check '+(i+1));setv(d.querySelector('textarea[data-f=steps]'),'Open the sign-in page\nEnter a registered email and its password\nClick Sign in');setv(d.querySelector('textarea[data-f=expected]'),'The dashboard opens and shows the user name.');await wait(250);return $('tr.det input[data-cid]').value};
+ const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+ const runAndPass=async()=>{await tab('exec');$('#ex-new').click();await wait(200);setv($('#run-name'),'Smoke run');$('#pk-all').click();await wait(80);$('#run-go').click();await wait(300);$$('#ex-body tr[data-xk]')[0].querySelector('[data-xa=rec]').click();await wait(150);const b=$('#exr-st input[value="Pass"]');b.checked=true;fire(b,'change');setv($('#exr-tester'),'QA Tester');setv($('#exr-date'),today());$('#exr-go').click();await wait(300)};
+ const openRep=async(sc='cur')=>{await tab('rep');await scope(sc);return view()};

@@ -1,0 +1,79 @@
+[
+ {
+  "id": "RC-00",
+  "mod": "Setup",
+  "sc": "Fresh sample workspace",
+  "data": "Fresh origin, built-in sample RQ-001",
+  "exp": "Sample has requirement lines and linked cases",
+  "act": "RQ-001 \"Login sign-in (sample)\"; requirement text lines: 5; cases 12, all linked true",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "RC01-coverage-vs-distribution"
+ },
+ {
+  "id": "RC-01",
+  "mod": "Reproduction",
+  "sc": "Case added with \"Add a case\", run, Pass, then Reports (This requirement)",
+  "data": "Sample RQ-001 → Delete all cases → Add a case (title, steps, expected filled; no requirement button clicked) → New test run with all cases → record Pass → Reports, scope This requirement",
+  "exp": "Reported picture reproduced: coverage rows all 0 cases; distribution \"1 case in scope\"; execution 1 case, 1 passed",
+  "act": "dialog \"Delete all 12 test cases?\"; new case TC-LOGIN-013 reqs []; requirement buttons in the case editor [\"REQ-001=false\",\"REQ-002=false\",\"REQ-003=false\",\"REQ-004=false\",\"REQ-005=false\"]; run picker \"1 selected · 1 shown of 1 Web case\", created RUN-001 with 1 case; record error \"\"; Reports: {\"scope\":\"Scope: RQ-001 · Login sign-in (sample) (Module: Authentication).\",\"coverage\":[\"REQ-001:0\",\"REQ-002:0\",\"REQ-003:0\",\"REQ-004:0\",\"REQ-005:0\"],\"coverageNote\":\"RQ-001 · Login sign-in (sample) · Module: Authentication. One row per requirement line.\",\"distribution\":\"1 case in scope.\",\"execution\":[\"RUN-001 cases 1 passed 1\"]}; Traceability tab badge \"Traceability 0%\", unlinked section \"Orphan cases: not traced to a requirement Open a case and pick its requirement, open a requirement above and link the case, or use Suggest links and review each suggestion. TC-LOGIN-013 Sign in with a\"; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "RC01-coverage-vs-distribution"
+ },
+ {
+  "id": "RC-02",
+  "mod": "Reproduction",
+  "sc": "Same data, scope \"All requirements in the library\"",
+  "data": "RC-01 state; Reports scope All requirements",
+  "exp": "The library row for RQ-001 shows Cases 1 and Orphan cases 1 (the single-requirement view has no orphan column)",
+  "act": "row: Requirement ID RQ-001, Requirement lines 5, Fully covered 0, Not covered 5, Cases 1, Orphan cases 1; distribution \"1 case in scope.\"; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "RC01-coverage-vs-distribution"
+ },
+ {
+  "id": "RC-03",
+  "mod": "Control",
+  "sc": "Link the same case to a requirement line, then Reports",
+  "data": "RC-01 state; open the case, click requirement button REQ-001 in \"Requirements this case verifies\"; Reports This requirement",
+  "exp": "Coverage counts it: REQ-001 shows 1 case; the other lines 0; execution unchanged",
+  "act": "buttons before [\"REQ-001=false\",\"REQ-002=false\",\"REQ-003=false\",\"REQ-004=false\",\"REQ-005=false\"]; case reqs after the click [\"REQ-001\"]; Reports {\"scope\":\"Scope: RQ-001 · Login sign-in (sample) (Module: Authentication).\",\"coverage\":[\"REQ-001:1\",\"REQ-002:0\",\"REQ-003:0\",\"REQ-004:0\",\"REQ-005:0\"],\"coverageNote\":\"RQ-001 · Login sign-in (sample) · Module: Authentication. One row per requirement line.\",\"distribution\":\"1 case in scope.\",\"execution\":[\"RUN-001 cases 1 passed 1\"]}; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "RC01-coverage-vs-distribution"
+ },
+ {
+  "id": "RC-04",
+  "mod": "Reproduction",
+  "sc": "A linked case loses its link when its requirement line is removed",
+  "data": "RC-03 state (case linked to REQ-001); remove the first line from the requirement text box; Reports This requirement",
+  "exp": "The app says the case lost its link; coverage back to 0 for every line; distribution still 1 case; execution still 1 passed",
+  "act": "removed line \"As a registered user, I want to sign in with my email and password so \"; app message \"REQ-001 left the requirement box, so TC-LOGIN-013 lost its link to it.\"; case reqs now []; Reports {\"scope\":\"Scope: RQ-001 · Login sign-in (sample) (Module: Authentication).\",\"coverage\":[\"REQ-001:0\",\"REQ-002:0\",\"REQ-003:0\",\"REQ-004:0\"],\"coverageNote\":\"RQ-001 · Login sign-in (sample) · Module: Authentication. One row per requirement line.\",\"distribution\":\"1 case in scope.\",\"execution\":[\"RUN-001 cases 1 passed 1\"]}; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "RC01-coverage-vs-distribution"
+ },
+ {
+  "id": "RC-05",
+  "mod": "Control",
+  "sc": "Same numbers when the app starts on #rep (PRE-01 start-up path)",
+  "data": "RC-01 state; load with #rep; then reload by tab",
+  "exp": "Coverage, distribution and execution equal the RC-01 numbers on both paths",
+  "act": "#rep start {\"scope\":\"Scope: RQ-001 · Login sign-in (sample) (Module: Authentication).\",\"coverage\":[\"REQ-001:0\",\"REQ-002:0\",\"REQ-003:0\",\"REQ-004:0\",\"REQ-005:0\"],\"coverageNote\":\"RQ-001 · Login sign-in (sample) · Module: Authentication. One row per requirement line.\",\"distribution\":\"1 case in scope.\",\"execution\":[\"RUN-001 cases 1 passed 1\"]}; by tab equal true; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "RC01-coverage-vs-distribution"
+ },
+ {
+  "id": "RC-06",
+  "mod": "Control",
+  "sc": "Switch requirement from the Library while Reports is open",
+  "data": "Audit backup B1 (20 requirements) restored; Reports open; open 3 other requirements from Library one after another; after each switch close the page and load that requirement fresh on #rep (one page at a time)",
+  "exp": "Each time the coverage rows, distribution and execution summary shown after the switch equal the fresh load (no stale analysis)",
+  "act": "RQ-015: 5 lines, 12 cases in scope, 0 run rows, active true; same as fresh load true; RQ-014: 5 lines, 12 cases in scope, 0 run rows, active true; same as fresh load true; RQ-009: 5 lines, 12 cases in scope, 2 run rows, active true; same as fresh load true; errors []",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "RC01-coverage-vs-distribution"
+ }
+]

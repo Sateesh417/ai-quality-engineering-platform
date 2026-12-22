@@ -1,0 +1,13 @@
+[
+ {
+  "id": "P10-FLD-21",
+  "mod": "Requirement fields",
+  "sc": "A draft with only a title survives a reload",
+  "data": "Title typed in a new draft, page reloaded without saving",
+  "exp": "The draft comes back with its title; nothing is added to the library",
+  "act": "ws=Draft; title field=\"Only a title, never saved\"; scratch title=\"Only a title, never saved\"",
+  "st": "Pass",
+  "kind": "Automated",
+  "stage": "P10-N2-reload"
+ }
+]

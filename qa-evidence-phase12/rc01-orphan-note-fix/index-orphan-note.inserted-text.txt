@@ -1,0 +1,8 @@
+index.html before (SHA-256 5125ff60…ec78, 321,387 bytes) → after (3347277f…8519, 321,909 bytes).
+Each changed line, with the exact text inserted. Nothing was removed.
+
+Line 1474 (repData(): the "This requirement" coverage line, else secs.push({t:'Requirement coverage',…})): removed 0 chars ''; inserted 464 chars:
+w:(()=>{const u=units[0],o=u.a.unlinked,k=o.length,n=u.d.cases.length;return k?`${k} of ${n} case${n===1?'':'s'} in scope ${k===1?'is':'are'} not linked to any requirement line (orphan case${k===1?'':'s'}): ${o.slice(0,10).map(c=>c.id).join(', ')}${k>10?` and ${k-10} more`:''}. ${k===1?'It is':'They are'} counted in Test case distribution and Execution summary, but not in this table. Review and link ${k===1?'it':'them'} in Traceability → Orphan cases.`:''})(),
+
+Line 1488 (renderRep()): removed 0 chars ''; inserted 56 chars. The diff tool aligned it a few characters later; it is the same as inserting ${s.w?`<p class="cwarn" role="note">${esc(s.w)}</p>`:''} right after the section note:
+w?`<p class="cwarn" role="note">${esc(s.w)}</p>`:''}${s.
